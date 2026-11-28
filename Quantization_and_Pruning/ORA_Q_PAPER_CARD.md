@@ -48,7 +48,7 @@ ORA-Q diagnoses each operator from 16 unlabeled calibration images, then gives i
 - **Input contract:** FP32 Depth Anything V2 Small (HF transformers 5.x), 16 calibration images, bit-widths (W4A4).
 - **Configuration:** `configs/ora_q/{minmax,percentile,ora_q}.yaml`. `load_config` rejects unknown operators and values, and any calibration split other than `train`. The runner takes the seed and number of calibration images from its command line (defaults 0 and 16).
 - **Quantization details:** weights W4, activations A4. Uniform asymmetric: scale = (max - min) / (2^b - 1), clamped to at least 1e-8; zero point = round(-min / scale); q = clip(round(x / scale) + zero point, 0, 2^b - 1). Rounding is `torch.round` (ties go to even). Group sizes, calibrators and quantized operators are listed in the configs and the table below. No low-bit kernels: values are dequantized and computed in float32.
-- **Output contract:** a role report JSON (per-operator S, clip score, role, granularity, calibrator, mode), a fake-quantized model in memory, delta1 / AbsRel, latency and peak memory rows in a results CSV, and a `_meta.json` file next to it with versions, hardware, data hashes, timings and raw latency samples.
+- **Output contract:** a quantized `state_dict` that `ora_q.load_quantized` reloads, a role report JSON (per-operator S, clip score, role, granularity, calibrator, mode), a fake-quantized model in memory, delta1 / AbsRel, latency and peak memory rows in a results CSV, and a `_meta.json` file next to it with versions, hardware, data hashes, timings and raw latency samples.
 - **Reproduction command** (from the repo root, with `MAT` and `SPLITS` set to your copies of `nyu_depth_v2_labeled.mat` and `splits.mat`):
 
   ```bash
@@ -56,7 +56,7 @@ ORA-Q diagnoses each operator from 16 unlabeled calibration images, then gives i
   ```
 
   The last three options keep a new run from reusing the committed role report or appending to the committed CSV. The final run also used `--hash-data --seed-per-method` and wrote to `results_final.csv` and `role_report_final.json` (see `experiments/ora_q/ora_q_kaggle.ipynb`). The earlier results were produced at commit `26518ab`, where the runner wrote `status=measured`.
-- **Tests:** `python -m pytest -q Quantization_and_Pruning/tests` (CPU, tiny random model and synthetic data, no download). Last local run: 44 passed, 1 expected failure (Python 3.14.4, torch 2.15.0+cpu, transformers 5.24.1).
+- **Tests:** `python -m pytest -q Quantization_and_Pruning/tests` (CPU, tiny random model and synthetic data, no download). Last local run: 46 passed (Python 3.14.4, torch 2.15.0+cpu, transformers 5.24.1).
 
 ## Results
 
@@ -220,14 +220,14 @@ To rerun, use the reproduction command with `--methods ora_q`, drop `--rediagnos
 
 Measured on CPU with `experiments/ora_q/measure_size.py` (`model_size.csv`; torch 2.15.0+cpu, transformers 5.24.1). All models have 24785089 parameters. Sizes are `torch.save(state_dict)` files.
 
-| Model | Saved bytes | Static scale and zero-point bytes | Max output difference after reload |
-|---|---:|---:|---:|
-| FP32 | 99229943 | 0 | not tested |
-| MinMax | 99341255 | 1200 | 0.0 |
-| Percentile | 99341255 | 1200 | 0.0 |
-| ORA-Q | 99398919 | 81488 | 0.0 |
+| Model | Saved bytes | Static scale and zero-point bytes | Max output difference, reload into calibrated model | Max output difference, reload into new model |
+|---|---:|---:|---:|---:|
+| FP32 | 99229943 | 0 | not tested | not tested |
+| MinMax | 99341255 | 1200 | 0.0 | 0.0 |
+| Percentile | 99341255 | 1200 | 0.0 | 0.0 |
+| ORA-Q | 99398919 | 81488 | 0.0 | 0.0 |
 
-Fake-quantized weights are saved as float32, so there is no size saving. This is not the size of a packed 4-bit model. The paper reports 11.4 KB of scales and zero points for ViT-S; we did not match its storage format. Reload drift was checked on the first test image, after calibrating the second model with other inputs.
+Fake-quantized weights are saved as float32, so there is no size saving. This is not the size of a packed 4-bit model. The paper reports 11.4 KB of scales and zero points for ViT-S; we did not match its storage format. Reload drift was checked on the first test image in two ways: into a model first calibrated with other inputs, and into a new model that was never calibrated, using `ora_q.load_quantized`. The new-model column was added on 2026-11-28 with the same script; the other values did not change.
 
 To rerun, from the repo root: `python Quantization_and_Pruning/experiments/ora_q/measure_size.py --mat "$MAT" --splits "$SPLITS" --out /tmp/ora_q_model_size.csv`
 
@@ -269,7 +269,7 @@ Other limitations:
 - Saved sizes show no compression, because fake quantization keeps float32 storage.
 - The latency column excludes preprocessing. The final run times preprocessing, copying to the GPU and setup separately (above). The earlier run and the conv g = 16 ablation did not.
 - One seed and one full run per configuration. The final run resets the seed before each method. The earlier run and the ablations set it once per call, so their results can depend on which methods ran earlier.
-- Save/load: a saved `state_dict` reloads with no output drift only into a model that was built with the same config and role report and then calibrated, which creates the scale buffers. Loading into an uncalibrated model fails. This is recorded as an expected-failure test with the tiny model. The calibrate-then-load path was also checked on the real checkpoint (above).
+- Save/load: a saved `state_dict` must be loaded into a model built with the same config and role report. `ora_q.load_quantized` loads it into a calibrated or new model and switches quantization on; both paths gave no output drift on the tiny test model and the real checkpoint (above). Saving before calibration is rejected.
 - The earlier Kaggle run did not record Python, transformers, driver or CUDA runtime versions, or accelerator memory. The final run did.
 - NYUv2 checksums (in the dataset card) were first computed on copies downloaded again on 2026-11-27. The final run hashed the files it used, and they match. The files used in the earlier run were not hashed.
 - Only DAv2-Small on NYUv2. KITTI, the other Depth Anything variants and the cross-dataset / cross-model cosine checks (Table 2, Fig. 1) are not reproduced.
@@ -280,6 +280,6 @@ Other limitations:
 - [x] Exact paper link and version checked (title and URL match the official AdaptFM list; PDF version noted above)
 - [x] Base model revision and dataset checksums pinned (the final run checked them)
 - [x] Baselines run on the same setup (same weights quantizer, images, seed, metric)
-- [x] Tests and seed handling added (see the seed and save/load limitations)
+- [x] Tests and seed handling added (see the seed limitation)
 - [ ] Resource and quality metrics reported (all but energy, which was not measured)
 - [ ] Licence/data terms checked (model: apache-2.0; NYUv2: no licence text found on the dataset page)

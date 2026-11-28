@@ -60,7 +60,7 @@ def main():
         params = sum(p.numel() for p in fp.parameters())
         rows.append({"method": "fp32", "revision": revision, "num_parameters": params,
                      "state_dict_bytes": saved_bytes(fp, path), "static_scale_zeropoint_bytes": 0,
-                     "reload_max_abs_diff": ""})
+                     "reload_max_abs_diff": "", "reload_uncalibrated_max_abs_diff": ""})
         for method in ("minmax", "percentile", "ora_q"):
             cfg = ora_q.load_config(CONFIGS / f"{method}.yaml")
             rep = report if method == "ora_q" else None
@@ -79,11 +79,16 @@ def main():
             other.load_state_dict(torch.load(path, weights_only=True))
             drift = (other(pixel_values=x).predicted_depth - ref).abs().max().item()
 
+            # reload into a model that was never calibrated
+            fresh = ora_q.load_quantized(ora_q.build_quant_model(fp, cfg, rep),
+                                         torch.load(path, weights_only=True))
+            drift_fresh = (fresh(pixel_values=x).predicted_depth - ref).abs().max().item()
+
             rows.append({"method": method, "revision": revision, "num_parameters": params,
                          "state_dict_bytes": size, "static_scale_zeropoint_bytes": qbytes,
-                         "reload_max_abs_diff": drift})
+                         "reload_max_abs_diff": drift, "reload_uncalibrated_max_abs_diff": drift_fresh})
             print(rows[-1])
-            del model, other
+            del model, other, fresh
 
     with open(args.out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))

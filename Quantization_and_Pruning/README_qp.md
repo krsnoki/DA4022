@@ -24,6 +24,10 @@ Quantization_and_Pruning/
 └── experiments/
 ```
 
+## Implemented
+
+- ORA-Q (operator-role-aware 4-bit PTQ for Depth Anything): [paper card](ORA_Q_PAPER_CARD.md), code in `quantization/ptq/ora_q/`, configs in `configs/ora_q/`, runs in `experiments/ora_q/`. Status: partial-reproduction.
+
 ## Quantization paper shortlist
 
 - [AAAC: Activation-Aware Adaptive Codebooks for 4-bit LLM Weight Quantization](https://openreview.net/forum?id=ddOlFn6d0B)

@@ -1,5 +1,6 @@
 # ORA-Q reimplementation (Quantization_and_Pruning/quantization/ptq/ora_q).
-# Tested with these versions. Install PyTorch first from https://pytorch.org for your CUDA setup.
+# Tested with transformers 5.24.1 and torch 2.11.0+cu130 (Kaggle T4) and 2.15.0+cpu (local tests).
+# Install PyTorch first from https://pytorch.org for your CUDA setup.
 # Install torchvision together with PyTorch (used by the Hugging Face image processor).
 # transformers must be 5.x: the code relies on the 5.x Dinov2Attention layer names
 # (q_proj, k_proj, v_proj, o_proj) and AttentionInterface.

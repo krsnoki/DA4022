@@ -177,9 +177,15 @@ def test_save_load_no_drift(tmp_path):
     assert torch.equal(m(pixel_values=xs[0]).predicted_depth, ref)
 
 
-@pytest.mark.xfail(strict=True, raises=RuntimeError,
-                   reason="scale buffers start as None, so an uncalibrated model rejects them")
 def test_load_into_uncalibrated_model(tmp_path):
+    fp, xs, cfg, report, ref = saved_quant_model(tmp_path)
+    m = ora_q.build_quant_model(fp, cfg, report)
+    ora_q.load_quantized(m, torch.load(tmp_path / "quant.pt", weights_only=True))
+    assert torch.equal(m(pixel_values=xs[0]).predicted_depth, ref)
+
+
+def test_load_without_scales_is_rejected(tmp_path):
     fp, _, cfg, report, _ = saved_quant_model(tmp_path)
     m = ora_q.build_quant_model(fp, cfg, report)
-    m.load_state_dict(torch.load(tmp_path / "quant.pt", weights_only=True))
+    with pytest.raises(ValueError, match="no saved scales"):
+        ora_q.load_quantized(m, ora_q.build_quant_model(fp, cfg, report).state_dict())

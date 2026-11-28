@@ -78,7 +78,7 @@ class ActQuantizer(nn.Module):
             lo, hi = minmax(xg, keep + [0])      # also keep batch: ranges per input
             scale, zp = qparams_from_range(lo, hi, self.bits)
         else:
-            scale, zp = self.scale, self.zero_point
+            scale, zp = self.scale.to(x.device), self.zero_point.to(x.device)
         return from_groups(fake_quant(xg, scale, zp, self.bits), info)
 
     def _observe(self, xg, keep):
@@ -113,6 +113,14 @@ class ActQuantizer(nn.Module):
             hi = phi.reshape(hi.shape).to(hi.device)
         self.scale, self.zero_point = qparams_from_range(lo, hi, self.bits)
         self._samples = []
+
+    def _load_from_state_dict(self, state_dict, prefix, *args, **kwargs):
+        # before calibration the scale buffers are None; make room for the saved ones
+        for name in ("scale", "zero_point"):
+            t = state_dict.get(prefix + name)
+            if t is not None and getattr(self, name) is None:
+                setattr(self, name, torch.empty_like(t))
+        super()._load_from_state_dict(state_dict, prefix, *args, **kwargs)
 
     def extra_repr(self):
         return (f"op={self.op}, bits={self.bits}, axis={self.axis}, g={self.g}, "
@@ -254,6 +262,16 @@ def calibrate(model, calib_inputs, record_ranges=False):
     for q in quantizers(model):
         q.finalize()
     set_state(model, "quant")
+
+
+def load_quantized(model, state_dict):
+    """Load a saved quantized state_dict into a model built with the same config and role
+    report, calibrated or not, and switch its quantizers on."""
+    if not any(k.endswith(".scale") for k in state_dict):
+        raise ValueError("no saved scales: save the model after calibrate()")
+    model.load_state_dict(state_dict)
+    set_state(model, "quant")
+    return model
 
 
 def count_by_op(model):
