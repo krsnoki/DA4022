@@ -4,7 +4,7 @@
 - **Source URL / version:** https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html; `nyu_depth_v2_labeled.mat` and the Eigen `splits.mat`. SHA-256:
   - `nyu_depth_v2_labeled.mat` (2972037809 bytes): `2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa`
   - `splits.mat` (2626 bytes): `6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee`
-  - Computed on copies downloaded again on 2026-11-27, after the reported run. The files used in that run were not hashed.
+  - First computed on copies downloaded again on 2026-11-27. The final run (commit `6bebf55`) hashed the files it used, and they match. The files used in the earlier run were not hashed.
 - **Download:** `splits.mat` is small; the labeled file is about 2.8 GB.
   ```bash
   wget -O splits.mat http://horatio.cs.nyu.edu/mit/silberman/indoor_seg_sup/splits.mat

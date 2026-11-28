@@ -10,7 +10,7 @@
 - **Paper version checked:** an 11-page PDF of the paper (PDF creation date 2026-06-11). The paper values quoted here match its Table 3. The PDF text gives no code link.
 - **Backbone IDs:** `vision.depth-anything-v2-small`
 - **Dataset IDs and split:** `vision.nyuv2.test` (654 Eigen test images), `vision.nyuv2.calibration` (16 Eigen train images, seed 0)
-- **Hardware assumptions:** one CUDA GPU (results measured on a Kaggle Tesla T4, torch 2.11.0+cu130). All unit tests run on CPU.
+- **Hardware assumptions:** one CUDA GPU (results measured on a Kaggle Tesla T4, torch 2.11.0+cu130, transformers 5.24.1). All unit tests run on CPU.
 
 ## Research summary
 
@@ -48,40 +48,68 @@ ORA-Q diagnoses each operator from 16 unlabeled calibration images, then gives i
 - **Input contract:** FP32 Depth Anything V2 Small (HF transformers 5.x), 16 calibration images, bit-widths (W4A4).
 - **Configuration:** `configs/ora_q/{minmax,percentile,ora_q}.yaml`. `load_config` rejects unknown operators and values, and any calibration split other than `train`. The runner takes the seed and number of calibration images from its command line (defaults 0 and 16).
 - **Quantization details:** weights W4, activations A4. Uniform asymmetric: scale = (max - min) / (2^b - 1), clamped to at least 1e-8; zero point = round(-min / scale); q = clip(round(x / scale) + zero point, 0, 2^b - 1). Rounding is `torch.round` (ties go to even). Group sizes, calibrators and quantized operators are listed in the configs and the table below. No low-bit kernels: values are dequantized and computed in float32.
-- **Output contract:** `role_report.json` (per-operator S, clip score, role, granularity, calibrator, mode), a fake-quantized model in memory, delta1 / AbsRel, latency and peak memory rows in `results.csv`.
+- **Output contract:** a role report JSON (per-operator S, clip score, role, granularity, calibrator, mode), a fake-quantized model in memory, delta1 / AbsRel, latency and peak memory rows in a results CSV, and a `_meta.json` file next to it with versions, hardware, data hashes, timings and raw latency samples.
 - **Reproduction command** (from the repo root, with `MAT` and `SPLITS` set to your copies of `nyu_depth_v2_labeled.mat` and `splits.mat`):
 
   ```bash
   python Quantization_and_Pruning/experiments/ora_q/run_ora_q.py --mat "$MAT" --splits "$SPLITS" --methods fp32 minmax percentile ora_q --num-images 654 --seed 0 --revision 5426e4f0f36572d16453bbda7a8389317b1bef99 --rediagnose --role-report /tmp/ora_q_role_report.json --out /tmp/ora_q_results.csv
   ```
 
-  The last three options keep a new run from reusing the committed role report or appending to the committed CSV. The committed results were produced at commit `26518ab`, where the runner wrote `status=measured`.
+  The last three options keep a new run from reusing the committed role report or appending to the committed CSV. The final run also used `--hash-data --seed-per-method` and wrote to `results_final.csv` and `role_report_final.json` (see `experiments/ora_q/ora_q_kaggle.ipynb`). The earlier results were produced at commit `26518ab`, where the runner wrote `status=measured`.
 - **Tests:** `python -m pytest -q Quantization_and_Pruning/tests` (CPU, tiny random model and synthetic data, no download). Last local run: 44 passed, 1 expected failure (Python 3.14.4, torch 2.15.0+cpu, transformers 5.24.1).
 
 ## Results
 
-Local numbers are from `experiments/ora_q/results.csv`: DAv2-Small at revision `5426e4f0f36572d16453bbda7a8389317b1bef99`, 654 Eigen test images, seed 0, batch 1, input 518x686, output 480x640, Tesla T4, torch 2.11.0+cu130, commit `26518ab`. Quantized rows use fake quantization with float32 compute. Latency: model forward only (no preprocessing) on the first test image, 10 warm-up + 50 timed runs, `torch.cuda.synchronize()` around each. Throughput: images/s, 1000 / median latency. Peak memory: `torch.cuda.max_memory_allocated`. Energy: not measured. Paper rows are paper-reported, not local.
+Local numbers are from the final run, `experiments/ora_q/results_final.csv`, with details in `results_final_meta.json`: DAv2-Small at revision `5426e4f0f36572d16453bbda7a8389317b1bef99`, 654 Eigen test images, seed 0 reset before each method, batch 1, input 518x686, output 480x640, commit `6bebf55` with no uncommitted changes. Quantized rows use fake quantization with float32 compute. Latency: model forward only (no preprocessing) on the first test image, 10 warm-up + 50 timed runs, `torch.cuda.synchronize()` around each; the 50 samples are saved. Throughput: images/s, 1000 / median latency. Peak memory: `torch.cuda.max_memory_allocated`. Energy: not measured. Paper rows are paper-reported, not local.
 
 | Source | delta1 | AbsRel | Latency median / p95 (ms) | Throughput (img/s) | Peak memory (MB) | Energy | Calibration (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Paper, ORA-Q (RTX 4090) | 0.8507 | 0.1200 | not reported | not reported | not reported | not reported | not reported |
-| Local FP32 | 0.9557 | 0.0617 | 77.28 / 78.15 | 12.94 | 310.0 | not measured | n/a |
-| Local W4A4 MinMax | 0.4573 | 0.2962 | 165.33 / 166.29 | 6.05 | 698.3 | not measured | 1.9 |
-| Local W4A4 Percentile | 0.4668 | 0.2915 | 166.58 / 167.81 | 6.0 | 697.0 | not measured | 27.9 |
-| Local W4A4 ORA-Q | 0.6606 | 0.2002 | 187.4 / 189.28 | 5.34 | 698.1 | not measured | 28.6 |
+| Local FP32 | 0.9557 | 0.0617 | 83.54 / 87.3 | 11.97 | 310.0 | not measured | n/a |
+| Local W4A4 MinMax | 0.4573 | 0.2962 | 171.09 / 173.92 | 5.84 | 698.3 | not measured | 2.1 |
+| Local W4A4 Percentile | 0.4668 | 0.2915 | 171.89 / 174.35 | 5.82 | 697.0 | not measured | 25.3 |
+| Local W4A4 ORA-Q | 0.6590 | 0.2008 | 194.83 / 196.05 | 5.13 | 698.1 | not measured | 27.7 |
 
-The runner's calibration timer also includes the diagnosis when the diagnosis runs in that call.
+The runner's calibration timer also includes the diagnosis when the diagnosis runs in that call, as it did here for ORA-Q.
 
-Sanity check on the first 20 test images (from the run notes; its CSV is not committed): FP32 delta1 0.9584, W16A16 delta1 0.9583.
+Run environment (from `results_final_meta.json`, `pip_freeze_final.txt` and `nvidia_smi_final.txt`): Kaggle, Python 3.13.16, torch 2.11.0+cu130, transformers 5.24.1, numpy 2.1.3, CUDA runtime 13.0, cuDNN 92700, driver 580.178.04, Tesla T4 (torch reports 14912 MB, `nvidia-smi` 15360 MiB), 4 CPU cores. The session had two T4s; the runner used only the first. The SHA-256 of both data files matched the dataset card.
+
+Other costs (median per test image, ms, measured during evaluation, not part of the latency column):
+
+| Method | Preprocessing on CPU | Copy to GPU | Forward, resize and copy back |
+|---|---:|---:|---:|
+| FP32 | 4.267 | 1.115 | 72.492 |
+| MinMax | 4.35 | 1.141 | 168.18 |
+| Percentile | 4.632 | 1.149 | 169.237 |
+| ORA-Q | 4.447 | 1.136 | 191.139 |
+
+Model load took 0.6 s and loading the 670 images from the .mat file took 12.11 s.
+
+Sanity check on the first 20 test images (from the run notes of the earlier run; its CSV is not committed): FP32 delta1 0.9584, W16A16 delta1 0.9583.
+
+### Earlier run
+
+The first full run (`experiments/ora_q/results.csv`, `role_report.json`, commit `26518ab`, same T4 setup) set the seed once per call and did not record versions, timings or data hashes.
+
+| Method | delta1 | AbsRel | Latency median / p95 (ms) | Peak memory (MB) |
+|---|---:|---:|---:|---:|
+| FP32 | 0.9557 | 0.0617 | 77.28 / 78.15 | 310.0 |
+| W4A4 MinMax | 0.4573 | 0.2962 | 165.33 / 166.29 | 698.3 |
+| W4A4 Percentile | 0.4668 | 0.2915 | 166.58 / 167.81 | 697.0 |
+| W4A4 ORA-Q | 0.6606 | 0.2002 | 187.4 / 189.28 | 698.1 |
+
+- FP32, MinMax and Percentile gave the same delta1 and AbsRel in both runs. ORA-Q is 0.0016 lower in the final run, with the same roles (fc2 clip score 0.2716 against 0.2718).
+- The final run resets the seed before each method, so percentile calibration in ORA-Q draws different random samples. This may explain the difference; we did not test it.
+- Latency was higher in the final run for every method. Both are single runs on shared Kaggle machines.
 
 ### Status and comparison with the paper
 
 The repo lists status labels but does not define them, so the label is our own conservative choice.
 
 - The delta1 order MinMax < Percentile < ORA-Q < FP32 holds.
-- ORA-Q is 0.6606 against 0.8507 in the paper, 0.1901 lower. The headline number is not reproduced.
-- delta1 change from our FP32 baseline: MinMax -0.4984, Percentile -0.4889, ORA-Q -0.2951.
-- ORA-Q is 0.1938 above our Percentile baseline. In the paper the difference is 0.1832.
+- ORA-Q is 0.6590 against 0.8507 in the paper, 0.1917 lower. The headline number is not reproduced.
+- delta1 change from our FP32 baseline: MinMax -0.4984, Percentile -0.4889, ORA-Q -0.2967.
+- ORA-Q is 0.1922 above our Percentile baseline. In the paper the difference is 0.1832.
 - Percentile is 0.4668 against 0.6675 in the paper. MinMax is 0.4573 against 0.4873. Our MinMax and Percentile differ by only 0.0095.
 - FP32 is 0.9557 against 0.9736 in the paper, so part of the setup differs even without quantization.
 - Our automatic diagnosis differs from the paper on fc2 (see below). A manual CPU test shows that this choice has a large effect, but it does not close the gap.
@@ -89,7 +117,7 @@ The repo lists status labels but does not define them, so the label is our own c
 
 ### Local role report
 
-From `experiments/ora_q/role_report.json` (tau = 0.15, conv g = 8):
+From `experiments/ora_q/role_report.json` of the earlier run (tau = 0.15, conv g = 8). The final run's `role_report_final.json` has the same S values, roles, calibrators and modes; only the fc2 clip score differs (0.2716).
 
 | Operator | S | Clip score | Role | Calibrator | Mode |
 |---|---:|---:|---|---|---|
@@ -163,19 +191,27 @@ Change in delta1 on the same 16 images when clipped (FP32 is 0.9313):
 
 Scores are in `experiments/ora_q/fc2_diagnosis_variants.csv`, with per-layer one_layer scores in `fc2_diagnosis_layers.csv`. To rerun, see the script's docstring.
 
-### Ablation: fc2 percentile by hand (CPU)
+### Ablation: fc2 percentile by hand
 
-We set only the fc2 calibrator to percentile (`experiments/ora_q/role_report_fc2_override.json`) and compared it with a control run on the same CPU (`experiments/ora_q/results_ablation_fc2_percentile_cpu.csv`).
+We set only the fc2 calibrator to percentile (`experiments/ora_q/role_report_fc2_override.json`). We first compared it with a control run on CPU (`experiments/ora_q/results_ablation_fc2_percentile_cpu.csv`), then ran it on the T4 in the final run session (`results_final_fc2_percentile.csv`).
 
-| fc2 calibrator | delta1 | AbsRel |
-|---|---:|---:|
-| min-max (automatic diagnosis, CPU control) | 0.6551 | 0.2017 |
-| percentile (manual override) | 0.7701 | 0.1551 |
+| Run | fc2 calibrator | delta1 | AbsRel |
+|---|---|---:|---:|
+| CPU | min-max (automatic diagnosis, control) | 0.6551 | 0.2017 |
+| CPU | percentile (manual override) | 0.7701 | 0.1551 |
+| T4, final run | min-max (automatic diagnosis, headline) | 0.6590 | 0.2008 |
+| T4, final run session | percentile (manual override) | 0.7701 | 0.1552 |
+
+The T4 override was run twice by mistake (two rows in the CSV, two entries in its `_meta.json`). Both gave the same delta1 and AbsRel; latency median was 193.5 and 194.24 ms. It used commit `6bebf55`, seed reset per method and the same data hashes.
+
+CPU runs:
 
 - Both runs: 654 test images, same 16 calibration images, seed 0, commit `92c9f15`, torch 2.15.0+cpu, transformers 5.24.1, Python 3.14.4. One run each. Latency and memory were not measured.
 - The override is +0.1150 in delta1 and still 0.0806 below the paper's 0.8507 (a different setup).
-- The choice follows the paper, not our diagnosis, so the headline ORA-Q result stays 0.6606.
-- The CPU control (0.6551) differs from the T4 run (0.6606). Do not mix CPU and T4 numbers.
+- The choice follows the paper, not our diagnosis, so the headline ORA-Q result stays 0.6590.
+- The CPU control (0.6551) differs from the T4 runs (0.6590 final, 0.6606 earlier). Do not mix CPU and T4 numbers.
+
+On the T4, the override is +0.1111 over the final ORA-Q row and 0.0806 below the paper.
 - The override report keeps the old role and clip score. The CSV's experiment_id and notes were edited after the run to label it; the measured values are unchanged.
 
 To rerun, use the reproduction command with `--methods ora_q`, drop `--rediagnose`, add `--no-latency`, point `--role-report` at the override file and use a new `--out` path.
@@ -201,10 +237,10 @@ The paper gives g = 8 in Sec. 4 and g = 16 in Table 2. We ran ORA-Q once more wi
 
 | conv g | delta1 | AbsRel | Latency median (ms) | Peak memory (MB) |
 |---:|---:|---:|---:|---:|
-| 8 (headline, committed config) | 0.6606 | 0.2002 | 187.4 | 698.1 |
+| 8 (earlier run, committed config) | 0.6606 | 0.2002 | 187.4 | 698.1 |
 | 16 (ablation) | 0.6438 | 0.2091 | 189.35 | 698.4 |
 
-- The g = 16 setting was a config edit on Kaggle and is not committed. The CSV's commit field (`26518ab`) has g = 8.
+- It is compared with the earlier run, which used the same seed handling. The g = 16 setting was a config edit on Kaggle and is not committed. The CSV's commit field (`26518ab`) has g = 8.
 - It reused the g = 8 role report. Roles, calibrators and modes do not depend on group size, because the clip score clips each whole input. The S value and granularity shown for conv do not describe the g = 16 run.
 - This is one run each. The ablation ran separately, and percentile calibration samples at random, so the 0.0168 delta1 difference may not come from group size alone. It does not show which value the paper used.
 
@@ -231,19 +267,19 @@ Choices the paper does not state, and what we did:
 Other limitations:
 - Fake quantization only: integer kernels are not used. In our run every quantized model had higher latency and higher peak memory than FP32, so these numbers show no runtime speed or memory benefit.
 - Saved sizes show no compression, because fake quantization keeps float32 storage.
-- The reported run excluded preprocessing from latency and did not time it separately. Transfer and model setup costs were not reported, and raw latency samples were not saved.
-- One seed and one full run per configuration. The seed is set once per script call, and percentile calibration samples at random, so results can depend on which methods ran earlier.
+- The latency column excludes preprocessing. The final run times preprocessing, copying to the GPU and setup separately (above). The earlier run and the conv g = 16 ablation did not.
+- One seed and one full run per configuration. The final run resets the seed before each method. The earlier run and the ablations set it once per call, so their results can depend on which methods ran earlier.
 - Save/load: a saved `state_dict` reloads with no output drift only into a model that was built with the same config and role report and then calibrated, which creates the scale buffers. Loading into an uncalibrated model fails. This is recorded as an expected-failure test with the tiny model. The calibrate-then-load path was also checked on the real checkpoint (above).
-- Not recorded for the Kaggle run: Python, transformers, driver and CUDA runtime versions, and accelerator memory.
-- NYUv2 checksums (in the dataset card) come from copies downloaded again on 2026-11-27. The files used in the reported run were not hashed. With the new `splits.mat`, seed 0 gives the same 16 calibration indices as the role report.
+- The earlier Kaggle run did not record Python, transformers, driver or CUDA runtime versions, or accelerator memory. The final run did.
+- NYUv2 checksums (in the dataset card) were first computed on copies downloaded again on 2026-11-27. The final run hashed the files it used, and they match. The files used in the earlier run were not hashed.
 - Only DAv2-Small on NYUv2. KITTI, the other Depth Anything variants and the cross-dataset / cross-model cosine checks (Table 2, Fig. 1) are not reproduced.
 - Paper Table 3 lists identical RepQ-ViT numbers on NYUv2 and KITTI for three of the four models (DAv1-B, DAv2-S, DAv2-B), not DAv1-S. This looks like a copy error in the paper.
 
 ## Reproduction checklist
 
 - [x] Exact paper link and version checked (title and URL match the official AdaptFM list; PDF version noted above)
-- [x] Base model revision and dataset checksums pinned (checksums taken after the run, see limitations)
+- [x] Base model revision and dataset checksums pinned (the final run checked them)
 - [x] Baselines run on the same setup (same weights quantizer, images, seed, metric)
 - [x] Tests and seed handling added (see the seed and save/load limitations)
-- [ ] Resource and quality metrics reported (energy and preprocessing time not measured; some run metadata missing)
+- [ ] Resource and quality metrics reported (all but energy, which was not measured)
 - [ ] Licence/data terms checked (model: apache-2.0; NYUv2: no licence text found on the dataset page)
