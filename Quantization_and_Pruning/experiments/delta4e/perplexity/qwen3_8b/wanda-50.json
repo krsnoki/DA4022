@@ -1,0 +1,9 @@
+{
+  "config": "wanda-50",
+  "sparsity": 0.5,
+  "nsamples": 128,
+  "seed": 0,
+  "wikitext2_ppl": 11.364842414855957,
+  "sample": "The sky appears blue because sunlight scatters more efficiently in blue wavelengths, which are scattered by the atmosphere. This scattering, known as Rayleigh scattering, causes the blue light to dominate the sky's color.",
+  "path": "/data/models/Qwen3-8B-wanda-50"
+}

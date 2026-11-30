@@ -1,0 +1,34 @@
+NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb
+50% fused qkv      N= 8 | ours: cuBLAS   102.4us  DELTA4 x1.32  DELTA4-E x1.47 | theirs: cuBLAS   103.0us  Flash-LLM x0.93  SpInfer x1.41 | abs us: D4E 69.6 SpInfer 73.0 FlashLLM 111.0
+50% fused qkv      N=16 | ours: cuBLAS   103.4us  DELTA4 x1.31  DELTA4-E x1.44 | theirs: cuBLAS   103.0us  Flash-LLM x0.92  SpInfer x1.41 | abs us: D4E 71.7 SpInfer 73.0 FlashLLM 112.0
+50% fused qkv      N=32 | ours: cuBLAS   106.5us  DELTA4 x1.32  DELTA4-E x1.44 | theirs: cuBLAS   103.0us  Flash-LLM x0.90  SpInfer x1.37 | abs us: D4E 73.7 SpInfer 75.0 FlashLLM 114.0
+50% fused qkv      N=64 | ours: cuBLAS   108.5us  DELTA4 x1.14  DELTA4-E x1.13 | theirs: cuBLAS   118.0us  Flash-LLM x1.04  SpInfer x1.46 | abs us: D4E 96.3 SpInfer 81.0 FlashLLM 114.0
+50% o_proj         N= 8 | ours: cuBLAS    74.8us  DELTA4 x1.33  DELTA4-E x1.38 | theirs: cuBLAS    72.0us  Flash-LLM x0.92  SpInfer x1.36 | abs us: D4E 54.3 SpInfer 53.0 FlashLLM 78.0
+50% o_proj         N=16 | ours: cuBLAS    74.8us  DELTA4 x1.28  DELTA4-E x1.35 | theirs: cuBLAS    72.0us  Flash-LLM x0.91  SpInfer x1.36 | abs us: D4E 55.3 SpInfer 53.0 FlashLLM 79.0
+50% o_proj         N=32 | ours: cuBLAS    75.8us  DELTA4 x1.28  DELTA4-E x1.32 | theirs: cuBLAS    70.0us  Flash-LLM x0.89  SpInfer x1.30 | abs us: D4E 57.3 SpInfer 54.0 FlashLLM 79.0
+50% o_proj         N=64 | ours: cuBLAS    75.8us  DELTA4 x1.03  DELTA4-E x1.03 | theirs: cuBLAS    75.0us  Flash-LLM x0.95  SpInfer x1.19 | abs us: D4E 73.7 SpInfer 63.0 FlashLLM 79.0
+50% fused gate+up  N= 8 | ours: cuBLAS   334.8us  DELTA4 x1.49  DELTA4-E x1.46 | theirs: cuBLAS   331.0us  Flash-LLM x0.96  SpInfer x1.48 | abs us: D4E 229.4 SpInfer 224.0 FlashLLM 345.0
+50% fused gate+up  N=16 | ours: cuBLAS   338.9us  DELTA4 x1.46  DELTA4-E x1.43 | theirs: cuBLAS   332.0us  Flash-LLM x0.95  SpInfer x1.46 | abs us: D4E 237.6 SpInfer 227.0 FlashLLM 350.0
+50% fused gate+up  N=32 | ours: cuBLAS   333.8us  DELTA4 x1.38  DELTA4-E x1.36 | theirs: cuBLAS   339.0us  Flash-LLM x0.94  SpInfer x1.45 | abs us: D4E 245.8 SpInfer 233.0 FlashLLM 361.0
+50% fused gate+up  N=64 | ours: cuBLAS   341.0us  DELTA4 x1.27  DELTA4-E x1.10 | theirs: cuBLAS   342.0us  Flash-LLM x0.93  SpInfer x1.39 | abs us: D4E 309.2 SpInfer 246.0 FlashLLM 367.0
+50% down_proj      N= 8 | ours: cuBLAS   205.8us  DELTA4 x1.60  DELTA4-E x1.65 | theirs: cuBLAS   203.0us  Flash-LLM x1.00  SpInfer x1.61 | abs us: D4E 124.9 SpInfer 126.0 FlashLLM 204.0
+50% down_proj      N=16 | ours: cuBLAS   207.9us  DELTA4 x1.60  DELTA4-E x1.64 | theirs: cuBLAS   204.0us  Flash-LLM x1.00  SpInfer x1.62 | abs us: D4E 127.0 SpInfer 126.0 FlashLLM 205.0
+50% down_proj      N=32 | ours: cuBLAS   199.7us  DELTA4 x1.50  DELTA4-E x1.52 | theirs: cuBLAS   200.0us  Flash-LLM x0.97  SpInfer x1.56 | abs us: D4E 131.1 SpInfer 128.0 FlashLLM 206.0
+50% down_proj      N=64 | ours: cuBLAS   215.0us  DELTA4 x1.35  DELTA4-E x1.30 | theirs: cuBLAS   202.0us  Flash-LLM x0.98  SpInfer x1.41 | abs us: D4E 165.9 SpInfer 143.0 FlashLLM 206.0
+60% fused qkv      N= 8 | ours: cuBLAS   103.4us  DELTA4 x1.58  DELTA4-E x1.84 | theirs: cuBLAS   100.0us  Flash-LLM x1.11  SpInfer x1.54 | abs us: D4E 56.3 SpInfer 65.0 FlashLLM 90.0
+60% fused qkv      N=16 | ours: cuBLAS   103.4us  DELTA4 x1.58  DELTA4-E x1.68 | theirs: cuBLAS   100.0us  Flash-LLM x1.11  SpInfer x1.52 | abs us: D4E 61.4 SpInfer 66.0 FlashLLM 90.0
+60% fused qkv      N=32 | ours: cuBLAS   106.5us  DELTA4 x1.55  DELTA4-E x1.62 | theirs: cuBLAS   100.0us  Flash-LLM x1.10  SpInfer x1.49 | abs us: D4E 65.5 SpInfer 67.0 FlashLLM 91.0
+60% fused qkv      N=64 | ours: cuBLAS   108.5us  DELTA4 x1.25  DELTA4-E x1.23 | theirs: cuBLAS   115.0us  Flash-LLM x1.26  SpInfer x1.53 | abs us: D4E 88.1 SpInfer 75.0 FlashLLM 91.0
+60% o_proj         N= 8 | ours: cuBLAS    76.8us  DELTA4 x1.60  DELTA4-E x1.63 | theirs: cuBLAS    73.0us  Flash-LLM x1.07  SpInfer x1.52 | abs us: D4E 47.1 SpInfer 48.0 FlashLLM 68.0
+60% o_proj         N=16 | ours: cuBLAS    75.7us  DELTA4 x1.54  DELTA4-E x1.61 | theirs: cuBLAS    73.0us  Flash-LLM x1.06  SpInfer x1.49 | abs us: D4E 47.1 SpInfer 49.0 FlashLLM 69.0
+60% o_proj         N=32 | ours: cuBLAS    75.8us  DELTA4 x1.45  DELTA4-E x1.54 | theirs: cuBLAS    73.0us  Flash-LLM x1.06  SpInfer x1.46 | abs us: D4E 49.2 SpInfer 50.0 FlashLLM 69.0
+60% o_proj         N=64 | ours: cuBLAS    74.8us  DELTA4 x1.12  DELTA4-E x1.14 | theirs: cuBLAS    78.0us  Flash-LLM x1.15  SpInfer x1.30 | abs us: D4E 65.5 SpInfer 60.0 FlashLLM 68.0
+60% fused gate+up  N= 8 | ours: cuBLAS   334.8us  DELTA4 x1.73  DELTA4-E x1.99 | theirs: cuBLAS   331.0us  Flash-LLM x1.14  SpInfer x1.67 | abs us: D4E 167.9 SpInfer 198.0 FlashLLM 290.0
+60% fused gate+up  N=16 | ours: cuBLAS   338.9us  DELTA4 x1.71  DELTA4-E x1.69 | theirs: cuBLAS   333.0us  Flash-LLM x1.13  SpInfer x1.67 | abs us: D4E 200.7 SpInfer 200.0 FlashLLM 294.0
+60% fused gate+up  N=32 | ours: cuBLAS   333.8us  DELTA4 x1.60  DELTA4-E x1.57 | theirs: cuBLAS   341.0us  Flash-LLM x1.12  SpInfer x1.66 | abs us: D4E 213.0 SpInfer 206.0 FlashLLM 304.0
+60% fused gate+up  N=64 | ours: cuBLAS   341.0us  DELTA4 x1.41  DELTA4-E x1.23 | theirs: cuBLAS   347.0us  Flash-LLM x1.12  SpInfer x1.55 | abs us: D4E 276.5 SpInfer 224.0 FlashLLM 310.0
+60% down_proj      N= 8 | ours: cuBLAS   203.8us  DELTA4 x1.84  DELTA4-E x2.16 | theirs: cuBLAS   202.0us  Flash-LLM x1.20  SpInfer x1.91 | abs us: D4E 94.2 SpInfer 106.0 FlashLLM 169.0
+60% down_proj      N=16 | ours: cuBLAS   203.8us  DELTA4 x1.81  DELTA4-E x1.91 | theirs: cuBLAS   202.0us  Flash-LLM x1.19  SpInfer x1.87 | abs us: D4E 106.5 SpInfer 108.0 FlashLLM 170.0
+60% down_proj      N=32 | ours: cuBLAS   197.6us  DELTA4 x1.72  DELTA4-E x1.74 | theirs: cuBLAS   200.0us  Flash-LLM x1.17  SpInfer x1.82 | abs us: D4E 113.7 SpInfer 110.0 FlashLLM 171.0
+60% down_proj      N=64 | ours: cuBLAS   208.9us  DELTA4 x1.43  DELTA4-E x1.40 | theirs: cuBLAS   202.0us  Flash-LLM x1.19  SpInfer x1.60 | abs us: D4E 149.5 SpInfer 126.0 FlashLLM 170.0
+saved

@@ -1,0 +1,36 @@
+# Dataset registry (see Dataloaders/README_dataloader.md). Revisions and licences verified against the Hugging Face
+# API; split sizes counted from the downloaded parquet files.
+
+- id: text.wikitext2.test
+  name: WikiText-2 (raw, v1) test split
+  modality: text
+  task: language_modelling (perplexity)
+  source_url: https://huggingface.co/datasets/Salesforce/wikitext
+  config: wikitext-2-raw-v1
+  revision: b08601e04326c79dfdd32d625aee71d232d685c3
+  license: cc-by-sa-3.0, gfdl
+  role: evaluation
+  split: test
+  num_examples: 4358            # rows (lines) in the test parquet
+  preprocessing_id: join rows with "\n\n", tokenize, non-overlapping 2048-token windows
+  seed: null                    # deterministic, no sampling
+  labels_available: false
+  card: evaluation/wikitext2/DATASET_CARD.md
+  used_by: [Quantization_and_Pruning/pruning/unstructured/delta4e]
+
+- id: text.c4.calibration
+  name: C4 (en) validation shard 0, calibration windows
+  modality: text
+  task: calibration (Wanda pruning activation statistics)
+  source_url: https://huggingface.co/datasets/allenai/c4
+  config: en, file en/c4-validation.00000-of-00008.json.gz
+  revision: 1588ec454efa1a09f29cd18ddd04fe05fc8653a2
+  license: odc-by
+  role: calibration
+  split: validation (shard 00000 of 00008)
+  num_examples: 128             # random 2048-token windows
+  preprocessing_id: tokenize documents, sample 128 windows of 2048 tokens
+  seed: 0
+  labels_available: false
+  card: calibration/c4/DATASET_CARD.md
+  used_by: [pruned checkpoints consumed by Quantization_and_Pruning/pruning/unstructured/delta4e]

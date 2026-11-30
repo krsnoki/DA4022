@@ -1,0 +1,179 @@
+==PROF== Connected to process 3347216 (/home/user/project/baselines/zipserv/test_mm_real)
+====== BF16 Triple Bitmap Compressed Matrix Multiplication Test ======
+Dimensions: M=4096, K=12288, N=16, SPLIT_K=4
+Debug level: 0
+
+Allocating host memory...
+Allocating device memory...
+Initializing test matrices...
+Loaded real weights from /data/tmp/mats/dense_down_4096x12288.bf16
+Copying data to GPU...
+
+========== Running CuBLAS Benchmark ==========
+Running CuBLAS without Tensor Core...
+L2 Cache size: 134217728 bytes, Flush buffer size: 268435456 bytes
+Running CuBLAS with Tensor Core...
+
+========== CuBLAS Result Comparison (Tensor Core vs Non-Tensor Core) ==========
+CuBLAS TC vs non-TC comparison results:
+  Total absolute error: 0.00141338
+  Max relative error: 0.00763359
+  Average relative error: 1.52263e-06
+  Significant error element count: 17 (0.03%)
+
+========== Running BF16 Triple Bitmap Compressed Matrix Multiplication Test ==========
+Compressing matrix...
+
+========= Detailed Compression Debug Info =========
+Matrix size: 4096x12288
+Tiling info: 
+  Small tile size: 8x8, count: 786432 (512x1536)
+  Medium tile size: 16x64, count: 49152 (256x192)
+  Global tile size: 64x64, count: 12288 (64x192)
+High-freq exponent list (7 values): 117 118 119 120 121 122 123 
+
+Element statistics:
+  High-frequency exponent elements: 48851792 (97.06%)
+  Non-high-frequency exponent elements: 1615416 (3.21%)
+  Padding count in high-frequency elements: 92697 elements
+  Padding count in non-high-frequency elements: 42863 elements
+  Max high-frequency elements (per global tile): 4016
+  Max non-high-frequency elements (per global tile): 176
+
+Memory usage:
+  Sign+mantissa array size: 48851792 bytes
+  Full BF16 value array size: 3230832 bytes
+  Bitmap size: 18874368 bytes
+  Small tile offset array size: 6291456 bytes
+  Medium tile offset array size: 393216 bytes
+  Global tile offset array size: 98312 bytes
+  Original size: 100663296 bytes
+  Compressed size: 71448520 bytes
+  Compression ratio: 1.409:1
+
+Bitmap examples (first 20 small tiles):
+  TileID   Bitmap1           Bitmap2           Bitmap3           HF-Count  NHF-Count
+        0   b28e5cdaa101b602   2870391d16112f2c   ffffe7e6fff6d9bd         62           2
+        1   a2510f4ca1192177   73214390080b0188   dfd7d7bffee2fcff         60           4
+        2   ec3514d1ccd6f2f0   410629351756252e   bf73bfea7891bbdf         59           5
+        3   bf79688691b27a7a   0398a378e8764040   bee7fe9f7f8dbfa7         63           1
+        4   5231c49cfe37eb44   b1c2b06141e45538   f7fd77debfdb3bff         62           2
+        5   21f21adc050a649f   1e858511822918c4   ef7ffbfff7b5af2b         62           2
+        6   04a7e75b3368b15f   4b0db10bce8a3c54   b7fafeb4f9f5ceab         64           0
+        7   a61b92929292aabf   2dd4172c49280c83   dbfbbdbffffbf73f         60           4
+        8   4b4c23500e3783fb   80ac968b910ae734   fdf3fdf47ffd9cd3         64           0
+        9   b85611037b572814   abcbaa1bcdd2d26e   53bfb7feb6bda97f         60           4
+       10   2cf95504054ff6e5   5f86fc13eae8039e   c37bbf7eff7f7979         63           1
+       11   26cb80127c6f0a78   4c6669df0d0ee091   fa99ffedfbfbefff         62           2
+       12   113f10f2e1f07025   e6c041081f5e478c   dffefff3fcae9b22         60           4
+       13   653b95063363b634   b2de14b0d4c263e8   fd25ed2fffbcddd7         62           2
+       14   f938622fd38226b4   2fdd580828356408   f6a5affbfbffdaef         61           3
+       15   597274c770c7b707   024623cc7aa53065   ffb9ff3baf72cffa         63           1
+       16   8f21dfa21341a34e   100e0215889c4198   fffbfdff7ffbf6df         62           2
+       17   1fee19cd956b6935   6083a7239c6c00e2   dd7f5ede2f97ef9d         62           2
+       18   d5b8d802f4062ba0   92552d27295c4b19   6fabf7fed67bf5b9         60           4
+       19   7f85f0a5168bd36f   b0004e21f152fa84   6fffbfdeefdc0d5b         63           1
+
+Medium tile offset examples (first 10 medium tiles):
+  TileID   HF-Cumul-Count  NHF-Cumul-Count
+        0              0                0
+        1            987               37
+        2           1980               68
+        3           2973  ==PROF== Profiling "BF16TripleBitmap_MM_Kernel_Fast": 0%....50%....100% - 41 passes
+             99
+        4              0                0
+        5            994               30
+        6           1989               59
+        7           2981               91
+        8              0                0
+        9            982               42
+
+Global tile offset examples (first 5 global tiles):
+  TileID   HF-Cumul-Count  NHF-Cumul-Count
+        0              0                0
+        1           3984              120
+        2           7968              248
+        3          11920              392
+        4          15920              504
+        5          19904              632
+
+Sign+mantissa array examples (first 20 bytes):
+  Index   Hex        Sign  Mantissa
+      0   d8       1     88
+      1   f6       1     118
+      2   a2       1     34
+      3   42       0     66
+      4   92       1     18
+      5   d0       1     80
+      6   11       0     17
+      7   65       0     101
+      8   60       0     96
+      9   06       0     6
+     10   8a       1     10
+     11   c1       1     65
+     12   ac       1     44
+     13   9f       1     31
+     14   a6       1     38
+     15   a1       1     33
+     16   1d       0     29
+     17   65       0     101
+     18   27       0     39
+     19   c1       1     65
+
+Full BF16 value array examples (first 10 values):
+  Index   BF16 bits  Sign  Exponent  Mantissa  Float
+      0   b99e       1     115     30    -0.000301
+      1   b9b6       1     115     54    -0.000347
+      2   b8b5       1     113     53    -0.000086
+      3   b9a9       1     115     41    -0.000322
+      4   3a7f       0     116    127    0.000973
+      5   398b       0     115     11    0.000265
+      6   3a06       0     116      6    0.000511
+      7   3a7c       0     116    124    0.000961
+      8   3a1d       0     116     29    0.000599
+      9   37ee       0     111    110    0.000028
+======================================
+Compression statistics:
+  Global tile count: 12288
+  Medium tile count: 49152
+  Small tile count: 786432
+  High-freq elements: 48851792 (97.06%)
+  Non-high-freq elements: 1615416 (3.21%)
+  Max high-freq elements per tile: 4016
+  Max non-high-freq elements per tile: 176
+  High-freq starting value: 116
+  Original size: 100663296 bytes
+  Compressed size: 71448520 bytes
+  Compression ratio: 1.41x
+Allocating GPU memory for compressed data...
+Copying compressed data to GPU...
+Compressed data ready, starting BF16 triple bitmap compression kernel...
+Split_K = 4
+Running warmup...
+Running benchmark...
+
+========== Result Verification ==========
+Verification results:
+Triple bitmap vs non-TC CuBLAS:
+  Total absolute error: 14.3133
+  Max relative error: 88.8931
+  Average relative error: 0.00930787
+  Significant error element count: 26497 (40.43%)
+
+Triple bitmap vs TC CuBLAS:
+  Total absolute error: 14.3141
+  Max relative error: 89.5846
+  Average relative error: 0.00931884
+  Significant error element count: 26499 (40.43%)
+
+========== Performance Results ==========
+BF16_triple_bitmap 	 -> 		 Time/ms: 0.155 	 Performance/TFLOPs: 10.38 	 TotalError: 14.31
+CuBLAS_TC  	 -> 		 Time/ms: 0.178 	 Performance/TFLOPs: 9.04 	 TotalError: 0.00
+CuBLAS_non-TC 	 -> 		 Time/ms: 0.277 	 Performance/TFLOPs: 5.82 	 TotalError: 0.00
+RESULT M=4096 K=12288 N=16 SK=4 zipgemm_us=155.2 cublas_tc_us=178.2 ratio=1.409 err=1.431e+01
+
+========== Test Complete ==========
+==PROF== Disconnected from process 3347216
+==WARNING== No source files were imported. Check that the target application was compiled with -lineinfo.
+==PROF== Report: /tmp/cmp/zipgemm_more/zipgemm_down_dense_B16.ncu-rep
+zipgemm sk=4

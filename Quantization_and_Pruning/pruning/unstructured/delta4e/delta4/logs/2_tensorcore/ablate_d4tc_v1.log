@@ -1,0 +1,40 @@
+== fused gate+up 24576x4096: DELTA4 tiles 127.7 MB (dense 201.3 MB)
+  B=1: cuBLAS 294.1us (685 GB/s)
+    cfg 141 ks 8: full 242.7 | no expand 239.5 | no mma 241.7 | no X load 241.8 | no expand+mma (loads only) 238.2 | W tile loads only 237.8  [W-only 537 GB/s]
+    cfg 10131 ks 6: full 276.5 | no expand 241.2 | no mma 278.5 | no X load 277.5 | no expand+mma (loads only) 241.7 | W tile loads only 240.9  [W-only 530 GB/s]
+  B=16: cuBLAS 337.2us (597 GB/s)
+    cfg 230 ks 8: full 244.6 | no expand 239.6 | no mma 242.7 | no X load 244.5 | no expand+mma (loads only) 239.6 | W tile loads only 239.7  [W-only 533 GB/s]
+    cfg 10231 ks 6: full 278.5 | no expand 241.6 | no mma 276.5 | no X load 277.5 | no expand+mma (loads only) 240.6 | W tile loads only 239.6  [W-only 533 GB/s]
+  B=64: cuBLAS 341.0us (590 GB/s)
+    cfg 821 ks 6: full 268.3 | no expand 258.0 | no mma 260.1 | no X load 254.0 | no expand+mma (loads only) 257.0 | W tile loads only 245.8  [W-only 519 GB/s]
+    cfg 10832 ks 6: full 315.4 | no expand 249.9 | no mma 303.1 | no X load 300.0 | no expand+mma (loads only) 246.8 | W tile loads only 243.7  [W-only 524 GB/s]
+    cfg 10822 ks 6: full 369.7 | no expand 280.6 | no mma 358.4 | no X load 356.4 | no expand+mma (loads only) 272.4 | W tile loads only 257.0  [W-only 497 GB/s]
+  B=128: cuBLAS 369.7us (545 GB/s)
+    cfg 821 ks 3: full 419.8 | no expand 374.8 | no mma 380.9 | no X load 391.2 | no expand+mma (loads only) 369.7 | W tile loads only 317.4  [W-only 402 GB/s]
+    cfg 1631 ks 3: full 442.4 | no expand 355.3 | no mma 335.9 | no X load 384.0 | no expand+mma (loads only) 312.3 | W tile loads only 268.3  [W-only 476 GB/s]
+    cfg 11622 ks 6: full 427.0 | no expand 326.7 | no mma 405.5 | no X load 385.0 | no expand+mma (loads only) 303.1 | W tile loads only 267.3  [W-only 478 GB/s]
+    cfg 11621 ks 6: full 433.1 | no expand 329.7 | no mma 407.6 | no X load 391.2 | no expand+mma (loads only) 305.2 | W tile loads only 268.3  [W-only 476 GB/s]
+  B=256: cuBLAS 418.8us (481 GB/s)
+    cfg 1631 ks 1: full 807.9 | no expand 619.5 | no mma 588.8 | no X load 733.2 | no expand+mma (loads only) 539.6 | W tile loads only 353.3  [W-only 361 GB/s]
+    cfg 11622 ks 4: full 764.0 | no expand 550.9 | no mma 727.4 | no X load 703.2 | no expand+mma (loads only) 514.2 | W tile loads only 452.7  [W-only 282 GB/s]
+    cfg 11621 ks 4: full 771.4 | no expand 556.9 | no mma 730.1 | no X load 711.8 | no expand+mma (loads only) 513.0 | W tile loads only 454.4  [W-only 281 GB/s]
+== q_proj 4096x4096: DELTA4 tiles 21.3 MB (dense 33.6 MB)
+  B=1: cuBLAS 75.8us (443 GB/s)
+    cfg 141 ks 2: full 57.1 | no expand 57.3 | no mma 57.3 | no X load 56.5 | no expand+mma (loads only) 56.3 | W tile loads only 55.3  [W-only 385 GB/s]
+    cfg 10131 ks 8: full 66.9 | no expand 61.6 | no mma 67.0 | no X load 67.0 | no expand+mma (loads only) 60.4 | W tile loads only 60.4  [W-only 352 GB/s]
+  B=16: cuBLAS 76.9us (436 GB/s)
+    cfg 230 ks 8: full 63.1 | no expand 61.4 | no mma 63.5 | no X load 62.2 | no expand+mma (loads only) 61.1 | W tile loads only 60.4  [W-only 352 GB/s]
+    cfg 10231 ks 8: full 69.0 | no expand 61.4 | no mma 69.0 | no X load 67.6 | no expand+mma (loads only) 61.4 | W tile loads only 61.4  [W-only 347 GB/s]
+  B=64: cuBLAS 75.8us (443 GB/s)
+    cfg 821 ks 8: full 73.7 | no expand 71.4 | no mma 71.7 | no X load 65.8 | no expand+mma (loads only) 71.1 | W tile loads only 63.5  [W-only 335 GB/s]
+    cfg 10832 ks 8: full 73.9 | no expand 66.0 | no mma 71.7 | no X load 70.7 | no expand+mma (loads only) 64.5 | W tile loads only 63.5  [W-only 335 GB/s]
+    cfg 10822 ks 8: full 84.0 | no expand 73.7 | no mma 81.9 | no X load 79.9 | no expand+mma (loads only) 71.7 | W tile loads only 65.5  [W-only 325 GB/s]
+  B=128: cuBLAS 79.9us (420 GB/s)
+    cfg 821 ks 4: full 97.3 | no expand 89.1 | no mma 90.1 | no X load 88.1 | no expand+mma (loads only) 88.1 | W tile loads only 75.8  [W-only 281 GB/s]
+    cfg 1631 ks 4: full 94.2 | no expand 84.0 | no mma 81.9 | no X load 77.8 | no expand+mma (loads only) 78.8 | W tile loads only 66.6  [W-only 320 GB/s]
+    cfg 11622 ks 8: full 96.3 | no expand 84.0 | no mma 92.2 | no X load 88.1 | no expand+mma (loads only) 79.9 | W tile loads only 70.7  [W-only 301 GB/s]
+    cfg 11621 ks 8: full 97.3 | no expand 85.0 | no mma 92.2 | no X load 88.1 | no expand+mma (loads only) 80.9 | W tile loads only 69.6  [W-only 306 GB/s]
+  B=256: cuBLAS 94.2us (356 GB/s)
+    cfg 1631 ks 2: full 155.6 | no expand 129.0 | no mma 123.9 | no X load 136.2 | no expand+mma (loads only) 120.8 | W tile loads only 81.9  [W-only 260 GB/s]
+    cfg 11622 ks 4: full 153.6 | no expand 118.7 | no mma 147.5 | no X load 137.2 | no expand+mma (loads only) 111.6 | W tile loads only 92.2  [W-only 231 GB/s]
+    cfg 11621 ks 4: full 154.6 | no expand 119.0 | no mma 146.5 | no X load 138.8 | no expand+mma (loads only) 112.6 | W tile loads only 92.3  [W-only 231 GB/s]

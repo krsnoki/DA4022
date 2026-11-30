@@ -1,0 +1,386 @@
+[
+ {
+  "name": "L28 qkv 16384x5376",
+  "shape": [
+   16384,
+   5376
+  ],
+  "export": {
+   "bf16_to_fp16_exact": true,
+   "fp16_subnormal": 0,
+   "lost_to_zero": 0,
+   "fp16_exps": 12
+  },
+  "spinfer_head": "SKIP: a tile has 2408 values > SpInfer's 2304 limit",
+  "t": {
+   "8": {
+    "ours": 167.67999529838562,
+    "cfg": 271133,
+    "cublas_bf16": 312.3199939727783,
+    "cublas_fp16": 306.0,
+    "spinfer": NaN,
+    "spinfer_e": NaN,
+    "cublas_fp16_spe": NaN,
+    "flashllm_rand": 308.0,
+    "spinfer_rand": 205.0,
+    "spe_line": ""
+   },
+   "16": {
+    "ours": 168.96000504493713,
+    "cfg": 78242,
+    "cublas_bf16": 313.53598833084106,
+    "cublas_fp16": 306.0,
+    "spinfer": NaN,
+    "spinfer_e": NaN,
+    "cublas_fp16_spe": NaN,
+    "flashllm_rand": 306.0,
+    "spinfer_rand": 206.0,
+    "spe_line": ""
+   },
+   "32": {
+    "ours": 173.0560064315796,
+    "cfg": 78442,
+    "cublas_bf16": 308.22399258613586,
+    "cublas_fp16": 307.0,
+    "spinfer": NaN,
+    "spinfer_e": NaN,
+    "cublas_fp16_spe": NaN,
+    "flashllm_rand": 307.0,
+    "spinfer_rand": 208.0,
+    "spe_line": ""
+   },
+   "64": {
+    "ours": 186.36800348758698,
+    "cfg": 245841,
+    "cublas_bf16": 316.4159953594208,
+    "cublas_fp16": 310.0,
+    "spinfer": NaN,
+    "spinfer_e": NaN,
+    "cublas_fp16_spe": NaN,
+    "flashllm_rand": 308.0,
+    "spinfer_rand": 210.0,
+    "spe_line": ""
+   }
+  }
+ },
+ {
+  "name": "L28 o 5376x8192",
+  "shape": [
+   5376,
+   8192
+  ],
+  "export": {
+   "bf16_to_fp16_exact": true,
+   "fp16_subnormal": 1,
+   "lost_to_zero": 0,
+   "fp16_exps": 12
+  },
+  "spinfer_head": "SKIP: a tile has 2800 values > SpInfer's 2304 limit",
+  "t": {
+   "8": {
+    "ours": 98.30400347709656,
+    "cfg": 271133,
+    "cublas_bf16": 173.63199591636658,
+    "cublas_fp16": 170.0,
+    "spinfer": NaN,
+    "spinfer_e": NaN,
+    "cublas_fp16_spe": NaN,
+    "flashllm_rand": 185.0,
+    "spinfer_rand": 112.0,
+    "spe_line": ""
+   },
+   "16": {
+    "ours": 99.32799637317657,
+    "cfg": 271233,
+    "cublas_bf16": 174.0799993276596,
+    "cublas_fp16": 171.0,
+    "spinfer": NaN,
+    "spinfer_e": NaN,
+    "cublas_fp16_spe": NaN,
+    "flashllm_rand": 184.0,
+    "spinfer_rand": 114.0,
+    "spe_line": ""
+   },
+   "32": {
+    "ours": 102.39999741315842,
+    "cfg": 271432,
+    "cublas_bf16": 173.0560064315796,
+    "cublas_fp16": 179.0,
+    "spinfer": NaN,
+    "spinfer_e": NaN,
+    "cublas_fp16_spe": NaN,
+    "flashllm_rand": 185.0,
+    "spinfer_rand": 115.0,
+    "spe_line": ""
+   },
+   "64": {
+    "ours": 106.49599879980087,
+    "cfg": 230861,
+    "cublas_bf16": 182.27200210094452,
+    "cublas_fp16": 180.0,
+    "spinfer": NaN,
+    "spinfer_e": NaN,
+    "cublas_fp16_spe": NaN,
+    "flashllm_rand": 182.0,
+    "spinfer_rand": 118.0,
+    "spe_line": ""
+   }
+  }
+ },
+ {
+  "name": "L28 gateup 43008x5376",
+  "shape": [
+   43008,
+   5376
+  ],
+  "export": {
+   "bf16_to_fp16_exact": true,
+   "fp16_subnormal": 0,
+   "lost_to_zero": 0,
+   "fp16_exps": 10
+  },
+  "spinfer_head": "M=43008 K=5376 exp_span=[3,12] nnz_padded=115804152 exps=10 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.5658 SpInfer-E 0.4428",
+  "t": {
+   "8": {
+    "ours": 379.90400195121765,
+    "cfg": 271133,
+    "cublas_bf16": 682.9760074615479,
+    "cublas_fp16": 678.0,
+    "spinfer": 429.8,
+    "spinfer_e": 369.7,
+    "cublas_fp16_spe": 676.8,
+    "flashllm_rand": 683.0,
+    "spinfer_rand": 431.0,
+    "spe_line": "RESULT M=43008 K=5376 N=8 cublas_us=676.8 spinfer_us=429.8(sk1) spinferE_us=369.7(sk5) spinfer_x=1.575 spinferE_x=1.831 E_vs_spinfer=1.163 exact=1 spinfer_relerr=0.0e+00"
+   },
+   "16": {
+    "ours": 394.4000005722046,
+    "cfg": 78242,
+    "cublas_bf16": 686.5919828414917,
+    "cublas_fp16": 683.0,
+    "spinfer": 430.9,
+    "spinfer_e": 373.8,
+    "cublas_fp16_spe": 679.9,
+    "flashllm_rand": 685.0,
+    "spinfer_rand": 433.0,
+    "spe_line": "RESULT M=43008 K=5376 N=16 cublas_us=679.9 spinfer_us=430.9(sk1) spinferE_us=373.8(sk5) spinfer_x=1.578 spinferE_x=1.819 E_vs_spinfer=1.153 exact=1 spinfer_relerr=0.0e+00"
+   },
+   "32": {
+    "ours": 407.55200386047363,
+    "cfg": 78442,
+    "cublas_bf16": 731.1360239982605,
+    "cublas_fp16": 697.0,
+    "spinfer": 434.2,
+    "spinfer_e": 387.1,
+    "cublas_fp16_spe": 697.3,
+    "flashllm_rand": 687.0,
+    "spinfer_rand": 435.0,
+    "spe_line": "RESULT M=43008 K=5376 N=32 cublas_us=697.3 spinfer_us=434.2(sk1) spinferE_us=387.1(sk2) spinfer_x=1.606 spinferE_x=1.802 E_vs_spinfer=1.122 exact=1 spinfer_relerr=4.5e-05"
+   },
+   "64": {
+    "ours": 456.54401183128357,
+    "cfg": 230841,
+    "cublas_bf16": 711.679995059967,
+    "cublas_fp16": 707.0,
+    "spinfer": 466.0,
+    "spinfer_e": 447.3,
+    "cublas_fp16_spe": 705.4,
+    "flashllm_rand": 693.0,
+    "spinfer_rand": 481.0,
+    "spe_line": "RESULT M=43008 K=5376 N=64 cublas_us=705.4 spinfer_us=466.0(sk2) spinferE_us=447.3(sk2) spinfer_x=1.514 spinferE_x=1.577 E_vs_spinfer=1.042 exact=1 spinfer_relerr=3.6e-04"
+   }
+  }
+ },
+ {
+  "name": "L28 down 5376x21504",
+  "shape": [
+   5376,
+   21504
+  ],
+  "export": {
+   "bf16_to_fp16_exact": true,
+   "fp16_subnormal": 53,
+   "lost_to_zero": 0,
+   "fp16_exps": 12
+  },
+  "spinfer_head": "M=5376 K=21504 exp_span=[0,11] nnz_padded=57901576 exps=12 low3bits_nonzero=28 E_supported=0 | bytes/dense: SpInfer 0.5658 SpInfer-E 0.4428",
+  "t": {
+   "8": {
+    "ours": 204.79999482631683,
+    "cfg": 271133,
+    "cublas_bf16": 377.85598635673523,
+    "cublas_fp16": 376.0,
+    "spinfer": 248.8,
+    "spinfer_e": 0.0,
+    "cublas_fp16_spe": 375.8,
+    "flashllm_rand": 381.0,
+    "spinfer_rand": 252.0,
+    "spe_line": "RESULT M=5376 K=21504 N=8 cublas_us=375.8 spinfer_us=248.8(sk4) spinferE_us=0.0(sk0) spinfer_x=1.510 spinferE_x=0.000 E_vs_spinfer=0.000 exact=-1 spinfer_relerr=3.4e-04"
+   },
+   "16": {
+    "ours": 210.94399690628052,
+    "cfg": 271233,
+    "cublas_bf16": 379.1680037975311,
+    "cublas_fp16": 377.0,
+    "spinfer": 249.9,
+    "spinfer_e": 0.0,
+    "cublas_fp16_spe": 376.8,
+    "flashllm_rand": 380.0,
+    "spinfer_rand": 253.0,
+    "spe_line": "RESULT M=5376 K=21504 N=16 cublas_us=376.8 spinfer_us=249.9(sk4) spinferE_us=0.0(sk0) spinfer_x=1.508 spinferE_x=0.000 E_vs_spinfer=0.000 exact=-1 spinfer_relerr=3.4e-04"
+   },
+   "32": {
+    "ours": 215.03999829292297,
+    "cfg": 78442,
+    "cublas_bf16": 388.70400190353394,
+    "cublas_fp16": 384.0,
+    "spinfer": 252.0,
+    "spinfer_e": 0.0,
+    "cublas_fp16_spe": 384.0,
+    "flashllm_rand": 382.0,
+    "spinfer_rand": 255.0,
+    "spe_line": "RESULT M=5376 K=21504 N=32 cublas_us=384.0 spinfer_us=252.0(sk4) spinferE_us=0.0(sk0) spinfer_x=1.524 spinferE_x=0.000 E_vs_spinfer=0.000 exact=-1 spinfer_relerr=3.3e-04"
+   },
+   "64": {
+    "ours": 233.47200453281403,
+    "cfg": 245841,
+    "cublas_bf16": 392.192006111145,
+    "cublas_fp16": 386.0,
+    "spinfer": 259.1,
+    "spinfer_e": 0.0,
+    "cublas_fp16_spe": 385.5,
+    "flashllm_rand": 386.0,
+    "spinfer_rand": 261.0,
+    "spe_line": "RESULT M=5376 K=21504 N=64 cublas_us=385.5 spinfer_us=259.1(sk3) spinferE_us=0.0(sk0) spinfer_x=1.488 spinferE_x=0.000 E_vs_spinfer=0.000 exact=-1 spinfer_relerr=3.4e-04"
+   }
+  }
+ },
+ {
+  "name": "L29 qk 18432x5376",
+  "shape": [
+   18432,
+   5376
+  ],
+  "export": {
+   "bf16_to_fp16_exact": true,
+   "fp16_subnormal": 2,
+   "lost_to_zero": 0,
+   "fp16_exps": 13
+  },
+  "spinfer_head": "M=18432 K=5376 exp_span=[0,12] nnz_padded=49630056 exps=13 low3bits_nonzero=1 E_supported=0 | bytes/dense: SpInfer 0.5658 SpInfer-E 0.4428",
+  "t": {
+   "8": {
+    "ours": 181.536003947258,
+    "cfg": 271133,
+    "cublas_bf16": 334.81600880622864,
+    "cublas_fp16": 329.0,
+    "spinfer": 223.3,
+    "spinfer_e": 0.0,
+    "cublas_fp16_spe": 332.8,
+    "flashllm_rand": 334.0,
+    "spinfer_rand": 222.0,
+    "spe_line": "RESULT M=18432 K=5376 N=8 cublas_us=332.8 spinfer_us=223.3(sk5) spinferE_us=0.0(sk0) spinfer_x=1.490 spinferE_x=0.000 E_vs_spinfer=0.000 exact=-1 spinfer_relerr=3.3e-04"
+   },
+   "16": {
+    "ours": 185.92000007629395,
+    "cfg": 78242,
+    "cublas_bf16": 334.84798669815063,
+    "cublas_fp16": 331.0,
+    "spinfer": 224.3,
+    "spinfer_e": 0.0,
+    "cublas_fp16_spe": 333.8,
+    "flashllm_rand": 333.0,
+    "spinfer_rand": 224.0,
+    "spe_line": "RESULT M=18432 K=5376 N=16 cublas_us=333.8 spinfer_us=224.3(sk1) spinferE_us=0.0(sk0) spinfer_x=1.488 spinferE_x=0.000 E_vs_spinfer=0.000 exact=-1 spinfer_relerr=0.0e+00"
+   },
+   "32": {
+    "ours": 190.46400487422943,
+    "cfg": 78442,
+    "cublas_bf16": 337.92001008987427,
+    "cublas_fp16": 339.0,
+    "spinfer": 226.3,
+    "spinfer_e": 0.0,
+    "cublas_fp16_spe": 345.2,
+    "flashllm_rand": 335.0,
+    "spinfer_rand": 225.0,
+    "spe_line": "RESULT M=18432 K=5376 N=32 cublas_us=345.2 spinfer_us=226.3(sk1) spinferE_us=0.0(sk0) spinfer_x=1.525 spinferE_x=0.000 E_vs_spinfer=0.000 exact=-1 spinfer_relerr=0.0e+00"
+   },
+   "64": {
+    "ours": 206.84799551963806,
+    "cfg": 230841,
+    "cublas_bf16": 345.44000029563904,
+    "cublas_fp16": 339.0,
+    "spinfer": 248.8,
+    "spinfer_e": 0.0,
+    "cublas_fp16_spe": 340.0,
+    "flashllm_rand": 334.0,
+    "spinfer_rand": 248.0,
+    "spe_line": "RESULT M=18432 K=5376 N=64 cublas_us=340.0 spinfer_us=248.8(sk5) spinferE_us=0.0(sk0) spinfer_x=1.366 spinferE_x=0.000 E_vs_spinfer=0.000 exact=-1 spinfer_relerr=3.3e-04"
+   }
+  }
+ },
+ {
+  "name": "L29 o 5376x16384",
+  "shape": [
+   5376,
+   16384
+  ],
+  "export": {
+   "bf16_to_fp16_exact": true,
+   "fp16_subnormal": 0,
+   "lost_to_zero": 0,
+   "fp16_exps": 11
+  },
+  "spinfer_head": "SKIP: a tile has 3056 values > SpInfer's 2304 limit",
+  "t": {
+   "8": {
+    "ours": 170.1440066099167,
+    "cfg": 271133,
+    "cublas_bf16": 300.03198981285095,
+    "cublas_fp16": 298.0,
+    "spinfer": NaN,
+    "spinfer_e": NaN,
+    "cublas_fp16_spe": NaN,
+    "flashllm_rand": 310.0,
+    "spinfer_rand": 207.0,
+    "spe_line": ""
+   },
+   "16": {
+    "ours": 171.00800573825836,
+    "cfg": 78242,
+    "cublas_bf16": 301.08800530433655,
+    "cublas_fp16": 299.0,
+    "spinfer": NaN,
+    "spinfer_e": NaN,
+    "cublas_fp16_spe": NaN,
+    "flashllm_rand": 308.0,
+    "spinfer_rand": 208.0,
+    "spe_line": ""
+   },
+   "32": {
+    "ours": 174.0799993276596,
+    "cfg": 78442,
+    "cublas_bf16": 309.28000807762146,
+    "cublas_fp16": 308.0,
+    "spinfer": NaN,
+    "spinfer_e": NaN,
+    "cublas_fp16_spe": NaN,
+    "flashllm_rand": 310.0,
+    "spinfer_rand": 210.0,
+    "spe_line": ""
+   },
+   "64": {
+    "ours": 186.62400543689728,
+    "cfg": 230841,
+    "cublas_bf16": 314.36800956726074,
+    "cublas_fp16": 302.0,
+    "spinfer": NaN,
+    "spinfer_e": NaN,
+    "cublas_fp16_spe": NaN,
+    "flashllm_rand": 311.0,
+    "spinfer_rand": 213.0,
+    "spe_line": ""
+   }
+  }
+ }
+]

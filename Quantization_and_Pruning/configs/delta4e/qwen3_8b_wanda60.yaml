@@ -1,0 +1,57 @@
+# DELTA4-E experiment config: text.qwen3-8b, Wanda 60 %. Read by tests/test_delta4e.py (validation only).
+experiment_id: delta4e-text.qwen3-8b-wanda60
+method_id: delta4e
+method: DELTA4-E v2 (fast2p)
+backbone_id: text.qwen3-8b
+adapted_checkpoint:
+  description: Wanda unstructured 60 % (per output row) of text.qwen3-8b; produced
+    outside this repository
+  path: /data/models/Qwen3-8B-wanda-60
+  path_note: local cluster path, not committed
+  pruning:
+    method: wanda
+    sparsity: 0.6
+    pattern: unstructured, per output row
+    calibration_dataset: text.c4.calibration
+    calibration_samples: 128
+    calibration_seqlen: 2048
+    calibration_seed: 0
+    recovery_finetuning: false
+format:
+  name: fast2p
+  tile:
+  - 64
+  - 64
+  position_bits: 4
+  value_bits: 12
+  exponent_window: 15
+  pair_row_blocks: 2
+  lossless: true
+  layers: all decoder linears (q/k/v and gate/up fused); embedding and LM head dense
+runtime:
+  device: NVIDIA RTX PRO 6000 Blackwell Server Edition (full card, MIG off)
+  arch: sm_120
+  dtype: bfloat16
+  accumulate: float32
+  cuda_graphs: true
+  torch: 2.14.0+cu130
+  transformers: 5.17.0
+  cuda: '13.3'
+benchmark:
+  runner: delta4/e2e_tc.py
+  batch_sizes:
+  - 1
+  - 4
+  - 16
+  - 32
+  - 64
+  prompt_tokens: 1
+  decode_steps: 64
+  repeats: 3
+  statistic: median
+  warmup_steps: 2
+  baseline: dense bf16 (cuBLAS) on the same pruned checkpoint, same session
+quality:
+  dataset_id: text.wikitext2.test
+  metric: perplexity
+  note: DELTA4-E is bit-exact, so perplexity equals the pruned checkpoint's

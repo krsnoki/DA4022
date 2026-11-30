@@ -1,0 +1,8 @@
+{
+  "config": "dense",
+  "sparsity": 0.0,
+  "nsamples": 128,
+  "seed": 0,
+  "wikitext2_ppl": 9.725911140441895,
+  "sample": "The sky appears blue because sunlight interacts with the gases and particles in Earth's atmosphere, scattering shorter wavelengths of light, like blue, more effectively than longer wavelengths. This scattered blue light is what we see when we look up at the sky on a clear day."
+}

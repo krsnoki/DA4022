@@ -1,0 +1,43 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10074.15it/s]
+ran dense B=1
+ran dense B=4
+ran dense B=16
+ran dense B=32
+ran dense B=64
+   tuned fast2p 6144x4096 B=1: cfg 271133 ksplit 1 (34.8 us)
+   tuned fast2p 6144x4096 B=4: cfg 271133 ksplit 1 (34.8 us)
+   tuned fast2p 6144x4096 B=16: cfg 271242 ksplit 1 (36.9 us)
+   tuned fast2p 6144x4096 B=32: cfg 78442 ksplit 1 (36.9 us)
+   tuned fast2p 6144x4096 B=64: cfg 634841 ksplit 1 (38.9 us)
+   tuned fast2p 24576x4096 B=1: cfg 271142 ksplit 1 (94.2 us)
+   tuned fast2p 24576x4096 B=4: cfg 271142 ksplit 1 (94.2 us)
+   tuned fast2p 24576x4096 B=16: cfg 78242 ksplit 1 (96.3 us)
+   tuned fast2p 24576x4096 B=32: cfg 78442 ksplit 1 (100.3 us)
+   tuned fast2p 24576x4096 B=64: cfg 634841 ksplit 1 (107.5 us)
+   tuned fast2p 4096x4096 B=1: cfg 271142 ksplit 1 (28.7 us)
+   tuned fast2p 4096x4096 B=4: cfg 271142 ksplit 1 (28.7 us)
+   tuned fast2p 4096x4096 B=16: cfg 78242 ksplit 1 (28.6 us)
+   tuned fast2p 4096x4096 B=32: cfg 78442 ksplit 1 (28.7 us)
+   tuned fast2p 4096x4096 B=64: cfg 633841 ksplit 1 (30.7 us)
+   tuned fast2p 4096x12288 B=1: cfg 271133 ksplit 1 (55.3 us)
+   tuned fast2p 4096x12288 B=4: cfg 271133 ksplit 1 (55.3 us)
+   tuned fast2p 4096x12288 B=16: cfg 271242 ksplit 1 (59.4 us)
+   tuned fast2p 4096x12288 B=32: cfg 78442 ksplit 1 (59.4 us)
+   tuned fast2p 4096x12288 B=64: cfg 633841 ksplit 1 (61.4 us)
+ran delta4e B=1
+ran delta4e B=4
+ran delta4e B=16
+ran delta4e B=32
+ran delta4e B=64
+Collecting data...
+Generating '/tmp/nsys-report-71d8.qdstrm'
+[1/1] [0%                          ] breakdown_60.nsys-rep[1/1] [0%                          ] breakdown_60.nsys-rep[1/1] [9%                          ] breakdown_60.nsys-rep[1/1] [7%                          ] breakdown_60.nsys-rep[1/1] [6%                          ] breakdown_60.nsys-rep[1/1] [===22%                      ] breakdown_60.nsys-rep[1/1] [=16%                        ] breakdown_60.nsys-rep[1/1] [14%                         ] breakdown_60.nsys-rep[1/1] [13%                         ] breakdown_60.nsys-rep[1/1] [=17%                        ] breakdown_60.nsys-rep[1/1] [=16%                        ] breakdown_60.nsys-rep[1/1] [==21%                       ] breakdown_60.nsys-rep[1/1] [===22%                      ] breakdown_60.nsys-rep[1/1] [===23%                      ] breakdown_60.nsys-rep[1/1] [===22%                      ] breakdown_60.nsys-rep[1/1] [===23%                      ] breakdown_60.nsys-rep[1/1] [===24%                      ] breakdown_60.nsys-rep[1/1] [===22%                      ] breakdown_60.nsys-rep[1/1] [===23%                      ] breakdown_60.nsys-rep[1/1] [==21%                       ] breakdown_60.nsys-rep[1/1] [=====29%                    ] breakdown_60.nsys-rep[1/1] [====28%                     ] breakdown_60.nsys-rep[1/1] [====26%                     ] breakdown_60.nsys-rep[1/1] [=====29%                    ] breakdown_60.nsys-rep[1/1] [=====31%                    ] breakdown_60.nsys-rep[1/1] [=====30%                    ] breakdown_60.nsys-rep[1/1] [====28%                     ] breakdown_60.nsys-rep[1/1] [====27%                     ] breakdown_60.nsys-rep[1/1] [====26%                     ] breakdown_60.nsys-rep[1/1] [====28%                     ] breakdown_60.nsys-rep[1/1] [====27%                     ] breakdown_60.nsys-rep[1/1] [====26%                     ] breakdown_60.nsys-rep[1/1] [====25%                     ] breakdown_60.nsys-rep[1/1] [===24%                      ] breakdown_60.nsys-rep[1/1] [===23%                      ] breakdown_60.nsys-rep[1/1] [===22%                      ] breakdown_60.nsys-rep[1/1] [==21%                       ] breakdown_60.nsys-rep[1/1] [==20%                       ] breakdown_60.nsys-rep[1/1] [==19%                       ] breakdown_60.nsys-rep[1/1] [==18%                       ] breakdown_60.nsys-rep[1/1] [=17%                        ] breakdown_60.nsys-rep[1/1] [=16%                        ] breakdown_60.nsys-rep[1/1] [=15%                        ] breakdown_60.nsys-rep[1/1] [14%                         ] breakdown_60.nsys-rep[1/1] [13%                         ] breakdown_60.nsys-rep[1/1] [12%                         ] breakdown_60.nsys-rep[1/1] [11%                         ] breakdown_60.nsys-rep[1/1] [10%                         ] breakdown_60.nsys-rep[1/1] [9%                          ] breakdown_60.nsys-rep[1/1] [8%                          ] breakdown_60.nsys-rep[1/1] [7%                          ] breakdown_60.nsys-rep[1/1] [8%                          ] breakdown_60.nsys-rep[1/1] [9%                          ] breakdown_60.nsys-rep[1/1] [10%                         ] breakdown_60.nsys-rep[1/1] [11%                         ] breakdown_60.nsys-rep[1/1] [12%                         ] breakdown_60.nsys-rep[1/1] [13%                         ] breakdown_60.nsys-rep[1/1] [14%                         ] breakdown_60.nsys-rep[1/1] [=15%                        ] breakdown_60.nsys-rep[1/1] [=16%                        ] breakdown_60.nsys-rep[1/1] [=17%                        ] breakdown_60.nsys-rep[1/1] [==18%                       ] breakdown_60.nsys-rep[1/1] [==19%                       ] breakdown_60.nsys-rep[1/1] [==20%                       ] breakdown_60.nsys-rep[1/1] [==21%                       ] breakdown_60.nsys-rep[1/1] [===22%                      ] breakdown_60.nsys-rep[1/1] [===23%                      ] breakdown_60.nsys-rep[1/1] [===24%                      ] breakdown_60.nsys-rep[1/1] [====25%                     ] breakdown_60.nsys-rep[1/1] [====26%                     ] breakdown_60.nsys-rep[1/1] [====27%                     ] breakdown_60.nsys-rep[1/1] [====28%                     ] breakdown_60.nsys-rep[1/1] [=====29%                    ] breakdown_60.nsys-rep[1/1] [=====30%                    ] breakdown_60.nsys-rep[1/1] [=====31%                    ] breakdown_60.nsys-rep[1/1] [=====32%                    ] breakdown_60.nsys-rep[1/1] [======33%                   ] breakdown_60.nsys-rep[1/1] [======34%                   ] breakdown_60.nsys-rep[1/1] [======35%                   ] breakdown_60.nsys-rep[1/1] [=======36%                  ] breakdown_60.nsys-rep[1/1] [=======37%                  ] breakdown_60.nsys-rep[1/1] [=======38%                  ] breakdown_60.nsys-rep[1/1] [=======39%                  ] breakdown_60.nsys-rep[1/1] [========40%                 ] breakdown_60.nsys-rep[1/1] [========41%                 ] breakdown_60.nsys-rep[1/1] [========42%                 ] breakdown_60.nsys-rep[1/1] [=========43%                ] breakdown_60.nsys-rep[1/1] [=========44%                ] breakdown_60.nsys-rep[1/1] [=========45%                ] breakdown_60.nsys-rep[1/1] [=========46%                ] breakdown_60.nsys-rep[1/1] [==========47%               ] breakdown_60.nsys-rep[1/1] [==========48%               ] breakdown_60.nsys-rep[1/1] [==========49%               ] breakdown_60.nsys-rep[1/1] [===========50%              ] breakdown_60.nsys-rep[1/1] [===========51%              ] breakdown_60.nsys-rep[1/1] [===========52%              ] breakdown_60.nsys-rep[1/1] [===========53%              ] breakdown_60.nsys-rep[1/1] [============54%             ] breakdown_60.nsys-rep[1/1] [========================100%] breakdown_60.nsys-rep[1/1] [========================100%] breakdown_60.nsys-rep
+Generated:
+	/home/user/project/delta4/profile/e2e/out/breakdown_60.nsys-rep
+WARNING: GPU initialization took too long. Please run the NVIDIA persistence daemon.
+For more information, visit the following page:
+https://docs.nvidia.com/deploy/driver-persistence/index.html#persistence-daemon
+
+Generating SQLite file out/breakdown_60.sqlite from out/breakdown_60.nsys-rep
+Processing [out/breakdown_60.sqlite] with [/usr/local/cuda-13.3/nsight-systems-2026.1.3/target-linux-x64/reports/nvtx_kern_sum.py](base) to [out/breakdown_60_nvtx_kern_sum_base.csv]... PROCESSED
+

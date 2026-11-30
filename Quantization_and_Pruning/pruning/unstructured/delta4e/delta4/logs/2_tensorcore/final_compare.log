@@ -1,0 +1,239 @@
+NVIDIA RTX PRO 6000 Blackwell Server Edition 188 SMs
+R dense qkv 1 zipgemm 57.0 sk=4 ratio=1.405 err=7.225e-01
+R dense qkv 1 cublas_tc_zipharness 65.1 
+R dense qkv 8 zipgemm 56.4 sk=4 ratio=1.405 err=5.963e+00
+R dense qkv 8 cublas_tc_zipharness 64.6 
+R dense qkv 16 zipgemm 56.7 sk=4 ratio=1.405 err=1.174e+01
+R dense qkv 16 cublas_tc_zipharness 65.8 
+R dense qkv 32 zipgemm 57.3 sk=4 ratio=1.405 err=2.331e+01
+R dense qkv 32 cublas_tc_zipharness 68.4 
+R dense qkv 64 zipgemm 59.1 sk=4 ratio=1.405 err=4.724e+01
+R dense qkv 64 cublas_tc_zipharness 71.3 
+R dense o 1 zipgemm 51.3 sk=4 ratio=1.407 err=4.986e-01
+R dense o 1 cublas_tc_zipharness 50.0 
+R dense o 8 zipgemm 51.0 sk=4 ratio=1.407 err=4.030e+00
+R dense o 8 cublas_tc_zipharness 51.2 
+R dense o 16 zipgemm 51.4 sk=4 ratio=1.407 err=7.928e+00
+R dense o 16 cublas_tc_zipharness 50.7 
+R dense o 32 zipgemm 51.8 sk=4 ratio=1.407 err=1.594e+01
+R dense o 32 cublas_tc_zipharness 53.0 
+R dense o 64 zipgemm 52.8 sk=4 ratio=1.407 err=3.192e+01
+R dense o 64 cublas_tc_zipharness 56.6 
+R dense gateup 1 zipgemm 165.3 sk=4 ratio=1.409 err=3.121e+00
+R dense gateup 1 cublas_tc_zipharness 167.7 
+R dense gateup 8 zipgemm 166.2 sk=4 ratio=1.409 err=2.493e+01
+R dense gateup 8 cublas_tc_zipharness 199.2 
+R dense gateup 16 zipgemm 167.8 sk=4 ratio=1.409 err=4.973e+01
+R dense gateup 16 cublas_tc_zipharness 199.7 
+R dense gateup 32 zipgemm 161.7 sk=4 ratio=1.409 err=9.962e+01
+R dense gateup 32 cublas_tc_zipharness 216.9 
+R dense gateup 64 zipgemm 168.6 sk=4 ratio=1.409 err=2.000e+02
+R dense gateup 64 cublas_tc_zipharness 204.1 
+R dense down 1 zipgemm 102.4 sk=4 ratio=1.409 err=8.517e-01
+R dense down 1 cublas_tc_zipharness 110.8 
+R dense down 8 zipgemm 102.5 sk=4 ratio=1.409 err=7.207e+00
+R dense down 8 cublas_tc_zipharness 110.4 
+R dense down 16 zipgemm 103.9 sk=4 ratio=1.409 err=1.431e+01
+R dense down 16 cublas_tc_zipharness 112.8 
+R dense down 32 zipgemm 105.5 sk=4 ratio=1.409 err=2.868e+01
+R dense down 32 cublas_tc_zipharness 115.2 
+R dense down 64 zipgemm 110.4 sk=4 ratio=1.409 err=5.701e+01
+R dense down 64 cublas_tc_zipharness 117.4 
+R 50 qkv 8 spinfer 44.0 
+R 50 qkv 8 spinferE 44.0 
+R 50 qkv 8 cublas_fp16 57.3 
+R 50 qkv 16 spinfer 45.1 
+R 50 qkv 16 spinferE 44.0 
+R 50 qkv 16 cublas_fp16 59.4 
+R 50 qkv 32 spinfer 46.1 
+R 50 qkv 32 spinferE 45.0 
+R 50 qkv 32 cublas_fp16 60.4 
+R 50 qkv 64 spinfer 52.2 
+R 50 qkv 64 spinferE 50.2 
+R 50 qkv 64 cublas_fp16 63.5 
+R 50 qkv 8 flashllm 63.0 
+R 50 qkv 16 flashllm 63.0 
+R 50 qkv 32 flashllm 66.0 
+R 50 qkv 64 flashllm 63.0 
+R 50 qkv 1 cublas_bf16 65.5 
+R 50 qkv 1 ours 38.9 cfg=271133
+R 50 qkv 8 cublas_bf16 65.5 
+R 50 qkv 8 ours 38.9 cfg=271142
+R 50 qkv 16 cublas_bf16 66.5 
+R 50 qkv 16 ours 38.9 cfg=271242
+R 50 qkv 32 cublas_bf16 61.4 
+R 50 qkv 32 ours 41.0 cfg=78442
+R 50 qkv 64 cublas_bf16 65.5 
+R 50 qkv 64 ours 43.0 cfg=245841
+R 50 o 8 spinfer nan SKIP: a tile has 2768 values > SpInfer's 2304 limit
+R 50 o 8 flashllm 53.0 
+R 50 o 16 flashllm 53.0 
+R 50 o 32 flashllm 54.0 
+R 50 o 64 flashllm 49.0 
+R 50 o 1 cublas_bf16 49.2 
+R 50 o 1 ours 30.7 cfg=271133
+R 50 o 8 cublas_bf16 43.0 
+R 50 o 8 ours 30.7 cfg=271142
+R 50 o 16 cublas_bf16 43.0 
+R 50 o 16 ours 30.7 cfg=271242
+R 50 o 32 cublas_bf16 45.1 
+R 50 o 32 ours 31.7 cfg=634442
+R 50 o 64 cublas_bf16 45.1 
+R 50 o 64 ours 32.8 cfg=230841
+R 50 gateup 8 spinfer 129.0 
+R 50 gateup 8 spinferE 107.5 
+R 50 gateup 8 cublas_fp16 193.5 
+R 50 gateup 16 spinfer 130.0 
+R 50 gateup 16 spinferE 108.5 
+R 50 gateup 16 cublas_fp16 193.5 
+R 50 gateup 32 spinfer 132.1 
+R 50 gateup 32 spinferE 112.6 
+R 50 gateup 32 cublas_fp16 209.9 
+R 50 gateup 64 spinfer 142.3 
+R 50 gateup 64 spinferE 130.0 
+R 50 gateup 64 cublas_fp16 198.7 
+R 50 gateup 8 flashllm 205.0 
+R 50 gateup 16 flashllm 205.0 
+R 50 gateup 32 flashllm 208.0 
+R 50 gateup 64 flashllm 209.0 
+R 50 gateup 1 cublas_bf16 169.0 
+R 50 gateup 1 ours 108.5 cfg=271133
+R 50 gateup 8 cublas_bf16 194.6 
+R 50 gateup 8 ours 108.5 cfg=271133
+R 50 gateup 16 cublas_bf16 195.6 
+R 50 gateup 16 ours 110.6 cfg=271242
+R 50 gateup 32 cublas_bf16 198.7 
+R 50 gateup 32 ours 111.6 cfg=78442
+R 50 gateup 64 cublas_bf16 198.7 
+R 50 gateup 64 ours 116.7 cfg=633841
+R 50 down 8 spinfer 74.8 
+R 50 down 8 spinferE 73.7 
+R 50 down 8 cublas_fp16 104.4 
+R 50 down 16 spinfer 75.8 
+R 50 down 16 spinferE 72.7 
+R 50 down 16 cublas_fp16 107.5 
+R 50 down 32 spinfer 75.8 
+R 50 down 32 spinferE 73.7 
+R 50 down 32 cublas_fp16 110.6 
+R 50 down 64 spinfer 78.8 
+R 50 down 64 spinferE 78.8 
+R 50 down 64 cublas_fp16 112.6 
+R 50 down 8 flashllm 115.0 
+R 50 down 16 flashllm 115.0 
+R 50 down 32 flashllm 117.0 
+R 50 down 64 flashllm 113.0 
+R 50 down 1 cublas_bf16 103.4 
+R 50 down 1 ours 63.5 cfg=271142
+R 50 down 8 cublas_bf16 104.4 
+R 50 down 8 ours 63.5 cfg=271142
+R 50 down 16 cublas_bf16 104.4 
+R 50 down 16 ours 63.5 cfg=271242
+R 50 down 32 cublas_bf16 107.5 
+R 50 down 32 ours 65.5 cfg=78442
+R 50 down 64 cublas_bf16 118.8 
+R 50 down 64 ours 66.5 cfg=634861
+R 60 qkv 8 spinfer 42.0 
+R 60 qkv 8 spinferE 43.0 
+R 60 qkv 8 cublas_fp16 57.3 
+R 60 qkv 16 spinfer 43.0 
+R 60 qkv 16 spinferE 43.0 
+R 60 qkv 16 cublas_fp16 59.4 
+R 60 qkv 32 spinfer 44.0 
+R 60 qkv 32 spinferE 44.0 
+R 60 qkv 32 cublas_fp16 63.5 
+R 60 qkv 64 spinfer 51.2 
+R 60 qkv 64 spinferE 48.1 
+R 60 qkv 64 cublas_fp16 65.5 
+R 60 qkv 8 flashllm 56.0 
+R 60 qkv 16 flashllm 57.0 
+R 60 qkv 32 flashllm 57.0 
+R 60 qkv 64 flashllm 55.0 
+R 60 qkv 1 cublas_bf16 65.5 
+R 60 qkv 1 ours 34.8 cfg=271133
+R 60 qkv 8 cublas_bf16 64.5 
+R 60 qkv 8 ours 34.8 cfg=271133
+R 60 qkv 16 cublas_bf16 66.6 
+R 60 qkv 16 ours 34.8 cfg=78242
+R 60 qkv 32 cublas_bf16 60.4 
+R 60 qkv 32 ours 36.9 cfg=78442
+R 60 qkv 64 cublas_bf16 65.5 
+R 60 qkv 64 ours 38.9 cfg=230841
+R 60 o 8 spinfer 38.9 
+R 60 o 8 spinferE 35.8 
+R 60 o 8 cublas_fp16 44.0 
+R 60 o 16 spinfer 38.9 
+R 60 o 16 spinferE 36.9 
+R 60 o 16 cublas_fp16 43.0 
+R 60 o 32 spinfer 39.9 
+R 60 o 32 spinferE 36.9 
+R 60 o 32 cublas_fp16 47.1 
+R 60 o 64 spinfer 42.0 
+R 60 o 64 spinferE 39.9 
+R 60 o 64 cublas_fp16 51.2 
+R 60 o 8 flashllm 46.0 
+R 60 o 16 flashllm 46.0 
+R 60 o 32 flashllm 47.0 
+R 60 o 64 flashllm 43.0 
+R 60 o 1 cublas_bf16 49.2 
+R 60 o 1 ours 27.6 cfg=271142
+R 60 o 8 cublas_bf16 43.0 
+R 60 o 8 ours 28.6 cfg=271133
+R 60 o 16 cublas_bf16 43.0 
+R 60 o 16 ours 28.6 cfg=78242
+R 60 o 32 cublas_bf16 45.1 
+R 60 o 32 ours 28.6 cfg=78442
+R 60 o 64 cublas_bf16 45.1 
+R 60 o 64 ours 30.7 cfg=230841
+R 60 gateup 8 spinfer 106.5 
+R 60 gateup 8 spinferE 95.2 
+R 60 gateup 8 cublas_fp16 191.5 
+R 60 gateup 16 spinfer 107.5 
+R 60 gateup 16 spinferE 95.3 
+R 60 gateup 16 cublas_fp16 191.5 
+R 60 gateup 32 spinfer 111.6 
+R 60 gateup 32 spinferE 101.4 
+R 60 gateup 32 cublas_fp16 209.9 
+R 60 gateup 64 spinfer 123.9 
+R 60 gateup 64 spinferE 119.8 
+R 60 gateup 64 cublas_fp16 197.6 
+R 60 gateup 8 flashllm 172.0 
+R 60 gateup 16 flashllm 174.0 
+R 60 gateup 32 flashllm 176.0 
+R 60 gateup 64 flashllm 177.0 
+R 60 gateup 1 cublas_bf16 168.9 
+R 60 gateup 1 ours 92.2 cfg=271142
+R 60 gateup 8 cublas_bf16 194.6 
+R 60 gateup 8 ours 92.2 cfg=271142
+R 60 gateup 16 cublas_bf16 196.6 
+R 60 gateup 16 ours 94.2 cfg=271242
+R 60 gateup 32 cublas_bf16 198.7 
+R 60 gateup 32 ours 98.3 cfg=78442
+R 60 gateup 64 cublas_bf16 199.7 
+R 60 gateup 64 ours 104.4 cfg=633841
+R 60 down 8 spinfer 69.6 
+R 60 down 8 spinferE 69.6 
+R 60 down 8 cublas_fp16 104.4 
+R 60 down 16 spinfer 70.7 
+R 60 down 16 spinferE 69.6 
+R 60 down 16 cublas_fp16 108.5 
+R 60 down 32 spinfer 71.7 
+R 60 down 32 spinferE 70.7 
+R 60 down 32 cublas_fp16 110.6 
+R 60 down 64 spinfer 73.7 
+R 60 down 64 spinferE 74.8 
+R 60 down 64 cublas_fp16 112.6 
+R 60 down 8 flashllm 94.0 
+R 60 down 16 flashllm 94.0 
+R 60 down 32 flashllm 95.0 
+R 60 down 64 flashllm 94.0 
+R 60 down 1 cublas_bf16 103.5 
+R 60 down 1 ours 53.2 cfg=271133
+R 60 down 8 cublas_bf16 104.4 
+R 60 down 8 ours 53.2 cfg=271133
+R 60 down 16 cublas_bf16 104.4 
+R 60 down 16 ours 55.3 cfg=271242
+R 60 down 32 cublas_bf16 107.5 
+R 60 down 32 ours 57.3 cfg=78442
+R 60 down 64 cublas_bf16 117.8 
+R 60 down 64 ours 59.4 cfg=633841
+DONE

@@ -1,0 +1,33 @@
+F dense 128x256            effd=1.007 exps=11 patched=0  all ok
+F 50% 1024x4096            effd=0.507 exps=11 patched=0  all ok
+F 70% 512x2048             effd=0.308 exps=11 patched=0  all ok
+F 99% 256x4096 (big gaps)  effd=0.073 exps=11 patched=0  all ok
+F all zero 64x128          effd=0.008 exps=0 patched=0  all ok
+F mixed rows 320x1024      effd=0.432 exps=11 patched=0  all ok
+F 2:4 like 256x1024        effd=0.506 exps=11 patched=0  all ok
+F 20 exponents 512x2048    effd=0.513 exps=20 patched=3142  all ok
+F2 dense 128x256            effd=1.007 exps=11 patched=0  all ok
+F2 50% 1024x4096            effd=0.507 exps=11 patched=0  all ok
+F2 70% 512x2048             effd=0.308 exps=11 patched=0  all ok
+F2 99% 256x4096 (big gaps)  effd=0.073 exps=11 patched=0  all ok
+F2 all zero 64x128          effd=0.008 exps=0 patched=0  all ok
+F2 mixed rows 320x1024      effd=0.432 exps=11 patched=0  all ok
+F2 2:4 like 256x1024        effd=0.506 exps=11 patched=0  all ok
+F2 20 exponents 512x2048    effd=0.514 exps=20 patched=3099  all ok
+FP dense 128x256            effd=1.007 exps=11 patched=0  all ok
+FP 50% 1024x4096            effd=0.507 exps=11 patched=0  all ok
+FP 70% 512x2048             effd=0.309 exps=11 patched=0  all ok
+FP 99% 256x4096 (big gaps)  effd=0.073 exps=11 patched=0  all ok
+FP all zero 64x128          skipped (row-block grouping needs RB divisible by the group size)
+FP mixed rows 320x1024      skipped (row-block grouping needs RB divisible by the group size)
+FP 2:4 like 256x1024        effd=0.506 exps=11 patched=0  all ok
+FP 20 exponents 512x2048    effd=0.514 exps=20 patched=3136  all ok
+F4 dense 128x256            effd=1.007 exps=11 patched=0  all ok
+F4 50% 1024x4096            effd=0.507 exps=11 patched=0  all ok
+F4 70% 512x2048             effd=0.308 exps=11 patched=0  all ok
+F4 99% 256x4096 (big gaps)  effd=0.073 exps=11 patched=0  all ok
+F4 all zero 64x128          skipped (row-block grouping needs RB divisible by the group size)
+F4 mixed rows 320x1024      skipped (row-block grouping needs RB divisible by the group size)
+F4 2:4 like 256x1024        effd=0.506 exps=11 patched=0  all ok
+F4 20 exponents 512x2048    effd=0.515 exps=20 patched=3143  all ok
+F ALL PASSED

@@ -1,0 +1,50 @@
+NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb wanda-50
+q_proj 4096x4096: effd DELTA4-E 0.507 | banded 0.510
+  B=  1: cuBLAS    76.8us | DELTA4-E    52.2us x1.47 [30142] | REG    74.8us x1.03 [40134] (0.70x vs DELTA4-E) err 2.3e-09
+  B=  2: cuBLAS    76.8us | DELTA4-E    52.2us x1.47 [30142] | REG    73.7us x1.04 [40134] (0.71x vs DELTA4-E) err 6.3e-05
+  B=  4: cuBLAS    76.8us | DELTA4-E    52.2us x1.47 [30142] | REG    74.8us x1.03 [40134] (0.70x vs DELTA4-E) err 3.9e-05
+  B=  8: cuBLAS    76.8us | DELTA4-E    53.2us x1.44 [30142] | REG    74.8us x1.03 [40134] (0.71x vs DELTA4-E) err 1.4e-04
+  B= 16: cuBLAS    76.8us | DELTA4-E    53.2us x1.44 [30242] | REG    92.2us x0.83 [40243] (0.58x vs DELTA4-E) err 6.2e-05
+  B= 32: cuBLAS    75.8us | DELTA4-E    55.3us x1.37 [30432] | REG   127.0us x0.60 [40432] (0.44x vs DELTA4-E) err 3.8e-03
+  B= 64: cuBLAS    76.8us | DELTA4-E    71.7us x1.07 [30822] | REG   134.1us x0.57 [40822] (0.53x vs DELTA4-E) err 9.3e-05
+k_proj 1024x4096: effd DELTA4-E 0.507 | banded 0.510
+  B=  1: cuBLAS    31.7us | DELTA4-E    23.6us x1.35 [30142] | REG    31.7us x1.00 [40134] (0.74x vs DELTA4-E) err 0.0e+00
+  B=  2: cuBLAS    28.7us | DELTA4-E    23.6us x1.22 [30142] | REG    30.7us x0.93 [40134] (0.77x vs DELTA4-E) err 2.6e-03
+  B=  4: cuBLAS    29.7us | DELTA4-E    23.6us x1.26 [30142] | REG    30.7us x0.97 [40134] (0.77x vs DELTA4-E) err 2.5e-03
+  B=  8: cuBLAS    29.7us | DELTA4-E    24.6us x1.21 [30142] | REG    31.7us x0.94 [40134] (0.77x vs DELTA4-E) err 2.6e-03
+  B= 16: cuBLAS    30.7us | DELTA4-E    24.6us x1.25 [30242] | REG    34.8us x0.88 [40243] (0.71x vs DELTA4-E) err 2.6e-03
+  B= 32: cuBLAS    27.6us | DELTA4-E    24.6us x1.12 [30432] | REG    44.1us x0.63 [40432] (0.56x vs DELTA4-E) err 2.6e-03
+  B= 64: cuBLAS    30.7us | DELTA4-E    30.7us x1.00 [30822] | REG    47.1us x0.65 [40822] (0.65x vs DELTA4-E) err 2.6e-03
+fused qkv 6144x4096: effd DELTA4-E 0.507 | banded 0.510
+  B=  1: cuBLAS    99.3us | DELTA4-E    68.6us x1.45 [30142] | REG   105.5us x0.94 [40134] (0.65x vs DELTA4-E) err 3.2e-08
+  B=  2: cuBLAS   101.4us | DELTA4-E    67.6us x1.50 [30142] | REG   105.5us x0.96 [40134] (0.64x vs DELTA4-E) err 3.4e-05
+  B=  4: cuBLAS   101.4us | DELTA4-E    68.6us x1.48 [30142] | REG   106.5us x0.95 [40134] (0.64x vs DELTA4-E) err 8.5e-05
+  B=  8: cuBLAS   101.4us | DELTA4-E    68.6us x1.48 [30142] | REG   106.5us x0.95 [40134] (0.64x vs DELTA4-E) err 9.0e-05
+  B= 16: cuBLAS   101.4us | DELTA4-E    70.7us x1.43 [30242] | REG   128.0us x0.79 [40243] (0.55x vs DELTA4-E) err 9.8e-05
+  B= 32: cuBLAS   106.5us | DELTA4-E    72.7us x1.46 [30432] | REG   182.3us x0.58 [40432] (0.40x vs DELTA4-E) err 3.3e-03
+  B= 64: cuBLAS   107.5us | DELTA4-E    96.3us x1.12 [30822] | REG   192.5us x0.56 [40822] (0.50x vs DELTA4-E) err 3.3e-03
+o_proj 4096x4096: effd DELTA4-E 0.507 | banded 0.510
+  B=  1: cuBLAS    74.8us | DELTA4-E    53.2us x1.40 [30142] | REG    74.8us x1.00 [40134] (0.71x vs DELTA4-E) err 0.0e+00
+  B=  2: cuBLAS    76.8us | DELTA4-E    53.2us x1.44 [30142] | REG    73.7us x1.04 [40134] (0.72x vs DELTA4-E) err 6.4e-05
+  B=  4: cuBLAS    76.8us | DELTA4-E    53.2us x1.44 [30142] | REG    73.7us x1.04 [40134] (0.72x vs DELTA4-E) err 1.2e-04
+  B=  8: cuBLAS    76.8us | DELTA4-E    53.2us x1.44 [30142] | REG    74.8us x1.03 [40134] (0.71x vs DELTA4-E) err 1.1e-04
+  B= 16: cuBLAS    76.8us | DELTA4-E    55.3us x1.39 [30242] | REG    92.2us x0.83 [40243] (0.60x vs DELTA4-E) err 6.9e-05
+  B= 32: cuBLAS    75.8us | DELTA4-E    57.3us x1.32 [30432] | REG   126.0us x0.60 [40432] (0.46x vs DELTA4-E) err 3.8e-03
+  B= 64: cuBLAS    75.8us | DELTA4-E    73.7us x1.03 [30822] | REG   133.1us x0.57 [40822] (0.55x vs DELTA4-E) err 9.9e-05
+fused gate+up 24576x4096: effd DELTA4-E 0.507 | banded 0.510
+  B=  1: cuBLAS   293.9us | DELTA4-E   227.3us x1.29 [30142] | REG   364.5us x0.81 [40134] (0.62x vs DELTA4-E) err 6.1e-05
+  B=  2: cuBLAS   332.8us | DELTA4-E   227.8us x1.46 [30142] | REG   364.5us x0.91 [40134] (0.63x vs DELTA4-E) err 7.2e-05
+  B=  4: cuBLAS   332.8us | DELTA4-E   227.3us x1.46 [30142] | REG   364.5us x0.91 [40134] (0.62x vs DELTA4-E) err 6.5e-05
+  B=  8: cuBLAS   333.8us | DELTA4-E   229.4us x1.46 [30142] | REG   365.6us x0.91 [40134] (0.63x vs DELTA4-E) err 5.8e-05
+  B= 16: cuBLAS   336.9us | DELTA4-E   236.5us x1.42 [30233] | REG   468.0us x0.72 [40243] (0.51x vs DELTA4-E) err 5.6e-05
+  B= 32: cuBLAS   333.8us | DELTA4-E   245.8us x1.36 [30432] | REG   686.1us x0.49 [40432] (0.36x vs DELTA4-E) err 3.3e-03
+  B= 64: cuBLAS   342.0us | DELTA4-E   308.2us x1.11 [30822] | REG   718.8us x0.48 [40832] (0.43x vs DELTA4-E) err 4.8e-05
+down_proj 4096x12288: effd DELTA4-E 0.507 | banded 0.510
+  B=  1: cuBLAS   164.9us | DELTA4-E   123.9us x1.33 [30142] | REG   190.5us x0.87 [40134] (0.65x vs DELTA4-E) err 5.6e-06
+  B=  2: cuBLAS   203.8us | DELTA4-E   123.9us x1.64 [30142] | REG   190.5us x1.07 [40134] (0.65x vs DELTA4-E) err 1.8e-04
+  B=  4: cuBLAS   203.8us | DELTA4-E   123.9us x1.64 [30142] | REG   190.5us x1.07 [40134] (0.65x vs DELTA4-E) err 1.8e-04
+  B=  8: cuBLAS   203.8us | DELTA4-E   123.9us x1.64 [30142] | REG   190.5us x1.07 [40134] (0.65x vs DELTA4-E) err 2.4e-04
+  B= 16: cuBLAS   204.8us | DELTA4-E   128.0us x1.60 [30233] | REG   240.6us x0.85 [40243] (0.53x vs DELTA4-E) err 1.6e-04
+  B= 32: cuBLAS   199.7us | DELTA4-E   132.1us x1.51 [30432] | REG   350.2us x0.57 [40432] (0.38x vs DELTA4-E) err 1.7e-04
+  B= 64: cuBLAS   208.9us | DELTA4-E   165.9us x1.26 [30822] | REG   368.6us x0.57 [40822] (0.45x vs DELTA4-E) err 2.9e-03
+saved

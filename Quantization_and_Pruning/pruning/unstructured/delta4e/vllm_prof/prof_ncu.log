@@ -1,0 +1,9 @@
+=== decode_bs16 bs=16 skip=700 count=20 19:17:30
+==PROF== Connected to process 2864994 (/usr/bin/python3.12)
+==WARNING== Backing up device memory in system memory. Kernel replay might be slow. Consider using "--replay-mode application" to avoid memory save-and-restore.
+==ERROR== Failed to profile "kernel_unified_attention" in process 2864994
+==PROF== Trying to shutdown target application
+==ERROR== An error occurred while trying to profile.
+==PROF== Report: /home/user/project/vllm_prof/out/ncu/decode_bs16.ncu-rep
+Traceback (most recent call last):
+LookupError: unknown encoding: utf-8-sig

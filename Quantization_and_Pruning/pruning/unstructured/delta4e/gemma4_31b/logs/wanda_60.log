@@ -1,0 +1,18 @@
+[14:54:06] config wanda-60: NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb, 60 layers, layer types ['full_attention', 'sliding_attention']
+[14:54:08] WikiText-2 test: 142 windows x 2048 tokens (BOS + 2047)
+[14:54:14] calibration: (128, 2048) tokens from C4 validation
+[14:54:23] layer 1/60 (sliding_attention) done, sparsity 0.5999, 20s
+[14:55:19] layer 7/60 (sliding_attention) done, sparsity 0.5999, 76s
+[14:56:15] layer 13/60 (sliding_attention) done, sparsity 0.5999, 132s
+[14:57:11] layer 19/60 (sliding_attention) done, sparsity 0.5999, 188s
+[14:58:07] layer 25/60 (sliding_attention) done, sparsity 0.5999, 244s
+[14:59:02] layer 31/60 (sliding_attention) done, sparsity 0.5999, 299s
+[14:59:58] layer 37/60 (sliding_attention) done, sparsity 0.5999, 355s
+[15:00:54] layer 43/60 (sliding_attention) done, sparsity 0.5999, 411s
+[15:01:49] layer 49/60 (sliding_attention) done, sparsity 0.5999, 466s
+[15:02:45] layer 55/60 (sliding_attention) done, sparsity 0.5999, 522s
+[15:03:31] layer 60/60 (full_attention) done, sparsity 0.5999, 569s
+[15:03:41] WikiText-2 test perplexity: 10.197 (142 x 2048 tokens)
+[15:03:41] sparsity of decoder linear weights: 0.5999
+[15:03:42] saved to /data/models/gemma-4-31B-wanda-60
+[15:03:42] done in 579s

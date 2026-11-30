@@ -1,0 +1,8 @@
+{
+ "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb",
+ "sms": 46,
+ "cc": "12.0",
+ "mem_gib": 23.625,
+ "l2_mb": 32.0,
+ "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 2430 MHz, 180 MHz, 12481 MHz"
+}

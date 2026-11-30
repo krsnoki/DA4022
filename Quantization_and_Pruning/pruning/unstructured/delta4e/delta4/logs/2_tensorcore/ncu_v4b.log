@@ -1,0 +1,36 @@
+== cfg 571142 B=8
+    dram__throughput.avg.pct_of_peak_sustained_elapsed                 %        71.62
+    gpu__time_duration.sum                                            us        90.21
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                      743
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                3,858,981
+    smsp__inst_executed.sum                                         inst   73,277,504
+    smsp__pcsamp_sample_count                                                   8,860
+    smsp__pcsamp_warps_issue_stalled_barrier                        warp        2,225
+    smsp__pcsamp_warps_issue_stalled_wait                           warp        2,297
+== cfg 271142 B=8
+    dram__throughput.avg.pct_of_peak_sustained_elapsed                 %        72.46
+    gpu__time_duration.sum                                            us        89.12
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                  386,041
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                4,076,516
+    smsp__inst_executed.sum                                         inst   66,986,111
+    smsp__pcsamp_sample_count                                                   8,734
+    smsp__pcsamp_warps_issue_stalled_barrier                        warp        2,808
+    smsp__pcsamp_warps_issue_stalled_wait                           warp        1,832
+== cfg 530841 B=64
+    dram__throughput.avg.pct_of_peak_sustained_elapsed                 %        57.90
+    gpu__time_duration.sum                                            us       119.14
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                        0
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                3,768,478
+    smsp__inst_executed.sum                                         inst   73,309,575
+    smsp__pcsamp_sample_count                                                  11,688
+    smsp__pcsamp_warps_issue_stalled_barrier                        warp        2,381
+    smsp__pcsamp_warps_issue_stalled_wait                           warp        3,659
+== cfg 230841 B=64
+    dram__throughput.avg.pct_of_peak_sustained_elapsed                 %        63.43
+    gpu__time_duration.sum                                            us       108.67
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                  385,161
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                4,368,419
+    smsp__inst_executed.sum                                         inst   64,188,092
+    smsp__pcsamp_sample_count                                                  10,584
+    smsp__pcsamp_warps_issue_stalled_barrier                        warp        2,368
+    smsp__pcsamp_warps_issue_stalled_wait                           warp        2,934

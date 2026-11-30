@@ -1,0 +1,64 @@
+Qwen3-8B-wanda-50, NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb, format auto, 64 decode steps, 67 distinct prompts
+  dense  B=  1:   23.45 ms/step      42.6 tok/s
+  dense  B=  4:   25.25 ms/step     158.4 tok/s
+  dense  B= 16:   28.31 ms/step     565.2 tok/s
+  dense  B= 32:   31.87 ms/step    1004.2 tok/s
+  dense  B= 64:   38.02 ms/step    1683.1 tok/s
+   tuned d4 6144x4096 B=1: cfg 141 ksplit 8 (79.9 us)
+   tuned d4 6144x4096 B=4: cfg 20133 ksplit 1 (79.9 us)
+   tuned d4 6144x4096 B=16: cfg 20233 ksplit 1 (80.9 us)
+   tuned d4 6144x4096 B=32: cfg 821 ksplit 6 (92.2 us)
+   tuned d4 6144x4096 B=64: cfg 821 ksplit 6 (96.3 us)
+   tuned d4e 6144x4096 B=1: cfg 30142 ksplit 1 (67.6 us)
+   tuned d4e 6144x4096 B=4: cfg 30142 ksplit 1 (67.6 us)
+   tuned d4e 6144x4096 B=16: cfg 30233 ksplit 1 (70.7 us)
+   tuned d4e 6144x4096 B=32: cfg 30422 ksplit 1 (91.1 us)
+   tuned d4e 6144x4096 B=64: cfg 30831 ksplit 1 (123.9 us)
+   format for (6144, 4096): d4e
+   tuned d4 24576x4096 B=1: cfg 20133 ksplit 1 (225.3 us)
+   tuned d4 24576x4096 B=4: cfg 20133 ksplit 1 (225.3 us)
+   tuned d4 24576x4096 B=16: cfg 20233 ksplit 1 (230.4 us)
+   tuned d4 24576x4096 B=32: cfg 821 ksplit 6 (259.1 us)
+   tuned d4 24576x4096 B=64: cfg 821 ksplit 6 (270.3 us)
+   tuned d4e 24576x4096 B=1: cfg 30142 ksplit 1 (227.3 us)
+   tuned d4e 24576x4096 B=4: cfg 30142 ksplit 1 (228.4 us)
+   tuned d4e 24576x4096 B=16: cfg 30233 ksplit 1 (236.5 us)
+   tuned d4e 24576x4096 B=32: cfg 30422 ksplit 1 (290.8 us)
+   tuned d4e 24576x4096 B=64: cfg 30831 ksplit 1 (450.6 us)
+   format for (24576, 4096): d4
+   tuned d4 4096x4096 B=1: cfg 130 ksplit 2 (61.4 us)
+   tuned d4 4096x4096 B=4: cfg 421 ksplit 8 (63.5 us)
+   tuned d4 4096x4096 B=16: cfg 20242 ksplit 1 (69.6 us)
+   tuned d4 4096x4096 B=32: cfg 20432 ksplit 1 (74.8 us)
+   tuned d4 4096x4096 B=64: cfg 831 ksplit 4 (81.9 us)
+   tuned d4e 4096x4096 B=1: cfg 30133 ksplit 1 (53.2 us)
+   tuned d4e 4096x4096 B=4: cfg 30133 ksplit 1 (53.2 us)
+   tuned d4e 4096x4096 B=16: cfg 30242 ksplit 1 (74.8 us)
+   tuned d4e 4096x4096 B=32: cfg 30422 ksplit 1 (69.6 us)
+   tuned d4e 4096x4096 B=64: cfg 30831 ksplit 1 (87.0 us)
+   format for (4096, 4096): d4e
+   tuned d4 4096x12288 B=1: cfg 20133 ksplit 1 (129.0 us)
+   tuned d4 4096x12288 B=4: cfg 20133 ksplit 1 (129.0 us)
+   tuned d4 4096x12288 B=16: cfg 20233 ksplit 1 (129.0 us)
+   tuned d4 4096x12288 B=32: cfg 20422 ksplit 1 (155.6 us)
+   tuned d4 4096x12288 B=64: cfg 821 ksplit 8 (174.1 us)
+   tuned d4e 4096x12288 B=1: cfg 30142 ksplit 1 (121.9 us)
+   tuned d4e 4096x12288 B=4: cfg 30142 ksplit 1 (121.9 us)
+   tuned d4e 4096x12288 B=16: cfg 30233 ksplit 1 (126.0 us)
+   tuned d4e 4096x12288 B=32: cfg 30422 ksplit 1 (156.7 us)
+   tuned d4e 4096x12288 B=64: cfg 30831 ksplit 1 (233.5 us)
+   format for (4096, 12288): d4
+   tuned dense 151936x4096 B=1: cfg 60142 ksplit 1 (2082.8 us)
+   tuned dense 151936x4096 B=4: cfg 60142 ksplit 1 (2085.9 us)
+   tuned dense 151936x4096 B=16: cfg 60242 ksplit 1 (2122.8 us)
+   tuned dense 151936x4096 B=32: cfg 60432 ksplit 1 (2284.5 us)
+   tuned dense 151936x4096 B=64: cfg 60831 ksplit 1 (2542.6 us)
+   LM head: 33 exponents, 92817 patches, 0.873 GiB (dense 1.159)
+converted in 21s: weights 15.26 -> 9.88 GiB (x1.54 less)
+  auto  B=  1:   19.85 ms/step      50.4 tok/s  x1.18 vs dense  | tokens identical 78.1%, sequences identical 0%
+  auto  B=  4:   20.43 ms/step     195.8 tok/s  x1.24 vs dense  | tokens identical 77.0%, sequences identical 75%
+  auto  B= 16:   23.72 ms/step     674.5 tok/s  x1.19 vs dense  | tokens identical 70.2%, sequences identical 62%
+  auto  B= 32:   27.95 ms/step    1145.1 tok/s  x1.14 vs dense  | tokens identical 76.1%, sequences identical 66%
+  auto  B= 64:   35.85 ms/step    1785.0 tok/s  x1.06 vs dense  | tokens identical 67.7%, sequences identical 53%
+text (row 0):  area of the square is 169. What is the length of the side of the square? - Brainly.com The area of the square is 169. What is the length of the side of the square? Home > Secondary School > Math > Mi
+saved

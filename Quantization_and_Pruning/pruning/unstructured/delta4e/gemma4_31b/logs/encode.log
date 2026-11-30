@@ -1,0 +1,24 @@
+[15:06:42] 50% layer 1/60: 0.45 GiB so far, mismatches 0, 3s
+[15:06:54] 50% layer 7/60: 3.22 GiB so far, mismatches 0, 15s
+[15:07:05] 50% layer 13/60: 5.99 GiB so far, mismatches 0, 26s
+[15:07:17] 50% layer 19/60: 8.76 GiB so far, mismatches 0, 37s
+[15:07:27] 50% layer 25/60: 11.53 GiB so far, mismatches 0, 47s
+[15:07:38] 50% layer 31/60: 14.29 GiB so far, mismatches 0, 58s
+[15:07:49] 50% layer 37/60: 17.06 GiB so far, mismatches 0, 69s
+[15:08:00] 50% layer 43/60: 19.83 GiB so far, mismatches 0, 81s
+[15:08:12] 50% layer 49/60: 22.60 GiB so far, mismatches 0, 93s
+[15:08:24] 50% layer 55/60: 25.36 GiB so far, mismatches 0, 104s
+[15:08:34] 50% layer 60/60: 27.68 GiB so far, mismatches 0, 114s
+[15:08:34] summary: {"sp": "50", "matrices": 240, "all_mult64": true, "all_pair2": true, "total_mismatches": 0, "max_rand_err": 1.5311186871258542e-05, "dense_gib": 54.55078125, "enc_gib": 27.67885883152485, "effd": 0.5073961948349703, "patches": 0, "max_nexp": 15}
+[15:08:36] 60% layer 1/60: 0.36 GiB so far, mismatches 0, 2s
+[15:08:47] 60% layer 7/60: 2.59 GiB so far, mismatches 0, 12s
+[15:08:56] 60% layer 13/60: 4.81 GiB so far, mismatches 0, 21s
+[15:09:07] 60% layer 19/60: 7.04 GiB so far, mismatches 0, 32s
+[15:09:16] 60% layer 25/60: 9.27 GiB so far, mismatches 0, 42s
+[15:09:26] 60% layer 31/60: 11.49 GiB so far, mismatches 0, 51s
+[15:09:36] 60% layer 37/60: 13.71 GiB so far, mismatches 0, 61s
+[15:09:46] 60% layer 43/60: 15.93 GiB so far, mismatches 0, 72s
+[15:09:56] 60% layer 49/60: 18.16 GiB so far, mismatches 0, 82s
+[15:10:07] 60% layer 55/60: 20.38 GiB so far, mismatches 0, 92s
+[15:10:15] 60% layer 60/60: 22.24 GiB so far, mismatches 0, 100s
+[15:10:15] summary: {"sp": "60", "matrices": 240, "all_mult64": true, "all_pair2": true, "total_mismatches": 0, "max_rand_err": 1.545684972370509e-05, "dense_gib": 54.55078125, "enc_gib": 22.24104206264019, "effd": 0.40771262212931536, "patches": 0, "max_nexp": 15}

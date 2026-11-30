@@ -1,0 +1,6 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+39.2,10196660,206,49498.3,50496.0,9792,53248,6302.6,nvjet_sm120_hsh_mma_128x8x64_5_32x8x64_tmaAB_alignCD4_splitK_TNNN
+29.1,7581592,207,36626.0,37215.0,15968,39168,3288.9,SpMM_Kernel_bitmap_v3
+28.0,7285720,206,35367.6,35776.0,19072,37664,2688.1,SpMM_Kernel_bitmap_v3E
+2.5,656448,413,1589.5,1568.0,1472,1952,55.7,SplitK_Reduction
+1.2,304160,206,1476.5,1440.0,1344,2784,145.8,splitKreduce_kernel

@@ -1,0 +1,18 @@
+# Python / build outputs
+__pycache__/
+*.pyc
+*.o
+*.so
+# compiled benchmark binaries (build with the scripts next to them)
+spinfer_e/bench_spinfer_e
+baselines/zipserv/test_mm_real
+# large profiler outputs (not shipped; the numbers are in the text logs and CSV summaries)
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+*_cuda_gpu_trace_base.csv
+vllm_prof/out/windows_list.csv
+vllm_prof/out/ncu/
+# run markers
+**/logs/**/done_*
+**/logs/done_*

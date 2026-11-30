@@ -1,0 +1,9 @@
+{
+  "config": "wanda-70",
+  "sparsity": 0.699951171875,
+  "nsamples": 128,
+  "seed": 0,
+  "wikitext2_ppl": 64.75113677978516,
+  "sample": "Okay, I'm going to explain why the sky is blue. Let me think about the sky. I'm going to explain why the sky is blue. I'm going to explain why the sky is blue. I'm going to explain why the sky is blue. I'm going to explain why the sky is blue. I'm going to explain why the sky is blue. I'm going to explain",
+  "path": "/data/models/Qwen3-8B-wanda-70"
+}

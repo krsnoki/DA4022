@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 175/399 [00:00<00:00, 1749.27it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2964.41it/s]
+Qwen3-8B-wanda-50 dense : weights  15.26 GiB,  22.27 tok/s
+converted to DELTA4 in 5s; decoder linears 12.94 -> 8.09 GiB (effd 0.626)
+Qwen3-8B-wanda-50 DELTA4: weights  10.41 GiB,  23.25 tok/s  (x1.04 speed, x1.47 less memory, 78% tokens identical to dense)
+text:  area of the square is 169 square inches. What is the length of the side of the square? - Brainly.com james123456789 04/23/2020 Math Middle School answered The area of the square is 169 square inches. What is the length of the side of the square? Answer Answer: 13 inches Explanation: The area of a s
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10045.72it/s]
+Qwen3-8B-wanda-50-fused dense : weights  15.26 GiB,  22.23 tok/s
+converted to DELTA4 (fused qkv, gate/up) in 5s; decoder linears 12.94 -> 8.09 GiB (effd 0.626)
+Qwen3-8B-wanda-50-fused DELTA4: weights  10.41 GiB,  26.91 tok/s  (x1.21 speed, x1.47 less memory, 0% tokens identical to dense)
+text: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 130/399 [00:00<00:00, 1285.70it/s]Loading weights:  70%|██████▉   | 279/399 [00:00<00:00, 1404.62it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 1757.00it/s]
+Qwen3-8B-wanda-60 dense : weights  15.26 GiB,  22.15 tok/s
+converted to DELTA4 in 4s; decoder linears 12.94 -> 6.48 GiB (effd 0.501)
+Qwen3-8B-wanda-60 DELTA4: weights   8.80 GiB,  23.15 tok/s  (x1.05 speed, x1.73 less memory, 100% tokens identical to dense)
+text: , the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10186.55it/s]
+Qwen3-8B-wanda-60-fused dense : weights  15.26 GiB,  22.27 tok/s
+converted to DELTA4 (fused qkv, gate/up) in 4s; decoder linears 12.94 -> 6.48 GiB (effd 0.501)
+Qwen3-8B-wanda-60-fused DELTA4: weights   8.80 GiB,  27.11 tok/s  (x1.22 speed, x1.73 less memory, 3% tokens identical to dense)
+text: ,,, and, and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and

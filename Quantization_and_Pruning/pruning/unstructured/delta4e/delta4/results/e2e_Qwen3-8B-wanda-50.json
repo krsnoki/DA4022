@@ -1,0 +1,15 @@
+{
+ "model": "Qwen3-8B-wanda-50",
+ "ntokens": 100,
+ "dense_gib": 15.256433486938477,
+ "delta4_gib": 10.411396599840373,
+ "linear_dense_gib": 12.9375,
+ "linear_delta4_gib": 8.092463112901896,
+ "tps_dense": 22.244442660115233,
+ "tps_delta4": 23.12529300803907,
+ "same_tokens": 0.7799999713897705,
+ "first_diff": 2,
+ "graph_tps_dense": 23.097940940828853,
+ "graph_tps_delta4": 31.514404633307663,
+ "peak_alloc_gib": 10.593795776367188
+}

@@ -1,0 +1,35 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  31%|███       | 124/399 [00:00<00:00, 1236.57it/s]Loading weights:  62%|██████▏   | 248/399 [00:00<00:00, 1022.28it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 1649.72it/s]
+Qwen3-8B-wanda-60, NVIDIA RTX PRO 6000 Blackwell Server Edition, format fast2p, 64 decode steps, 67 distinct prompts
+  dense  B=  1:   14.17 ms/step      70.6 tok/s
+  dense  B=  4:   15.17 ms/step     263.7 tok/s
+  dense  B= 16:   16.48 ms/step     970.9 tok/s
+  dense  B= 32:   18.73 ms/step    1708.2 tok/s
+  dense  B= 64:   21.69 ms/step    2950.8 tok/s
+   tuned fast2p 6144x4096 B=1: cfg 271133 ksplit 1 (35.8 us)
+   tuned fast2p 6144x4096 B=4: cfg 271133 ksplit 1 (36.8 us)
+   tuned fast2p 6144x4096 B=16: cfg 78242 ksplit 1 (36.9 us)
+   tuned fast2p 6144x4096 B=32: cfg 78442 ksplit 1 (37.9 us)
+   tuned fast2p 6144x4096 B=64: cfg 634861 ksplit 1 (38.9 us)
+   tuned fast2p 24576x4096 B=1: cfg 271142 ksplit 1 (94.2 us)
+   tuned fast2p 24576x4096 B=4: cfg 271142 ksplit 1 (94.2 us)
+   tuned fast2p 24576x4096 B=16: cfg 78242 ksplit 1 (94.2 us)
+   tuned fast2p 24576x4096 B=32: cfg 78442 ksplit 1 (98.3 us)
+   tuned fast2p 24576x4096 B=64: cfg 634841 ksplit 1 (104.4 us)
+   tuned fast2p 4096x4096 B=1: cfg 271142 ksplit 1 (28.7 us)
+   tuned fast2p 4096x4096 B=4: cfg 271142 ksplit 1 (28.7 us)
+   tuned fast2p 4096x4096 B=16: cfg 78242 ksplit 1 (28.7 us)
+   tuned fast2p 4096x4096 B=32: cfg 634442 ksplit 1 (30.7 us)
+   tuned fast2p 4096x4096 B=64: cfg 230861 ksplit 1 (31.7 us)
+   tuned fast2p 4096x12288 B=1: cfg 271133 ksplit 1 (55.3 us)
+   tuned fast2p 4096x12288 B=4: cfg 271133 ksplit 1 (55.3 us)
+   tuned fast2p 4096x12288 B=16: cfg 271242 ksplit 1 (56.3 us)
+   tuned fast2p 4096x12288 B=32: cfg 78442 ksplit 1 (58.4 us)
+   tuned fast2p 4096x12288 B=64: cfg 634861 ksplit 1 (59.4 us)
+converted in 62s: weights 15.26 -> 7.59 GiB (x2.01 less)
+  fast2p B=  1:    9.54 ms/step     104.8 tok/s  x1.49 vs dense  | tokens identical 100.0%, sequences identical 100%
+  fast2p B=  4:   10.16 ms/step     393.7 tok/s  x1.49 vs dense  | tokens identical 100.0%, sequences identical 100%
+  fast2p B= 16:   11.76 ms/step    1360.2 tok/s  x1.40 vs dense  | tokens identical 77.6%, sequences identical 69%
+  fast2p B= 32:   13.36 ms/step    2395.5 tok/s  x1.40 vs dense  | tokens identical 67.9%, sequences identical 56%
+  fast2p B= 64:   16.99 ms/step    3766.0 tok/s  x1.28 vs dense  | tokens identical 77.5%, sequences identical 70%
+text (row 0): , the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the
+saved

@@ -1,0 +1,31 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 9525.62it/s]
+Qwen3-8B-wanda-50 dense : weights  15.26 GiB,  22.24 tok/s (HF eager),  23.10 tok/s (CUDA graph); graph tokens == eager: 100%
+converted to DELTA4 in 4s; decoder linears 12.94 -> 8.09 GiB (effd 0.626)
+Qwen3-8B-wanda-50 DELTA4: weights  10.41 GiB,  23.13 tok/s (HF eager, x1.04),  31.51 tok/s (CUDA graph, x1.36); x1.47 less memory; 78% tokens identical to dense, first difference at token 2
+text:  area of the square is 169 square inches. What is the length of the side of the square? - Brainly.com james123456789 04/23/2020 Math Middle School answered The area of the square is 169 square inches. What is the length of the side of the square? Answer Answer: 13 inches Explanation: The area of a s
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10143.94it/s]
+Qwen3-8B-wanda-50-fused dense : weights  15.26 GiB,  22.28 tok/s (HF eager),  23.10 tok/s (CUDA graph); graph tokens == eager: 100%
+converted to DELTA4 (fused qkv, gate/up) in 5s; decoder linears 12.94 -> 8.09 GiB (effd 0.626)
+Qwen3-8B-wanda-50-fused DELTA4: weights  10.41 GiB,  24.58 tok/s (HF eager, x1.10),  31.77 tok/s (CUDA graph, x1.38); x1.47 less memory; 100% tokens identical to dense, first difference at token None
+text:  area of a square is 100 square feet. What is the length of the diagonal of the square? - Brainly.com james123456789 04/23/2020 Math Middle School answered The area of a square is 100 square feet. What is the length of the diagonal of the square? Answer Answer: 10√2 feet Explanation: The area of a s
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10638.81it/s]
+Qwen3-8B-wanda-60 dense : weights  15.26 GiB,  22.24 tok/s (HF eager),  23.10 tok/s (CUDA graph); graph tokens == eager: 100%
+converted to DELTA4 in 4s; decoder linears 12.94 -> 6.48 GiB (effd 0.501)
+Qwen3-8B-wanda-60 DELTA4: weights   8.80 GiB,  23.46 tok/s (HF eager, x1.05),  37.74 tok/s (CUDA graph, x1.63); x1.73 less memory; 100% tokens identical to dense, first difference at token None
+text: , the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10425.92it/s]
+Qwen3-8B-wanda-60-fused dense : weights  15.26 GiB,  22.25 tok/s (HF eager),  23.10 tok/s (CUDA graph); graph tokens == eager: 100%
+converted to DELTA4 (fused qkv, gate/up) in 4s; decoder linears 12.94 -> 6.48 GiB (effd 0.501)
+Qwen3-8B-wanda-60-fused DELTA4: weights   8.80 GiB,  24.26 tok/s (HF eager, x1.09),  38.06 tok/s (CUDA graph, x1.65); x1.73 less memory; 100% tokens identical to dense, first difference at token None
+text: , the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the, the
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 130/399 [00:00<00:00, 1298.73it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3101.50it/s]
+Qwen3-8B-wanda-70 dense : weights  15.26 GiB,  22.17 tok/s (HF eager),  23.10 tok/s (CUDA graph); graph tokens == eager: 100%
+converted to DELTA4 in 3s; decoder linears 12.94 -> 4.88 GiB (effd 0.377)
+Qwen3-8B-wanda-70 DELTA4: weights   7.20 GiB,  23.07 tok/s (HF eager, x1.04),  47.19 tok/s (CUDA graph, x2.04); x2.12 less memory; 100% tokens identical to dense, first difference at token None
+text: in the case of the problem, the problem is solved by the following steps:  The problem is solved by the following steps:  The problem is solved by the following steps:  The problem is solved by the following steps:  The problem is solved by the following steps:  The problem is solved by the followin
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10074.75it/s]
+Qwen3-8B-wanda-70-fused dense : weights  15.26 GiB,  22.21 tok/s (HF eager),  23.10 tok/s (CUDA graph); graph tokens == eager: 100%
+converted to DELTA4 (fused qkv, gate/up) in 3s; decoder linears 12.94 -> 4.88 GiB (effd 0.377)
+Qwen3-8B-wanda-70-fused DELTA4: weights   7.20 GiB,  24.11 tok/s (HF eager, x1.09),  47.65 tok/s (CUDA graph, x2.06); x2.12 less memory; 100% tokens identical to dense, first difference at token None
+text: in the case of the problem, the problem is solved by the following steps:  The problem is solved by the following steps:  The problem is solved by the following steps:  The problem is solved by the following steps:  The problem is solved by the following steps:  The problem is solved by the followin
+E2E_DONE

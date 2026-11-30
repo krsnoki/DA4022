@@ -1,0 +1,110 @@
+layers on NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb, cuSPARSELt 801
+USDT:2026-10-16 13:39:30 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:30 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:30 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:31 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:32 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:32 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:34 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:34 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:34 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:34 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  self_attn.q_proj       4096x4096   batch1: dense  121.8us | 2:4 cuSPARSELt 1561.2us (x0.08) | DELTA4 unstr-50%   88.1us (x1.38) | bytes 2:4 0.562 D4 0.625 || batch16: dense 131.6 2:4 1252.8 (x0.11) D4 408.2 (x0.32)
+      GPU kernel time only, batch1: dense  121.6us | 2:4   77.6us (x1.57) | DELTA4   84.4us (x1.44) || batch16: dense 128.5 2:4 75.6 (x1.70); 2:4 kernels: ['Memcpy DtoD (Device -> Device)', 'sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x']
+USDT:2026-10-16 13:39:36 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:36 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:36 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:36 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:37 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:37 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:39 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:39 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:39 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:39 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  self_attn.k_proj       1024x4096   batch1: dense   47.1us | 2:4 cuSPARSELt 1439.5us (x0.03) | DELTA4 unstr-50%   34.8us (x1.35) | bytes 2:4 0.562 D4 0.625 || batch16: dense 57.0 2:4 1501.3 (x0.04) D4 165.4 (x0.34)
+      GPU kernel time only, batch1: dense   43.6us | 2:4   43.8us (x1.00) | DELTA4   32.5us (x1.34) || batch16: dense 55.6 2:4 42.7 (x1.30); 2:4 kernels: ['Memcpy DtoD (Device -> Device)', 'sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x']
+USDT:2026-10-16 13:39:41 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:41 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:41 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:41 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:42 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:42 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:44 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:44 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:44 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:45 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  self_attn.v_proj       1024x4096   batch1: dense   47.1us | 2:4 cuSPARSELt 1289.9us (x0.04) | DELTA4 unstr-50%   34.8us (x1.35) | bytes 2:4 0.562 D4 0.625 || batch16: dense 56.7 2:4 1343.9 (x0.04) D4 165.0 (x0.34)
+      GPU kernel time only, batch1: dense   43.5us | 2:4   44.5us (x0.98) | DELTA4   30.9us (x1.41) || batch16: dense 55.7 2:4 42.6 (x1.31); 2:4 kernels: ['Memcpy DtoD (Device -> Device)', 'sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x']
+USDT:2026-10-16 13:39:46 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:46 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:46 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:46 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:47 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:47 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:49 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:50 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:50 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:50 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  self_attn.o_proj       4096x4096   batch1: dense  121.8us | 2:4 cuSPARSELt 1502.2us (x0.08) | DELTA4 unstr-50%   88.1us (x1.38) | bytes 2:4 0.562 D4 0.626 || batch16: dense 131.1 2:4 1199.2 (x0.11) D4 410.6 (x0.32)
+      GPU kernel time only, batch1: dense  121.9us | 2:4   77.4us (x1.58) | DELTA4   84.3us (x1.45) || batch16: dense 128.3 2:4 75.5 (x1.70); 2:4 kernels: ['Memcpy DtoD (Device -> Device)', 'sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x']
+USDT:2026-10-16 13:39:51 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:51 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:51 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:52 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:53 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:53 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:56 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:56 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:56 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:56 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  mlp.gate_proj         12288x4096   batch1: dense  297.0us | 2:4 cuSPARSELt 1676.3us (x0.18) | DELTA4 unstr-50%  215.0us (x1.38) | bytes 2:4 0.562 D4 0.625 || batch16: dense 337.7 2:4 1461.2 (x0.23) D4 2975.7 (x0.11)
+      GPU kernel time only, batch1: dense  297.2us | 2:4  222.1us (x1.34) | DELTA4  215.2us (x1.38) || batch16: dense 336.9 2:4 221.1 (x1.52); 2:4 kernels: ['Memcpy DtoD (Device -> Device)', 'sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x']
+USDT:2026-10-16 13:39:58 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:58 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:58 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:58 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:39:59 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:39:59 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:02 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:02 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:02 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:02 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  mlp.up_proj           12288x4096   batch1: dense  297.0us | 2:4 cuSPARSELt 1627.1us (x0.18) | DELTA4 unstr-50%  215.2us (x1.38) | bytes 2:4 0.562 D4 0.625 || batch16: dense 337.8 2:4 1570.2 (x0.22) D4 2988.0 (x0.11)
+      GPU kernel time only, batch1: dense  297.2us | 2:4  221.9us (x1.34) | DELTA4  216.6us (x1.37) || batch16: dense 337.9 2:4 221.1 (x1.53); 2:4 kernels: ['Memcpy DtoD (Device -> Device)', 'sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x']
+USDT:2026-10-16 13:40:05 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:05 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:05 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:05 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:06 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:06 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:09 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:09 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:09 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:09 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  mlp.down_proj          4096x12288  batch1: dense  295.0us | 2:4 cuSPARSELt 1432.2us (x0.21) | DELTA4 unstr-50%  205.7us (x1.43) | bytes 2:4 0.562 D4 0.625 || batch16: dense 337.9 2:4 1371.3 (x0.25) D4 2829.3 (x0.12)
+      GPU kernel time only, batch1: dense  295.1us | 2:4  221.8us (x1.33) | DELTA4  207.2us (x1.42) || batch16: dense 336.9 2:4 222.8 (x1.51); 2:4 kernels: ['Memcpy DtoD (Device -> Device)', 'sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x']
+USDT:2026-10-16 13:40:11 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:11 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:11 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:11 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:12 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:12 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:15 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:15 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:15 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:15 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  fused qkv              6144x4096   batch1: dense  165.7us | 2:4 cuSPARSELt 1321.0us (x0.13) | DELTA4 unstr-50%  127.2us (x1.30) | bytes 2:4 0.562 D4 0.625 || batch16: dense 195.6 2:4 1557.3 (x0.13) D4 598.1 (x0.33)
+      GPU kernel time only, batch1: dense  165.6us | 2:4  125.9us (x1.32) | DELTA4  124.7us (x1.33) || batch16: dense 192.2 2:4 125.4 (x1.53); 2:4 kernels: ['Memcpy DtoD (Device -> Device)', 'sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x']
+USDT:2026-10-16 13:40:17 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:17 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:17 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:17 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:18 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:18 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:21 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:22 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:22 2916077:2916077 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:22 2916077:2916077 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  fused gate+up         24576x4096   batch1: dense  560.1us | 2:4 cuSPARSELt 1695.9us (x0.33) | DELTA4 unstr-50%  397.3us (x1.41) | bytes 2:4 0.562 D4 0.625 || batch16: dense 596.0 2:4 1597.5 (x0.37) D4 5877.8 (x0.10)
+      GPU kernel time only, batch1: dense  560.7us | 2:4  368.7us (x1.52) | DELTA4  396.4us (x1.41) || batch16: dense 595.5 2:4 368.4 (x1.62); 2:4 kernels: ['Memcpy DtoD (Device -> Device)', 'sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x']
+saved /data/delta4/results/bench24_layers.json

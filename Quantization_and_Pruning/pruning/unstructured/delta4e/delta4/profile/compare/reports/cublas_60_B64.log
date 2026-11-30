@@ -1,0 +1,6 @@
+==PROF== Connected to process 3314962 (/usr/bin/python3.12)
+==PROF== Profiling "Kernel2": 0%....50%....100% - 41 passes
+ran cublas 60 64
+==PROF== Disconnected from process 3314962
+==WARNING== No source files were imported. Check that the target application was compiled with -lineinfo.
+==PROF== Report: /tmp/cmp/flashllm/cublas_60_B64.ncu-rep

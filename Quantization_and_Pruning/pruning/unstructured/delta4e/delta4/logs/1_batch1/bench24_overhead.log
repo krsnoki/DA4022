@@ -1,0 +1,66 @@
+overhead on NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb, cuSPARSELt 801
+USDT:2026-10-16 13:40:41 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:41 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:41 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:41 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:41 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:41 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  R=   256: cuBLAS dense    19.8us | DELTA4 v0 (paper)    19.5us | DELTA4 v1 (stream)    19.5us | DELTA4 tma    23.1us | 2:4 cuSPARSELt  1281.0us | 2:4 cuSPARSELt (kernel only)    23.6us | cuBLAS dense (kernel only)    15.0us | DELTA4 v0 (kernel only)    18.1us
+USDT:2026-10-16 13:40:43 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:44 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:44 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:44 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:44 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:44 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  R=   512: cuBLAS dense    28.7us | DELTA4 v0 (paper)    26.6us | DELTA4 v1 (stream)    27.6us | DELTA4 tma    29.7us | 2:4 cuSPARSELt  1405.0us | 2:4 cuSPARSELt (kernel only)    29.8us | cuBLAS dense (kernel only)    23.3us | DELTA4 v0 (kernel only)    19.8us
+USDT:2026-10-16 13:40:46 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:46 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:46 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:46 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:46 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:46 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  R=  1024: cuBLAS dense    47.5us | DELTA4 v0 (paper)    33.0us | DELTA4 v1 (stream)    33.8us | DELTA4 tma    39.9us | 2:4 cuSPARSELt  1403.0us | 2:4 cuSPARSELt (kernel only)    43.4us | cuBLAS dense (kernel only)    44.0us | DELTA4 v0 (kernel only)    28.7us
+USDT:2026-10-16 13:40:49 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:49 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:49 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:49 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:49 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:49 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  R=  2048: cuBLAS dense    77.0us | DELTA4 v0 (paper)    50.2us | DELTA4 v1 (stream)    53.2us | DELTA4 tma    64.5us | 2:4 cuSPARSELt  1288.7us | 2:4 cuSPARSELt (kernel only)    43.8us | cuBLAS dense (kernel only)    75.0us | DELTA4 v0 (kernel only)    47.4us
+USDT:2026-10-16 13:40:52 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:52 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:52 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:52 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:52 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:52 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  R=  4096: cuBLAS dense   122.9us | DELTA4 v0 (paper)    88.1us | DELTA4 v1 (stream)    92.2us | DELTA4 tma    97.3us | 2:4 cuSPARSELt  1342.5us | 2:4 cuSPARSELt (kernel only)    77.3us | cuBLAS dense (kernel only)   123.4us | DELTA4 v0 (kernel only)    85.1us
+USDT:2026-10-16 13:40:55 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:55 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:55 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:55 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:55 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:55 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  R=  8192: cuBLAS dense   210.9us | DELTA4 v0 (paper)   164.9us | DELTA4 v1 (stream)   152.6us | DELTA4 tma   156.7us | 2:4 cuSPARSELt  1564.4us | 2:4 cuSPARSELt (kernel only)   150.3us | cuBLAS dense (kernel only)   211.9us | DELTA4 v0 (kernel only)   160.9us
+USDT:2026-10-16 13:40:58 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:58 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:58 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:58 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:40:58 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:40:59 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  R= 16384: cuBLAS dense   382.0us | DELTA4 v0 (paper)   288.8us | DELTA4 v1 (stream)   269.8us | DELTA4 tma   274.4us | 2:4 cuSPARSELt  1541.1us | 2:4 cuSPARSELt (kernel only)   265.0us | cuBLAS dense (kernel only)   382.4us | DELTA4 v0 (kernel only)   288.9us
+USDT:2026-10-16 13:41:02 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:41:02 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:41:02 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:41:02 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-10-16 13:41:02 2916141:2916141 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-10-16 13:41:02 2916141:2916141 SyncActivityProfilerHandler.cpp:46] profiler_stop
+  R= 32768: cuBLAS dense   737.6us | DELTA4 v0 (paper)   506.9us | DELTA4 v1 (stream)   502.8us | DELTA4 tma   506.7us | 2:4 cuSPARSELt  1965.1us | 2:4 cuSPARSELt (kernel only)   465.8us | cuBLAS dense (kernel only)   737.7us | DELTA4 v0 (kernel only)   507.2us
+  fit cuBLAS dense         fixed overhead t0 =  31.2 us, streaming bandwidth =   380 GB/s
+  fit DELTA4 v0 (paper)    fixed overhead t0 =  28.0 us, streaming bandwidth =   343 GB/s
+  fit DELTA4 v1 (stream)   fixed overhead t0 =  26.7 us, streaming bandwidth =   350 GB/s
+  fit DELTA4 tma           fixed overhead t0 =  33.9 us, streaming bandwidth =   353 GB/s
+  fit 2:4 cuSPARSELt       fixed overhead t0 = 1311.4 us, streaming bandwidth =   240 GB/s
+  fit 2:4 cuSPARSELt (kernel only) fixed overhead t0 =  27.8 us, streaming bandwidth =   338 GB/s
+  fit cuBLAS dense (kernel only) fixed overhead t0 =  29.9 us, streaming bandwidth =   379 GB/s
+  fit DELTA4 v0 (kernel only) fixed overhead t0 =  24.2 us, streaming bandwidth =   340 GB/s
+saved /data/delta4/results/bench24_overhead.json

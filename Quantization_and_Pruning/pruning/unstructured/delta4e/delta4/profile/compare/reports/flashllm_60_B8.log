@@ -1,0 +1,17 @@
+==PROF== Connected to process 3313916 (/data/baselines/SpInfer/kernel_benchmark/spmm_test_flush)
+==PROF== Profiling "SpMM_Kernel": 0%....50%....100% - 41 passes
+Preparing dense data for GPU...
+Launching CuBlas...
+NumOffsets: 12290, NNZ: 40287720
+Launching Flash-LLM without Ahead of Time Sparse Data Reordering...
+num_global_tiles: 24576, bitmap v3 NNZ: 40355328, bitmap v3 median layer NNZ: 0,  max_nnz_intilev3: 1792 
+Done! Compressed A matrix for bitmap v3 GPU kernel.
+Launching bitmapv3 without Ahead of Time Sparse Data Reordering...
+Split_K = 5
+FlashLLM_v1 	 -> 		 Time/ms: 0.172 	 Performance/TFLOPs: 9.36 	 TotalError: 268.34
+SpInfer    	 -> 		 Time/ms: 0.109 	 Performance/TFLOPs: 14.84 	 TotalError: 268.34
+CuBlas_TC  	 -> 		 Time/ms: 0.194 	 Performance/TFLOPs: 8.32 	 TotalError: 0.00
+==PROF== Disconnected from process 3313916
+==WARNING== No source files were imported. Check that the target application was compiled with -lineinfo.
+==PROF== Report: /tmp/cmp/flashllm/flashllm_60_B8.ncu-rep
+flashllm sk=5

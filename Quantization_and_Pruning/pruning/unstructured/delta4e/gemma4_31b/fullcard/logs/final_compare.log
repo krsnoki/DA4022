@@ -1,0 +1,331 @@
+NVIDIA RTX PRO 6000 Blackwell Server Edition 188 SMs
+R dense L28_qkv 1 zipgemm 139.1 sk=2 ratio=1.404 err=1.188e+00
+R dense L28_qkv 1 cublas_tc_zipharness 152.2 
+R dense L28_qkv 8 zipgemm 139.1 sk=2 ratio=1.404 err=9.191e+00
+R dense L28_qkv 8 cublas_tc_zipharness 176.5 
+R dense L28_qkv 16 zipgemm 139.3 sk=2 ratio=1.404 err=1.865e+01
+R dense L28_qkv 16 cublas_tc_zipharness 179.3 
+R dense L28_qkv 32 zipgemm 141.1 sk=2 ratio=1.404 err=3.719e+01
+R dense L28_qkv 32 cublas_tc_zipharness 186.9 
+R dense L28_qkv 64 zipgemm 146.3 sk=2 ratio=1.404 err=7.453e+01
+R dense L28_qkv 64 cublas_tc_zipharness 185.7 
+R dense L28_o 1 zipgemm 82.0 sk=4 ratio=1.407 err=3.841e-01
+R dense L28_o 1 cublas_tc_zipharness 97.9 
+R dense L28_o 8 zipgemm 81.6 sk=4 ratio=1.407 err=3.077e+00
+R dense L28_o 8 cublas_tc_zipharness 97.7 
+R dense L28_o 16 zipgemm 82.6 sk=4 ratio=1.407 err=6.131e+00
+R dense L28_o 16 cublas_tc_zipharness 98.8 
+R dense L28_o 32 zipgemm 83.8 sk=4 ratio=1.407 err=1.217e+01
+R dense L28_o 32 cublas_tc_zipharness 100.8 
+R dense L28_o 64 zipgemm 86.7 sk=4 ratio=1.407 err=2.449e+01
+R dense L28_o 64 cublas_tc_zipharness 107.4 
+R dense L28_gateup 1 zipgemm 303.1 sk=1 ratio=1.409 err=1.081e-02
+R dense L28_gateup 1 cublas_tc_zipharness 337.1 
+R dense L28_gateup 8 zipgemm 300.0 sk=1 ratio=1.409 err=8.735e-02
+R dense L28_gateup 8 cublas_tc_zipharness 377.7 
+R dense L28_gateup 16 zipgemm 301.5 sk=1 ratio=1.409 err=1.564e-01
+R dense L28_gateup 16 cublas_tc_zipharness 380.4 
+R dense L28_gateup 32 zipgemm 313.8 sk=4 ratio=1.409 err=1.028e+02
+R dense L28_gateup 32 cublas_tc_zipharness 394.3 
+R dense L28_gateup 64 zipgemm 328.4 sk=4 ratio=1.409 err=2.054e+02
+R dense L28_gateup 64 cublas_tc_zipharness 391.4 
+R dense L28_down 1 zipgemm 194.3 sk=4 ratio=1.409 err=4.052e-01
+R dense L28_down 1 cublas_tc_zipharness 191.0 
+R dense L28_down 8 zipgemm 193.7 sk=4 ratio=1.409 err=3.376e+00
+R dense L28_down 8 cublas_tc_zipharness 225.6 
+R dense L28_down 16 zipgemm 194.5 sk=4 ratio=1.409 err=6.750e+00
+R dense L28_down 16 cublas_tc_zipharness 227.3 
+R dense L28_down 32 zipgemm 196.4 sk=4 ratio=1.409 err=1.329e+01
+R dense L28_down 32 cublas_tc_zipharness 237.1 
+R dense L28_down 64 zipgemm 200.1 sk=4 ratio=1.409 err=2.684e+01
+R dense L28_down 64 cublas_tc_zipharness 238.5 
+R dense L29_qk 1 zipgemm 155.2 sk=2 ratio=1.405 err=1.320e+00
+R dense L29_qk 1 cublas_tc_zipharness 166.2 
+R dense L29_qk 8 zipgemm 155.6 sk=2 ratio=1.405 err=1.113e+01
+R dense L29_qk 8 cublas_tc_zipharness 196.4 
+R dense L29_qk 16 zipgemm 155.6 sk=2 ratio=1.405 err=2.210e+01
+R dense L29_qk 16 cublas_tc_zipharness 206.4 
+R dense L29_qk 32 zipgemm 179.0 sk=4 ratio=1.405 err=4.345e+01
+R dense L29_qk 32 cublas_tc_zipharness 204.9 
+R dense L29_qk 64 zipgemm 186.7 sk=4 ratio=1.405 err=8.743e+01
+R dense L29_qk 64 cublas_tc_zipharness 205.8 
+R dense L29_o 1 zipgemm 151.2 sk=4 ratio=1.410 err=4.175e-01
+R dense L29_o 1 cublas_tc_zipharness 153.4 
+R dense L29_o 8 zipgemm 150.9 sk=4 ratio=1.410 err=3.311e+00
+R dense L29_o 8 cublas_tc_zipharness 176.8 
+R dense L29_o 16 zipgemm 151.9 sk=4 ratio=1.410 err=6.696e+00
+R dense L29_o 16 cublas_tc_zipharness 178.1 
+R dense L29_o 32 zipgemm 153.4 sk=4 ratio=1.410 err=1.324e+01
+R dense L29_o 32 cublas_tc_zipharness 183.4 
+R dense L29_o 64 zipgemm 157.4 sk=4 ratio=1.410 err=2.656e+01
+R dense L29_o 64 cublas_tc_zipharness 186.9 
+I 50 L28_qkv export={'bf16_to_fp16_exact': True, 'fp16_subnormal': 0, 'lost_to_zero': 0, 'fp16_exps': 12} spinfer_head=SKIP: a tile has 2408 values > SpInfer's 2304 limit
+R 50 L28_qkv 8 spinfer nan cannot run: SKIP: a tile has 2408 values > SpInfer's 2304 limit
+R 50 L28_qkv 8 flashllm 186.0 
+R 50 L28_qkv 16 flashllm 187.0 
+R 50 L28_qkv 32 flashllm 188.0 
+R 50 L28_qkv 64 flashllm 186.0 
+R 50 L28_qkv 1 cublas_bf16 154.6 
+R 50 L28_qkv 1 ours 100.4 cfg=271142
+R 50 L28_qkv 8 cublas_bf16 179.2 
+R 50 L28_qkv 8 ours 100.4 cfg=271142
+R 50 L28_qkv 16 cublas_bf16 180.2 
+R 50 L28_qkv 16 ours 100.4 cfg=271242
+R 50 L28_qkv 32 cublas_bf16 186.4 
+R 50 L28_qkv 32 ours 100.4 cfg=634442
+R 50 L28_qkv 64 cublas_bf16 185.3 
+R 50 L28_qkv 64 ours 104.4 cfg=230841
+I 50 L28_o export={'bf16_to_fp16_exact': True, 'fp16_subnormal': 1, 'lost_to_zero': 0, 'fp16_exps': 12} spinfer_head=SKIP: a tile has 2800 values > SpInfer's 2304 limit
+R 50 L28_o 8 spinfer nan cannot run: SKIP: a tile has 2800 values > SpInfer's 2304 limit
+R 50 L28_o 8 flashllm 97.0 
+R 50 L28_o 16 flashllm 97.0 
+R 50 L28_o 32 flashllm 99.0 
+R 50 L28_o 64 flashllm 99.0 
+R 50 L28_o 1 cublas_bf16 91.1 
+R 50 L28_o 1 ours 59.4 cfg=271142
+R 50 L28_o 8 cublas_bf16 92.2 
+R 50 L28_o 8 ours 59.4 cfg=271142
+R 50 L28_o 16 cublas_bf16 98.3 
+R 50 L28_o 16 ours 59.4 cfg=271242
+R 50 L28_o 32 cublas_bf16 94.2 
+R 50 L28_o 32 ours 62.5 cfg=271432
+R 50 L28_o 64 cublas_bf16 96.3 
+R 50 L28_o 64 ours 62.5 cfg=634861
+I 50 L28_gateup export={'bf16_to_fp16_exact': True, 'fp16_subnormal': 0, 'lost_to_zero': 0, 'fp16_exps': 10} spinfer_head=M=43008 K=5376 exp_span=[3,12] nnz_padded=115804152 exps=10 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.5658 SpInfer-E 0.4428
+R 50 L28_gateup 8 spinfer 248.8 
+R 50 L28_gateup 8 spinferE 220.2 
+R 50 L28_gateup 8 cublas_fp16 372.7 
+R 50 L28_gateup 16 spinfer 249.9 
+R 50 L28_gateup 16 spinferE 219.1 
+R 50 L28_gateup 16 cublas_fp16 374.8 
+R 50 L28_gateup 32 spinfer 250.9 
+R 50 L28_gateup 32 spinferE 221.2 
+R 50 L28_gateup 32 cublas_fp16 384.0 
+R 50 L28_gateup 64 spinfer 272.4 
+R 50 L28_gateup 64 spinferE 253.9 
+R 50 L28_gateup 64 cublas_fp16 383.0 
+R 50 L28_gateup 8 flashllm 376.0 
+R 50 L28_gateup 16 flashllm 376.0 
+R 50 L28_gateup 32 flashllm 377.0 
+R 50 L28_gateup 64 flashllm 380.0 
+R 50 L28_gateup 1 cublas_bf16 347.1 
+R 50 L28_gateup 1 ours 206.8 cfg=271133
+R 50 L28_gateup 8 cublas_bf16 374.8 
+R 50 L28_gateup 8 ours 206.8 cfg=271142
+R 50 L28_gateup 16 cublas_bf16 375.8 
+R 50 L28_gateup 16 ours 213.0 cfg=271233
+R 50 L28_gateup 32 cublas_bf16 384.0 
+R 50 L28_gateup 32 ours 219.1 cfg=78442
+R 50 L28_gateup 64 cublas_bf16 383.0 
+R 50 L28_gateup 64 ours 233.5 cfg=633841
+I 50 L28_down export={'bf16_to_fp16_exact': True, 'fp16_subnormal': 53, 'lost_to_zero': 0, 'fp16_exps': 12} spinfer_head=M=5376 K=21504 exp_span=[0,11] nnz_padded=57901576 exps=12 low3bits_nonzero=28 E_supported=0 | bytes/dense: SpInfer 0.5658 SpInfer-E 0.4428
+R 50 L28_down 8 spinfer 146.4 
+R 50 L28_down 8 spinferE 0.0 
+R 50 L28_down 8 cublas_fp16 219.1 
+R 50 L28_down 16 spinfer 147.5 
+R 50 L28_down 16 spinferE 0.0 
+R 50 L28_down 16 cublas_fp16 221.2 
+R 50 L28_down 32 spinfer 149.5 
+R 50 L28_down 32 spinferE 0.0 
+R 50 L28_down 32 cublas_fp16 231.4 
+R 50 L28_down 64 spinfer 155.6 
+R 50 L28_down 64 spinferE 0.0 
+R 50 L28_down 64 cublas_fp16 231.4 
+R 50 L28_down 8 flashllm 227.0 
+R 50 L28_down 16 flashllm 227.0 
+R 50 L28_down 32 flashllm 229.0 
+R 50 L28_down 64 flashllm 229.0 
+R 50 L28_down 1 cublas_bf16 188.4 
+R 50 L28_down 1 ours 119.8 cfg=271142
+R 50 L28_down 8 cublas_bf16 219.1 
+R 50 L28_down 8 ours 120.8 cfg=271142
+R 50 L28_down 16 cublas_bf16 221.2 
+R 50 L28_down 16 ours 120.8 cfg=78242
+R 50 L28_down 32 cublas_bf16 227.3 
+R 50 L28_down 32 ours 122.9 cfg=78442
+R 50 L28_down 64 cublas_bf16 231.4 
+R 50 L28_down 64 ours 127.0 cfg=633841
+I 50 L29_qk export={'bf16_to_fp16_exact': True, 'fp16_subnormal': 2, 'lost_to_zero': 0, 'fp16_exps': 13} spinfer_head=M=18432 K=5376 exp_span=[0,12] nnz_padded=49630056 exps=13 low3bits_nonzero=1 E_supported=0 | bytes/dense: SpInfer 0.5658 SpInfer-E 0.4428
+R 50 L29_qk 8 spinfer 119.8 
+R 50 L29_qk 8 spinferE 0.0 
+R 50 L29_qk 8 cublas_fp16 186.4 
+R 50 L29_qk 16 spinfer 120.8 
+R 50 L29_qk 16 spinferE 0.0 
+R 50 L29_qk 16 cublas_fp16 195.6 
+R 50 L29_qk 32 spinfer 122.9 
+R 50 L29_qk 32 spinferE 0.0 
+R 50 L29_qk 32 cublas_fp16 193.5 
+R 50 L29_qk 64 spinfer 136.2 
+R 50 L29_qk 64 spinferE 0.0 
+R 50 L29_qk 64 cublas_fp16 195.6 
+R 50 L29_qk 8 flashllm 198.0 
+R 50 L29_qk 16 flashllm 199.0 
+R 50 L29_qk 32 flashllm 200.0 
+R 50 L29_qk 64 flashllm 199.0 
+R 50 L29_qk 1 cublas_bf16 170.0 
+R 50 L29_qk 1 ours 106.5 cfg=271133
+R 50 L29_qk 8 cublas_bf16 196.6 
+R 50 L29_qk 8 ours 106.5 cfg=271133
+R 50 L29_qk 16 cublas_bf16 198.7 
+R 50 L29_qk 16 ours 108.5 cfg=271242
+R 50 L29_qk 32 cublas_bf16 200.7 
+R 50 L29_qk 32 ours 110.6 cfg=78442
+R 50 L29_qk 64 cublas_bf16 199.7 
+R 50 L29_qk 64 ours 114.7 cfg=633841
+I 50 L29_o export={'bf16_to_fp16_exact': True, 'fp16_subnormal': 0, 'lost_to_zero': 0, 'fp16_exps': 11} spinfer_head=SKIP: a tile has 3056 values > SpInfer's 2304 limit
+R 50 L29_o 8 spinfer nan cannot run: SKIP: a tile has 3056 values > SpInfer's 2304 limit
+R 50 L29_o 8 flashllm 185.0 
+R 50 L29_o 16 flashllm 186.0 
+R 50 L29_o 32 flashllm 186.0 
+R 50 L29_o 64 flashllm 186.0 
+R 50 L29_o 1 cublas_bf16 148.5 
+R 50 L29_o 1 ours 100.4 cfg=271142
+R 50 L29_o 8 cublas_bf16 172.0 
+R 50 L29_o 8 ours 100.4 cfg=271142
+R 50 L29_o 16 cublas_bf16 173.1 
+R 50 L29_o 16 ours 102.4 cfg=271242
+R 50 L29_o 32 cublas_bf16 176.1 
+R 50 L29_o 32 ours 102.4 cfg=78442
+R 50 L29_o 64 cublas_bf16 178.2 
+R 50 L29_o 64 ours 105.5 cfg=634861
+I 60 L28_qkv export={'bf16_to_fp16_exact': True, 'fp16_subnormal': 0, 'lost_to_zero': 0, 'fp16_exps': 12} spinfer_head=M=16384 K=5376 exp_span=[1,12] nnz_padded=35316800 exps=12 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.4659 SpInfer-E 0.3679
+R 60 L28_qkv 8 spinfer 94.2 
+R 60 L28_qkv 8 spinferE 89.1 
+R 60 L28_qkv 8 cublas_fp16 170.0 
+R 60 L28_qkv 16 spinfer 96.3 
+R 60 L28_qkv 16 spinferE 90.1 
+R 60 L28_qkv 16 cublas_fp16 173.1 
+R 60 L28_qkv 32 spinfer 98.3 
+R 60 L28_qkv 32 spinferE 92.2 
+R 60 L28_qkv 32 cublas_fp16 180.2 
+R 60 L28_qkv 64 spinfer 104.4 
+R 60 L28_qkv 64 spinferE 104.4 
+R 60 L28_qkv 64 cublas_fp16 179.2 
+R 60 L28_qkv 8 flashllm 153.0 
+R 60 L28_qkv 16 flashllm 154.0 
+R 60 L28_qkv 32 flashllm 156.0 
+R 60 L28_qkv 64 flashllm 155.0 
+R 60 L28_qkv 1 cublas_bf16 154.6 
+R 60 L28_qkv 1 ours 84.0 cfg=271142
+R 60 L28_qkv 8 cublas_bf16 180.2 
+R 60 L28_qkv 8 ours 84.0 cfg=271142
+R 60 L28_qkv 16 cublas_bf16 180.2 
+R 60 L28_qkv 16 ours 84.0 cfg=271242
+R 60 L28_qkv 32 cublas_bf16 188.4 
+R 60 L28_qkv 32 ours 88.1 cfg=78442
+R 60 L28_qkv 64 cublas_bf16 187.4 
+R 60 L28_qkv 64 ours 94.2 cfg=633841
+I 60 L28_o export={'bf16_to_fp16_exact': True, 'fp16_subnormal': 0, 'lost_to_zero': 0, 'fp16_exps': 11} spinfer_head=SKIP: a tile has 2424 values > SpInfer's 2304 limit
+R 60 L28_o 8 spinfer nan cannot run: SKIP: a tile has 2424 values > SpInfer's 2304 limit
+R 60 L28_o 8 flashllm 79.0 
+R 60 L28_o 16 flashllm 79.0 
+R 60 L28_o 32 flashllm 81.0 
+R 60 L28_o 64 flashllm 81.0 
+R 60 L28_o 1 cublas_bf16 90.1 
+R 60 L28_o 1 ours 50.2 cfg=271142
+R 60 L28_o 8 cublas_bf16 92.2 
+R 60 L28_o 8 ours 51.2 cfg=271142
+R 60 L28_o 16 cublas_bf16 98.3 
+R 60 L28_o 16 ours 51.2 cfg=271242
+R 60 L28_o 32 cublas_bf16 94.2 
+R 60 L28_o 32 ours 53.2 cfg=78442
+R 60 L28_o 64 cublas_bf16 96.3 
+R 60 L28_o 64 ours 55.3 cfg=633841
+I 60 L28_gateup export={'bf16_to_fp16_exact': True, 'fp16_subnormal': 0, 'lost_to_zero': 0, 'fp16_exps': 10} spinfer_head=M=43008 K=5376 exp_span=[3,12] nnz_padded=92707552 exps=10 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.4659 SpInfer-E 0.3679
+R 60 L28_gateup 8 spinfer 214.0 
+R 60 L28_gateup 8 spinferE 197.6 
+R 60 L28_gateup 8 cublas_fp16 367.6 
+R 60 L28_gateup 16 spinfer 216.1 
+R 60 L28_gateup 16 spinferE 197.6 
+R 60 L28_gateup 16 cublas_fp16 369.6 
+R 60 L28_gateup 32 spinfer 216.1 
+R 60 L28_gateup 32 spinferE 202.8 
+R 60 L28_gateup 32 cublas_fp16 386.0 
+R 60 L28_gateup 64 spinfer 241.6 
+R 60 L28_gateup 64 spinferE 234.5 
+R 60 L28_gateup 64 cublas_fp16 383.0 
+R 60 L28_gateup 8 flashllm 318.0 
+R 60 L28_gateup 16 flashllm 318.0 
+R 60 L28_gateup 32 flashllm 321.0 
+R 60 L28_gateup 64 flashllm 318.0 
+R 60 L28_gateup 1 cublas_bf16 347.1 
+R 60 L28_gateup 1 ours 170.0 cfg=271133
+R 60 L28_gateup 8 cublas_bf16 374.8 
+R 60 L28_gateup 8 ours 170.0 cfg=271133
+R 60 L28_gateup 16 cublas_bf16 375.8 
+R 60 L28_gateup 16 ours 190.5 cfg=78242
+R 60 L28_gateup 32 cublas_bf16 384.0 
+R 60 L28_gateup 32 ours 198.7 cfg=78442
+R 60 L28_gateup 64 cublas_bf16 383.0 
+R 60 L28_gateup 64 ours 213.0 cfg=634841
+I 60 L28_down export={'bf16_to_fp16_exact': True, 'fp16_subnormal': 41, 'lost_to_zero': 0, 'fp16_exps': 12} spinfer_head=M=5376 K=21504 exp_span=[0,11] nnz_padded=46343560 exps=12 low3bits_nonzero=22 E_supported=0 | bytes/dense: SpInfer 0.4658 SpInfer-E 0.3678
+R 60 L28_down 8 spinfer 124.9 
+R 60 L28_down 8 spinferE 0.0 
+R 60 L28_down 8 cublas_fp16 219.1 
+R 60 L28_down 16 spinfer 126.0 
+R 60 L28_down 16 spinferE 0.0 
+R 60 L28_down 16 cublas_fp16 220.2 
+R 60 L28_down 32 spinfer 128.0 
+R 60 L28_down 32 spinferE 0.0 
+R 60 L28_down 32 cublas_fp16 230.4 
+R 60 L28_down 64 spinfer 137.2 
+R 60 L28_down 64 spinferE 0.0 
+R 60 L28_down 64 cublas_fp16 231.4 
+R 60 L28_down 8 flashllm 191.0 
+R 60 L28_down 16 flashllm 192.0 
+R 60 L28_down 32 flashllm 194.0 
+R 60 L28_down 64 flashllm 191.0 
+R 60 L28_down 1 cublas_bf16 188.4 
+R 60 L28_down 1 ours 102.4 cfg=271133
+R 60 L28_down 8 cublas_bf16 219.1 
+R 60 L28_down 8 ours 103.4 cfg=271133
+R 60 L28_down 16 cublas_bf16 221.2 
+R 60 L28_down 16 ours 106.5 cfg=78242
+R 60 L28_down 32 cublas_bf16 227.3 
+R 60 L28_down 32 ours 109.6 cfg=78442
+R 60 L28_down 64 cublas_bf16 231.4 
+R 60 L28_down 64 ours 114.7 cfg=634841
+I 60 L29_qk export={'bf16_to_fp16_exact': True, 'fp16_subnormal': 0, 'lost_to_zero': 0, 'fp16_exps': 12} spinfer_head=M=18432 K=5376 exp_span=[1,12] nnz_padded=39731648 exps=12 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.4659 SpInfer-E 0.3679
+R 60 L29_qk 8 spinfer 102.4 
+R 60 L29_qk 8 spinferE 91.1 
+R 60 L29_qk 8 cublas_fp16 188.4 
+R 60 L29_qk 16 spinfer 103.4 
+R 60 L29_qk 16 spinferE 91.1 
+R 60 L29_qk 16 cublas_fp16 197.6 
+R 60 L29_qk 32 spinfer 106.5 
+R 60 L29_qk 32 spinferE 94.2 
+R 60 L29_qk 32 cublas_fp16 196.6 
+R 60 L29_qk 64 spinfer 121.8 
+R 60 L29_qk 64 spinferE 117.8 
+R 60 L29_qk 64 cublas_fp16 197.6 
+R 60 L29_qk 8 flashllm 167.0 
+R 60 L29_qk 16 flashllm 167.0 
+R 60 L29_qk 32 flashllm 169.0 
+R 60 L29_qk 64 flashllm 169.0 
+R 60 L29_qk 1 cublas_bf16 170.0 
+R 60 L29_qk 1 ours 92.2 cfg=271133
+R 60 L29_qk 8 cublas_bf16 196.6 
+R 60 L29_qk 8 ours 92.2 cfg=271133
+R 60 L29_qk 16 cublas_bf16 198.7 
+R 60 L29_qk 16 ours 94.2 cfg=78242
+R 60 L29_qk 32 cublas_bf16 200.7 
+R 60 L29_qk 32 ours 97.3 cfg=78442
+R 60 L29_qk 64 cublas_bf16 199.7 
+R 60 L29_qk 64 ours 102.4 cfg=634841
+I 60 L29_o export={'bf16_to_fp16_exact': True, 'fp16_subnormal': 0, 'lost_to_zero': 0, 'fp16_exps': 11} spinfer_head=SKIP: a tile has 2712 values > SpInfer's 2304 limit
+R 60 L29_o 8 spinfer nan cannot run: SKIP: a tile has 2712 values > SpInfer's 2304 limit
+R 60 L29_o 8 flashllm 152.0 
+R 60 L29_o 16 flashllm 152.0 
+R 60 L29_o 32 flashllm 154.0 
+R 60 L29_o 64 flashllm 152.0 
+R 60 L29_o 1 cublas_bf16 148.5 
+R 60 L29_o 1 ours 90.1 cfg=271142
+R 60 L29_o 8 cublas_bf16 172.0 
+R 60 L29_o 8 ours 90.1 cfg=271142
+R 60 L29_o 16 cublas_bf16 173.1 
+R 60 L29_o 16 ours 91.1 cfg=271242
+R 60 L29_o 32 cublas_bf16 176.1 
+R 60 L29_o 32 ours 93.2 cfg=78442
+R 60 L29_o 64 cublas_bf16 179.2 
+R 60 L29_o 64 ours 98.3 cfg=633841
+DONE

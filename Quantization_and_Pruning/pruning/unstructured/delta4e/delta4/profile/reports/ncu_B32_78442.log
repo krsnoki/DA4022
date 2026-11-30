@@ -1,0 +1,6 @@
+==PROF== Connected to process 1115252 (/usr/bin/python3.12)
+NVIDIA RTX PRO 6000 Blackwell Server Edition SMs 188
+==PROF== Profiling "d4wp_kernel": 0%....50%....100% - 41 passes
+ran B=32 cfg=78442
+==PROF== Disconnected from process 1115252
+==PROF== Report: /home/user/project/delta4/profile/reports/gateup50_B32_78442.ncu-rep

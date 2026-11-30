@@ -1,0 +1,41 @@
+NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb
+== 50% fused qkv 6144x4096
+  N= 8: ours   63.5us [271142] | Flash-LLM  111.0 | SpInfer(rand)   70.0 | cuBLAS bf16  102.4 fp16   98.0 | ours vs Flash-LLM x1.75, vs SpInfer x1.10, vs cuBLAS x1.61
+  N=16: ours   64.5us [271242] | Flash-LLM  114.0 | SpInfer(rand)   73.0 | cuBLAS bf16  103.5 fp16  103.0 | ours vs Flash-LLM x1.77, vs SpInfer x1.13, vs cuBLAS x1.60
+  N=32: ours   67.6us [271432] | Flash-LLM  116.0 | SpInfer(rand)   74.0 | cuBLAS bf16  106.5 fp16  103.0 | ours vs Flash-LLM x1.72, vs SpInfer x1.09, vs cuBLAS x1.58
+  N=64: ours   69.6us [230841] | Flash-LLM  114.0 | SpInfer(rand)   81.0 | cuBLAS bf16  108.5 fp16  117.0 | ours vs Flash-LLM x1.64, vs SpInfer x1.16, vs cuBLAS x1.56
+== 50% o_proj 4096x4096
+  N= 8: ours   49.2us [271142] | Flash-LLM   78.0 | SpInfer(rand)   52.0 | cuBLAS bf16   74.4 fp16   73.0 | ours vs Flash-LLM x1.59, vs SpInfer x1.06, vs cuBLAS x1.51
+  N=16: ours   49.2us [271242] | Flash-LLM   79.0 | SpInfer(rand)   53.0 | cuBLAS bf16   74.8 fp16   73.0 | ours vs Flash-LLM x1.61, vs SpInfer x1.08, vs cuBLAS x1.52
+  N=32: ours   52.4us [271432] | Flash-LLM   79.0 | SpInfer(rand)   54.0 | cuBLAS bf16   75.8 fp16   72.0 | ours vs Flash-LLM x1.51, vs SpInfer x1.03, vs cuBLAS x1.45
+  N=64: ours   52.8us [230861] | Flash-LLM   79.0 | SpInfer(rand)   64.0 | cuBLAS bf16   75.1 fp16   77.0 | ours vs Flash-LLM x1.50, vs SpInfer x1.21, vs cuBLAS x1.42
+== 50% fused gate+up 24576x4096
+  N= 8: ours  189.9us [271142] | Flash-LLM  347.0 | SpInfer(rand)  226.0 | cuBLAS bf16  334.8 fp16  332.0 | ours vs Flash-LLM x1.83, vs SpInfer x1.19, vs cuBLAS x1.76
+  N=16: ours  192.5us [78242] | Flash-LLM  352.0 | SpInfer(rand)  228.0 | cuBLAS bf16  337.9 fp16  334.0 | ours vs Flash-LLM x1.83, vs SpInfer x1.18, vs cuBLAS x1.76
+  N=32: ours  198.7us [78442] | Flash-LLM  362.0 | SpInfer(rand)  235.0 | cuBLAS bf16  334.0 fp16  340.0 | ours vs Flash-LLM x1.82, vs SpInfer x1.18, vs cuBLAS x1.68
+  N=64: ours  219.1us [245841] | Flash-LLM  368.0 | SpInfer(rand)  248.0 | cuBLAS bf16  341.0 fp16  343.0 | ours vs Flash-LLM x1.68, vs SpInfer x1.13, vs cuBLAS x1.56
+== 50% down_proj 4096x12288
+  N= 8: ours  108.5us [271142] | Flash-LLM  204.0 | SpInfer(rand)  126.0 | cuBLAS bf16  203.8 fp16  202.0 | ours vs Flash-LLM x1.88, vs SpInfer x1.16, vs cuBLAS x1.88
+  N=16: ours  110.8us [271242] | Flash-LLM  204.0 | SpInfer(rand)  126.0 | cuBLAS bf16  204.8 fp16  204.0 | ours vs Flash-LLM x1.84, vs SpInfer x1.14, vs cuBLAS x1.85
+  N=32: ours  113.4us [78442] | Flash-LLM  205.0 | SpInfer(rand)  128.0 | cuBLAS bf16  197.6 fp16  201.0 | ours vs Flash-LLM x1.81, vs SpInfer x1.13, vs cuBLAS x1.74
+  N=64: ours  117.8us [230861] | Flash-LLM  205.0 | SpInfer(rand)  142.0 | cuBLAS bf16  208.9 fp16  203.0 | ours vs Flash-LLM x1.74, vs SpInfer x1.21, vs cuBLAS x1.77
+== 60% fused qkv 6144x4096
+  N= 8: ours   55.3us [271142] | Flash-LLM   91.0 | SpInfer(rand)   67.0 | cuBLAS bf16  101.4 fp16  101.0 | ours vs Flash-LLM x1.65, vs SpInfer x1.21, vs cuBLAS x1.83
+  N=16: ours   56.3us [271242] | Flash-LLM   92.0 | SpInfer(rand)   67.0 | cuBLAS bf16  102.6 fp16  102.0 | ours vs Flash-LLM x1.63, vs SpInfer x1.19, vs cuBLAS x1.82
+  N=32: ours   59.4us [78442] | Flash-LLM   93.0 | SpInfer(rand)   68.0 | cuBLAS bf16  106.5 fp16  101.0 | ours vs Flash-LLM x1.57, vs SpInfer x1.14, vs cuBLAS x1.79
+  N=64: ours   63.5us [230841] | Flash-LLM   92.0 | SpInfer(rand)   76.0 | cuBLAS bf16  108.0 fp16  116.0 | ours vs Flash-LLM x1.45, vs SpInfer x1.20, vs cuBLAS x1.70
+== 60% o_proj 4096x4096
+  N= 8: ours   43.0us [271142] | Flash-LLM   69.0 | SpInfer(rand)   48.0 | cuBLAS bf16   73.7 fp16   77.0 | ours vs Flash-LLM x1.60, vs SpInfer x1.12, vs cuBLAS x1.71
+  N=16: ours   43.0us [271242] | Flash-LLM   69.0 | SpInfer(rand)   49.0 | cuBLAS bf16   74.8 fp16   77.0 | ours vs Flash-LLM x1.60, vs SpInfer x1.14, vs cuBLAS x1.74
+  N=32: ours   45.1us [78442] | Flash-LLM   69.0 | SpInfer(rand)   50.0 | cuBLAS bf16   77.3 fp16   75.0 | ours vs Flash-LLM x1.53, vs SpInfer x1.11, vs cuBLAS x1.72
+  N=64: ours   48.1us [245841] | Flash-LLM   68.0 | SpInfer(rand)   62.0 | cuBLAS bf16   74.8 fp16   78.0 | ours vs Flash-LLM x1.41, vs SpInfer x1.29, vs cuBLAS x1.55
+== 60% fused gate+up 24576x4096
+  N= 8: ours  153.6us [271133] | Flash-LLM  292.0 | SpInfer(rand)  198.0 | cuBLAS bf16  334.8 fp16  331.0 | ours vs Flash-LLM x1.90, vs SpInfer x1.29, vs cuBLAS x2.18
+  N=16: ours  172.2us [78242] | Flash-LLM  296.0 | SpInfer(rand)  200.0 | cuBLAS bf16  337.9 fp16  333.0 | ours vs Flash-LLM x1.72, vs SpInfer x1.16, vs cuBLAS x1.96
+  N=32: ours  181.2us [78442] | Flash-LLM  306.0 | SpInfer(rand)  206.0 | cuBLAS bf16  335.8 fp16  340.0 | ours vs Flash-LLM x1.69, vs SpInfer x1.14, vs cuBLAS x1.85
+  N=64: ours  202.7us [230841] | Flash-LLM  310.0 | SpInfer(rand)  224.0 | cuBLAS bf16  341.0 fp16  343.0 | ours vs Flash-LLM x1.53, vs SpInfer x1.10, vs cuBLAS x1.68
+== 60% down_proj 4096x12288
+  N= 8: ours   92.2us [271133] | Flash-LLM  169.0 | SpInfer(rand)  106.0 | cuBLAS bf16  203.8 fp16  203.0 | ours vs Flash-LLM x1.83, vs SpInfer x1.15, vs cuBLAS x2.21
+  N=16: ours   93.6us [78242] | Flash-LLM  170.0 | SpInfer(rand)  108.0 | cuBLAS bf16  205.4 fp16  204.0 | ours vs Flash-LLM x1.82, vs SpInfer x1.15, vs cuBLAS x2.19
+  N=32: ours   96.4us [78442] | Flash-LLM  171.0 | SpInfer(rand)  110.0 | cuBLAS bf16  197.6 fp16  200.0 | ours vs Flash-LLM x1.77, vs SpInfer x1.14, vs cuBLAS x2.05
+  N=64: ours  109.1us [230861] | Flash-LLM  170.0 | SpInfer(rand)  126.0 | cuBLAS bf16  208.9 fp16  203.0 | ours vs Flash-LLM x1.56, vs SpInfer x1.15, vs cuBLAS x1.91
