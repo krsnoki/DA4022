@@ -1,0 +1,20 @@
+== 50% fused qkv 6144x4096
+  B= 8: cuBLAS  102.4 | D4   77.9 [20142] D4E   65.5 [30142] | WP-D4   79.9 WP-D4E   84.0 | SpInfer 73 | best ours x1.11 vs SpInfer, x1.56 vs cuBLAS  err 1.2e-04
+  B=16: cuBLAS  103.4 | D4   78.8 [20242] D4E   68.6 [30242] | WP-D4   79.9 WP-D4E   86.0 | SpInfer 73 | best ours x1.06 vs SpInfer, x1.51 vs cuBLAS  err 6.1e-05
+  B=32: cuBLAS  106.5 | D4   81.9 [20432] D4E   71.7 [30432] | WP-D4   81.9 WP-D4E   86.0 | SpInfer 75 | best ours x1.05 vs SpInfer, x1.49 vs cuBLAS  err 3.2e-03
+  B=64: cuBLAS  108.5 | D4   94.2 [20822] D4E   94.2 [30822] | WP-D4   86.0 WP-D4E   90.1 | SpInfer 81 | best ours x0.94 vs SpInfer, x1.26 vs cuBLAS  err 3.2e-03
+== 50% o_proj 4096x4096
+  B= 8: cuBLAS   75.8 | D4   55.3 [20142] D4E   50.2 [30142] | WP-D4   60.4 WP-D4E   61.5 | SpInfer 53 | best ours x1.06 vs SpInfer, x1.51 vs cuBLAS  err 8.1e-05
+  B=16: cuBLAS   75.8 | D4   57.3 [20233] D4E   53.2 [30242] | WP-D4   61.4 WP-D4E   63.5 | SpInfer 53 | best ours x1.00 vs SpInfer, x1.42 vs cuBLAS  err 7.9e-05
+  B=32: cuBLAS   75.8 | D4   59.4 [20432] D4E   55.3 [30432] | WP-D4   61.4 WP-D4E   63.5 | SpInfer 54 | best ours x0.98 vs SpInfer, x1.37 vs cuBLAS  err 3.8e-03
+  B=64: cuBLAS   74.8 | D4   71.7 [20822] D4E   71.7 [30822] | WP-D4   63.5 WP-D4E   67.6 | SpInfer 63 | best ours x0.99 vs SpInfer, x1.18 vs cuBLAS  err 9.4e-05
+== 50% fused gate+up 24576x4096
+  B= 8: cuBLAS  335.9 | D4  218.1 [20133] D4E  216.1 [30142] | WP-D4  272.4 WP-D4E  286.7 | SpInfer 224 | best ours x1.04 vs SpInfer, x1.55 vs cuBLAS  err 1.6e-05
+  B=16: cuBLAS  338.9 | D4  227.3 [20242] D4E  227.3 [30242] | WP-D4  275.5 WP-D4E  294.9 | SpInfer 227 | best ours x1.00 vs SpInfer, x1.49 vs cuBLAS  err 4.6e-05
+  B=32: cuBLAS  333.8 | D4  235.5 [20432] D4E  241.7 [30432] | WP-D4  277.5 WP-D4E  297.0 | SpInfer 233 | best ours x0.99 vs SpInfer, x1.42 vs cuBLAS  err 3.3e-03
+  B=64: cuBLAS  341.0 | D4  268.3 [821] D4E  301.1 [30822] | WP-D4  293.9 WP-D4E  313.3 | SpInfer 246 | best ours x0.92 vs SpInfer, x1.27 vs cuBLAS  err 3.5e-05
+== 50% down_proj 4096x12288
+  B= 8: cuBLAS  206.1 | D4  127.0 [20142] D4E  116.7 [30142] | WP-D4  144.4 WP-D4E  151.6 | SpInfer 126 | best ours x1.08 vs SpInfer, x1.77 vs cuBLAS  err 2.2e-04
+  B=16: cuBLAS  206.8 | D4  129.0 [20242] D4E  122.9 [30242] | WP-D4  145.4 WP-D4E  153.6 | SpInfer 126 | best ours x1.03 vs SpInfer, x1.68 vs cuBLAS  err 1.3e-04
+  B=32: cuBLAS  200.7 | D4  133.1 [20432] D4E  129.0 [30432] | WP-D4  147.5 WP-D4E  155.6 | SpInfer 128 | best ours x0.99 vs SpInfer, x1.56 vs cuBLAS  err 1.6e-04
+  B=64: cuBLAS  209.9 | D4  158.7 [20822] D4E  162.8 [30822] | WP-D4  155.6 WP-D4E  163.8 | SpInfer 143 | best ours x0.92 vs SpInfer, x1.35 vs cuBLAS  err 2.9e-03

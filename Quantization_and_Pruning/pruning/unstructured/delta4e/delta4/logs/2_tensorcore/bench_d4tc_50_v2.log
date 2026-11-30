@@ -1,0 +1,32 @@
+NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb SMs=94 wanda-50
+q_proj 4096x4096: effd 0.634 (ideal speedup x1.58), max tile 5632 B
+  B=    1: cuBLAS     76.8us  d4tc     58.4us  x 1.32  (cfg 141, ksplit 2, err 3.2e-04)
+  B=    2: cuBLAS     76.8us  d4tc     57.3us  x 1.34  (cfg 141, ksplit 2, err 1.3e-05)
+  B=    4: cuBLAS     76.8us  d4tc     58.4us  x 1.32  (cfg 141, ksplit 2, err 6.8e-05)
+  B=    8: cuBLAS     76.8us  d4tc     59.4us  x 1.29  (cfg 141, ksplit 2, err 6.7e-05)
+  B=   16: cuBLAS     77.8us  d4tc     59.4us  x 1.31  (cfg 241, ksplit 2, err 6.9e-05)
+  B=   32: cuBLAS     75.8us  d4tc     65.5us  x 1.16  (cfg 430, ksplit 8, err 3.8e-03)
+  B=   64: cuBLAS     76.8us  d4tc     79.9us  x 0.96  (cfg 831, ksplit 4, err 9.0e-05)
+  B=  128: cuBLAS     80.9us  d4tc     96.3us  x 0.84  (cfg 1631, ksplit 4, err 9.6e-05)
+  B=  256: cuBLAS     95.2us  d4tc    159.7us  x 0.60  (cfg 1631, ksplit 2, err 2.2e-03)
+k_proj 1024x4096: effd 0.634 (ideal speedup x1.58), max tile 5712 B
+  B=    1: cuBLAS     35.8us  d4tc     25.6us  x 1.40  (cfg 141, ksplit 6, err 0.0e+00)
+  B=    2: cuBLAS     28.7us  d4tc     27.6us  x 1.04  (cfg 130, ksplit 6, err 2.5e-03)
+  B=    4: cuBLAS     31.4us  d4tc     26.6us  x 1.18  (cfg 141, ksplit 8, err 2.6e-03)
+  B=    8: cuBLAS     30.7us  d4tc     27.4us  x 1.12  (cfg 130, ksplit 8, err 2.6e-03)
+  B=   16: cuBLAS     30.7us  d4tc     28.7us  x 1.07  (cfg 230, ksplit 8, err 2.6e-03)
+  B=   32: cuBLAS     29.4us  d4tc     31.7us  x 0.93  (cfg 430, ksplit 8, err 2.6e-03)
+  B=   64: cuBLAS     30.7us  d4tc     38.6us  x 0.80  (cfg 831, ksplit 4, err 2.6e-03)
+  B=  128: cuBLAS     31.7us  d4tc     43.2us  x 0.73  (cfg 1631, ksplit 4, err 2.6e-03)
+Traceback (most recent call last):
+  File "/home/user/project/delta4/bench_d4tc.py", line 87, in <module>
+    main()
+  File "/home/user/project/delta4/bench_d4tc.py", line 70, in main
+    y = M.mm(x, cfg=cfg, ksplit=ks).float()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/project/delta4/d4tc.py", line 337, in mm
+    y = ext().d4tc_mm(self.blob, self.toff, x, self.shape[0], self.maxt, ksplit, cfg)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: invalid argument
+Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+

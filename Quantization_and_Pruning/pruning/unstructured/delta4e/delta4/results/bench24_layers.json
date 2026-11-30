@@ -1,0 +1,290 @@
+[
+ {
+  "label": "self_attn.q_proj",
+  "R": 4096,
+  "C": 4096,
+  "bytes_dense": 33554432,
+  "bytes_24": 18874368,
+  "bytes_delta4": 20988253.0,
+  "us_dense_b1": 121.85599654912949,
+  "us_24_b1": 1561.184048652649,
+  "k_dense_b1": 121.64151999999969,
+  "k_24_b1": 77.62204000000095,
+  "kernels_dense": [
+   "std::enable_if<!(false), void>::type internal::gemvx::kernel"
+  ],
+  "kernels_24": [
+   "Memcpy DtoD (Device -> Device)",
+   "sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x"
+  ],
+  "err_24": 1.0777901479741558e-05,
+  "us_dense_mv": 121.8239963054657,
+  "us_delta4_on24": 86.01599931716919,
+  "us_delta4_unstr50": 88.06400001049042,
+  "k_delta4_unstr50": 84.44774000000032,
+  "us_dense_b8": 131.071999669075,
+  "us_24_b8": 1184.7679615020752,
+  "us_delta4_b8": 239.42400515079498,
+  "us_dense_b16": 131.55199587345123,
+  "us_24_b16": 1252.7680397033691,
+  "k_dense_b16": 128.51126000000065,
+  "k_24_b16": 75.59328000000058,
+  "us_delta4_b16": 408.160001039505
+ },
+ {
+  "label": "self_attn.k_proj",
+  "R": 1024,
+  "C": 4096,
+  "bytes_dense": 8388608,
+  "bytes_24": 4718592,
+  "bytes_delta4": 5247060.0,
+  "us_dense_b1": 47.10400104522705,
+  "us_24_b1": 1439.4880533218384,
+  "k_dense_b1": 43.6251200000007,
+  "k_24_b1": 43.822199999999384,
+  "kernels_dense": [
+   "std::enable_if<!(false), void>::type internal::gemvx::kernel"
+  ],
+  "kernels_24": [
+   "Memcpy DtoD (Device -> Device)",
+   "sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x"
+  ],
+  "err_24": 0.0,
+  "us_dense_mv": 47.10400104522705,
+  "us_delta4_on24": 34.81600061058998,
+  "us_delta4_unstr50": 34.81600061058998,
+  "k_delta4_unstr50": 32.47940000000019,
+  "us_dense_b8": 56.32000043988228,
+  "us_24_b8": 1216.7359590530396,
+  "us_delta4_b8": 99.29600358009338,
+  "us_dense_b16": 56.992001831531525,
+  "us_24_b16": 1501.312017440796,
+  "k_dense_b16": 55.638620000000245,
+  "k_24_b16": 42.66844000000037,
+  "us_delta4_b16": 165.40800034999847
+ },
+ {
+  "label": "self_attn.v_proj",
+  "R": 1024,
+  "C": 4096,
+  "bytes_dense": 8388608,
+  "bytes_24": 4718592,
+  "bytes_delta4": 5247070.0,
+  "us_dense_b1": 47.10400104522705,
+  "us_24_b1": 1289.85595703125,
+  "k_dense_b1": 43.47601999999993,
+  "k_24_b1": 44.457100000002455,
+  "kernels_dense": [
+   "std::enable_if<!(false), void>::type internal::gemvx::kernel"
+  ],
+  "kernels_24": [
+   "Memcpy DtoD (Device -> Device)",
+   "sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x"
+  ],
+  "err_24": 0.0,
+  "us_dense_mv": 47.07200080156326,
+  "us_delta4_on24": 35.840000957250595,
+  "us_delta4_unstr50": 34.81600061058998,
+  "k_delta4_unstr50": 30.858380000000516,
+  "us_dense_b8": 56.352000683546066,
+  "us_24_b8": 1249.0240335464478,
+  "us_delta4_b8": 99.32799637317657,
+  "us_dense_b16": 56.73599988222122,
+  "us_24_b16": 1343.8719511032104,
+  "k_dense_b16": 55.65388000000019,
+  "k_24_b16": 42.582560000000186,
+  "us_delta4_b16": 164.99200463294983
+ },
+ {
+  "label": "self_attn.o_proj",
+  "R": 4096,
+  "C": 4096,
+  "bytes_dense": 33554432,
+  "bytes_24": 18874368,
+  "bytes_delta4": 20994128.0,
+  "us_dense_b1": 121.8239963054657,
+  "us_24_b1": 1502.2079944610596,
+  "k_dense_b1": 121.94437999999953,
+  "k_24_b1": 77.42106000000058,
+  "kernels_dense": [
+   "std::enable_if<!(false), void>::type internal::gemvx::kernel"
+  ],
+  "kernels_24": [
+   "Memcpy DtoD (Device -> Device)",
+   "sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x"
+  ],
+  "err_24": 9.503051678905194e-09,
+  "us_dense_mv": 121.85599654912949,
+  "us_delta4_on24": 86.01599931716919,
+  "us_delta4_unstr50": 88.06400001049042,
+  "k_delta4_unstr50": 84.25194000000047,
+  "us_dense_b8": 131.23199343681335,
+  "us_24_b8": 1301.6959428787231,
+  "us_delta4_b8": 240.4160052537918,
+  "us_dense_b16": 131.071999669075,
+  "us_24_b16": 1199.2319822311401,
+  "k_dense_b16": 128.26919999999987,
+  "k_24_b16": 75.47353999999943,
+  "us_delta4_b16": 410.6239974498749
+ },
+ {
+  "label": "mlp.gate_proj",
+  "R": 12288,
+  "C": 4096,
+  "bytes_dense": 100663296,
+  "bytes_24": 56623104,
+  "bytes_delta4": 62964718.5,
+  "us_dense_b1": 296.9599962234497,
+  "us_24_b1": 1676.2880086898804,
+  "k_dense_b1": 297.22112,
+  "k_24_b1": 222.13920000000127,
+  "kernels_dense": [
+   "std::enable_if<!(false), void>::type internal::gemvx::kernel"
+  ],
+  "kernels_24": [
+   "Memcpy DtoD (Device -> Device)",
+   "sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x"
+  ],
+  "err_24": 0.0001022740761982277,
+  "us_dense_mv": 296.9599962234497,
+  "us_delta4_on24": 195.5839991569519,
+  "us_delta4_unstr50": 215.03999829292297,
+  "k_delta4_unstr50": 215.1805200000003,
+  "us_dense_b8": 336.41600608825684,
+  "us_24_b8": 1340.448021888733,
+  "us_delta4_b8": 1505.3759813308716,
+  "us_dense_b16": 337.66400814056396,
+  "us_24_b16": 1461.2159729003906,
+  "k_dense_b16": 336.9097200000001,
+  "k_24_b16": 221.1197000000007,
+  "us_delta4_b16": 2975.7440090179443
+ },
+ {
+  "label": "mlp.up_proj",
+  "R": 12288,
+  "C": 4096,
+  "bytes_dense": 100663296,
+  "bytes_24": 56623104,
+  "bytes_delta4": 62964641.0,
+  "us_dense_b1": 297.1520125865936,
+  "us_24_b1": 1627.135992050171,
+  "k_dense_b1": 297.188,
+  "k_24_b1": 221.89205999999893,
+  "kernels_dense": [
+   "std::enable_if<!(false), void>::type internal::gemvx::kernel"
+  ],
+  "kernels_24": [
+   "Memcpy DtoD (Device -> Device)",
+   "sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x"
+  ],
+  "err_24": 7.854786235839128e-05,
+  "us_dense_mv": 296.9920039176941,
+  "us_delta4_on24": 195.5520063638687,
+  "us_delta4_unstr50": 215.16799926757812,
+  "k_delta4_unstr50": 216.59238000000013,
+  "us_dense_b8": 336.89600229263306,
+  "us_24_b8": 1624.0639686584473,
+  "us_delta4_b8": 1512.287974357605,
+  "us_dense_b16": 337.7920091152191,
+  "us_24_b16": 1570.2400207519531,
+  "k_dense_b16": 337.8660199999998,
+  "k_24_b16": 221.13196000000096,
+  "us_delta4_b16": 2987.99991607666
+ },
+ {
+  "label": "mlp.down_proj",
+  "R": 4096,
+  "C": 12288,
+  "bytes_dense": 100663296,
+  "bytes_24": 56623104,
+  "bytes_delta4": 62931878.0,
+  "us_dense_b1": 294.97599601745605,
+  "us_24_b1": 1432.1919679641724,
+  "k_dense_b1": 295.0913200000004,
+  "k_24_b1": 221.81744000000126,
+  "kernels_dense": [
+   "std::enable_if<!(false), void>::type internal::gemvx::kernel"
+  ],
+  "kernels_24": [
+   "Memcpy DtoD (Device -> Device)",
+   "sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x"
+  ],
+  "err_24": 4.8310525016859174e-05,
+  "us_dense_mv": 294.97599601745605,
+  "us_delta4_on24": 196.6399997472763,
+  "us_delta4_unstr50": 205.72799444198608,
+  "k_delta4_unstr50": 207.2425399999998,
+  "us_dense_b8": 336.2559974193573,
+  "us_24_b8": 1512.1279954910278,
+  "us_delta4_b8": 1432.479977607727,
+  "us_dense_b16": 337.92001008987427,
+  "us_24_b16": 1371.3279962539673,
+  "k_dense_b16": 336.9014000000002,
+  "k_24_b16": 222.81589999999858,
+  "us_delta4_b16": 2829.3440341949463
+ },
+ {
+  "label": "fused qkv",
+  "R": 6144,
+  "C": 4096,
+  "bytes_dense": 50331648,
+  "bytes_24": 28311552,
+  "bytes_delta4": 31482375.0,
+  "us_dense_b1": 165.66400229930878,
+  "us_24_b1": 1320.9600448608398,
+  "k_dense_b1": 165.5662800000005,
+  "k_24_b1": 125.86112000000186,
+  "kernels_dense": [
+   "std::enable_if<!(false), void>::type internal::gemvx::kernel"
+  ],
+  "kernels_24": [
+   "Memcpy DtoD (Device -> Device)",
+   "sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x"
+  ],
+  "err_24": 0.0001294473622692749,
+  "us_dense_mv": 165.8879965543747,
+  "us_delta4_on24": 124.92799758911133,
+  "us_delta4_unstr50": 127.20000743865967,
+  "k_delta4_unstr50": 124.72958000000057,
+  "us_dense_b8": 193.53599846363068,
+  "us_24_b8": 1332.2240114212036,
+  "us_delta4_b8": 367.5839900970459,
+  "us_dense_b16": 195.5520063638687,
+  "us_24_b16": 1557.2799444198608,
+  "k_dense_b16": 192.1520199999998,
+  "k_24_b16": 125.38941999999945,
+  "us_delta4_b16": 598.143994808197
+ },
+ {
+  "label": "fused gate+up",
+  "R": 24576,
+  "C": 4096,
+  "bytes_dense": 201326592,
+  "bytes_24": 113246208,
+  "bytes_delta4": 125929355.5,
+  "us_dense_b1": 560.9920024871826,
+  "us_24_b1": 1695.8719491958618,
+  "k_dense_b1": 560.7150599999995,
+  "k_24_b1": 368.7057799999991,
+  "kernels_dense": [
+   "std::enable_if<!(false), void>::type internal::gemvx::kernel"
+  ],
+  "kernels_24": [
+   "Memcpy DtoD (Device -> Device)",
+   "sm80_xmma_sparse_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize128x"
+  ],
+  "err_24": 8.519780385540798e-05,
+  "us_dense_mv": 560.1279735565186,
+  "us_delta4_on24": 360.1920008659363,
+  "us_delta4_unstr50": 397.3119854927063,
+  "k_delta4_unstr50": 396.3680399999996,
+  "us_dense_b8": 593.7600135803223,
+  "us_24_b8": 1843.9040184020996,
+  "us_delta4_b8": 2959.359884262085,
+  "us_dense_b16": 596.0320234298706,
+  "us_24_b16": 1597.4719524383545,
+  "k_dense_b16": 595.4986800000005,
+  "k_24_b16": 368.36215999999956,
+  "us_delta4_b16": 5877.75993347168
+ }
+]

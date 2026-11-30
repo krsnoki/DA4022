@@ -1,0 +1,34 @@
+[21:38:59] gemma-4-31B-wanda-50, first 60 of 60 layers, NVIDIA RTX PRO 6000 Blackwell Server Edition, 64 steps, embedding/LM head 2.62 GiB (dense, tied)
+[21:39:12] dense: 60 layers loaded in 13s, decoder linears 54.55 GiB, allocated 57.2 GiB
+[21:39:24]   dense  B=  1:   50.78 ms/step      19.7 tok/s
+[21:39:36]   dense  B=  4:   53.00 ms/step      75.5 tok/s
+[21:39:48]   dense  B= 16:   59.35 ms/step     269.6 tok/s
+[21:40:02]   dense  B= 32:   65.78 ms/step     486.5 tok/s
+[21:40:17]   dense  B= 64:   77.37 ms/step     827.2 tok/s
+Traceback (most recent call last):
+  File "/home/user/project/gemma4_31b/fullcard/e2e_full_g4.py", line 11, in <module>
+    e2e_g4.main()
+  File "/home/user/.local/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/project/gemma4_31b/e2e_g4.py", line 124, in main
+    enc_bytes += convert_layer(layer, torch.load(enc_path(a.sp, li)), cfg, li, tune_sizes)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/project/gemma4_31b/e2e_g4.py", line 50, in convert_layer
+    m = tcmat(enc[g], batches)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/project/gemma4_31b/e2e_g4.py", line 31, in tcmat
+    m.tune(batches)                     # no-op once this shape is tuned
+    ^^^^^^^^^^^^^^^
+  File "/home/user/project/delta4/e2e_tc.py", line 85, in tune
+    t = bench(lambda: self.m.mm(x, cfg=c, ksplit=k), iters=30, warmup=5)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/project/delta4/bench_spmv.py", line 35, in bench
+    fn()
+  File "/home/user/project/delta4/e2e_tc.py", line 85, in <lambda>
+    t = bench(lambda: self.m.mm(x, cfg=c, ksplit=k), iters=30, warmup=5)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/project/delta4/d4tc.py", line 2607, in mm
+    assert (300000 <= cfg < 400000) == self.xq, f"cfg {cfg}: 3xxxxx cfgs need Delta4EFast3 (xq), others not"
+                                       ^^^^^^^
+AttributeError: 'Delta4EFast2' object has no attribute 'xq'

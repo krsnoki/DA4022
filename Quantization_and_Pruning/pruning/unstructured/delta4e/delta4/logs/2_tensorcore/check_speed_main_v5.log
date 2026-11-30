@@ -1,0 +1,7 @@
+NVIDIA RTX PRO 6000 Blackwell Server Edition 188 SMs
+fused gate+up 24576x4096   B= 8:  109.6 us [271133]
+fused gate+up 24576x4096   B=32:  113.6 us [78442]
+fused gate+up 24576x4096   B=64:  118.8 us [633841]
+down_proj 4096x12288       B= 8:   64.5 us [271142]
+down_proj 4096x12288       B=32:   65.5 us [634442]
+down_proj 4096x12288       B=64:   67.6 us [634861]

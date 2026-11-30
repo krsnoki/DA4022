@@ -1,0 +1,417 @@
+{
+ "flashllm|50|down|16": {
+  "us": 104.864,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|50|down|32": {
+  "us": 106.0955,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|50|down|8": {
+  "us": 104.784,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|50|gateup|16": {
+  "us": 198.144,
+  "sk": 5,
+  "calls": 200
+ },
+ "flashllm|50|gateup|32": {
+  "us": 200.416,
+  "sk": 5,
+  "calls": 200
+ },
+ "flashllm|50|gateup|64": {
+  "us": 202.496,
+  "sk": 3,
+  "calls": 200
+ },
+ "flashllm|50|gateup|8": {
+  "us": 197.7915,
+  "sk": 5,
+  "calls": 200
+ },
+ "flashllm|50|o|16": {
+  "us": 45.984,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|50|o|32": {
+  "us": 47.264,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|50|o|64": {
+  "us": 42.272,
+  "sk": 5,
+  "calls": 200
+ },
+ "flashllm|50|o|8": {
+  "us": 46.48,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|50|qkv|16": {
+  "us": 56.9275,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|50|qkv|32": {
+  "us": 58.336,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|50|qkv|64": {
+  "us": 56.2395,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|50|qkv|8": {
+  "us": 56.768,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|60|gateup|16": {
+  "us": 166.32,
+  "sk": 3,
+  "calls": 200
+ },
+ "flashllm|60|gateup|32": {
+  "us": 168.992,
+  "sk": 3,
+  "calls": 200
+ },
+ "flashllm|60|gateup|64": {
+  "us": 169.264,
+  "sk": 5,
+  "calls": 200
+ },
+ "flashllm|60|gateup|8": {
+  "us": 164.016,
+  "sk": 5,
+  "calls": 200
+ },
+ "flashllm|60|o|16": {
+  "us": 39.488,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|60|o|32": {
+  "us": 40.576,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|60|o|64": {
+  "us": 37.248,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|60|o|8": {
+  "us": 39.728,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|60|qkv|16": {
+  "us": 49.1035,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|60|qkv|32": {
+  "us": 50.272,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|60|qkv|64": {
+  "us": 48.3835,
+  "sk": 7,
+  "calls": 200
+ },
+ "flashllm|60|qkv|8": {
+  "us": 48.5115,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinferE|50|gateup|32": {
+  "us": 107.712,
+  "sk": 5,
+  "calls": 200
+ },
+ "spinferE|50|qkv|32": {
+  "us": 38.528,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinferE|60|gateup|16": {
+  "us": 92.768,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinferE|60|gateup|8": {
+  "us": 90.8155,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinferE|60|o|16": {
+  "us": 29.328,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinferE|60|o|32": {
+  "us": 30.592,
+  "sk": 6,
+  "calls": 200
+ },
+ "spinferE|60|o|8": {
+  "us": 29.184,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinferE|60|qkv|32": {
+  "us": 36.608,
+  "sk": 6,
+  "calls": 200
+ },
+ "spinfer|50|down|16": {
+  "us": 68.896,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinferE|50|down|16": {
+  "us": 67.584,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinfer|50|down|32": {
+  "us": 69.888,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinferE|50|down|32": {
+  "us": 68.384,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinfer|50|down|64": {
+  "us": 72.512,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinferE|50|down|64": {
+  "us": 72.992,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinfer|50|down|8": {
+  "us": 68.608,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinferE|50|down|8": {
+  "us": 67.904,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinfer|50|gateup|16": {
+  "us": 124.704,
+  "sk": 5,
+  "calls": 201
+ },
+ "spinferE|50|gateup|16": {
+  "us": 103.5355,
+  "sk": 5,
+  "calls": 200
+ },
+ "spinfer|50|gateup|32": {
+  "us": 126.271,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinfer|50|gateup|64": {
+  "us": 136.896,
+  "sk": 4,
+  "calls": 201
+ },
+ "spinferE|50|gateup|64": {
+  "us": 126.912,
+  "sk": 4,
+  "calls": 200
+ },
+ "spinfer|50|gateup|8": {
+  "us": 123.008,
+  "sk": 5,
+  "calls": 201
+ },
+ "spinferE|50|gateup|8": {
+  "us": 102.784,
+  "sk": 5,
+  "calls": 200
+ },
+ "spinfer|50|qkv|16": {
+  "us": 39.2,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinferE|50|qkv|16": {
+  "us": 37.312,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinfer|50|qkv|32": {
+  "us": 40.192,
+  "sk": 6,
+  "calls": 201
+ },
+ "spinfer|50|qkv|64": {
+  "us": 44.383,
+  "sk": 5,
+  "calls": 201
+ },
+ "spinferE|50|qkv|64": {
+  "us": 43.28,
+  "sk": 5,
+  "calls": 200
+ },
+ "spinfer|50|qkv|8": {
+  "us": 38.944,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinferE|50|qkv|8": {
+  "us": 37.312,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinfer|60|down|16": {
+  "us": 64.608,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinferE|60|down|16": {
+  "us": 63.456,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinfer|60|down|32": {
+  "us": 65.76,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinferE|60|down|32": {
+  "us": 64.896,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinfer|60|down|64": {
+  "us": 68.416,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinferE|60|down|64": {
+  "us": 70.08,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinfer|60|down|8": {
+  "us": 64.224,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinferE|60|down|8": {
+  "us": 64.192,
+  "sk": 7,
+  "calls": 200
+ },
+ "spinfer|60|gateup|16": {
+  "us": 103.712,
+  "sk": 5,
+  "calls": 201
+ },
+ "spinfer|60|gateup|32": {
+  "us": 107.264,
+  "sk": 5,
+  "calls": 201
+ },
+ "spinferE|60|gateup|32": {
+  "us": 97.712,
+  "sk": 5,
+  "calls": 200
+ },
+ "spinfer|60|gateup|64": {
+  "us": 120.864,
+  "sk": 4,
+  "calls": 201
+ },
+ "spinferE|60|gateup|64": {
+  "us": 118.24,
+  "sk": 4,
+  "calls": 200
+ },
+ "spinfer|60|gateup|8": {
+  "us": 102.08,
+  "sk": 5,
+  "calls": 201
+ },
+ "spinfer|60|o|16": {
+  "us": 32.576,
+  "sk": 6,
+  "calls": 201
+ },
+ "spinfer|60|o|32": {
+  "us": 32.672,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinfer|60|o|64": {
+  "us": 34.367,
+  "sk": 6,
+  "calls": 201
+ },
+ "spinferE|60|o|64": {
+  "us": 33.056,
+  "sk": 6,
+  "calls": 200
+ },
+ "spinfer|60|o|8": {
+  "us": 31.968,
+  "sk": 6,
+  "calls": 201
+ },
+ "spinfer|60|qkv|16": {
+  "us": 36.703,
+  "sk": 6,
+  "calls": 201
+ },
+ "spinferE|60|qkv|16": {
+  "us": 35.648,
+  "sk": 6,
+  "calls": 200
+ },
+ "spinfer|60|qkv|32": {
+  "us": 37.056,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinfer|60|qkv|64": {
+  "us": 42.432,
+  "sk": 5,
+  "calls": 201
+ },
+ "spinferE|60|qkv|64": {
+  "us": 40.992,
+  "sk": 5,
+  "calls": 200
+ },
+ "spinfer|60|qkv|8": {
+  "us": 35.424,
+  "sk": 7,
+  "calls": 201
+ },
+ "spinferE|60|qkv|8": {
+  "us": 34.496,
+  "sk": 7,
+  "calls": 200
+ }
+}

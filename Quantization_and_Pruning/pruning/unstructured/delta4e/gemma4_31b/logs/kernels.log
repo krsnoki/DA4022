@@ -1,0 +1,73 @@
+NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb
+== 50% L28 qkv 16384x5376: effd=0.507 exps=12 patched=0 | correctness: 155 runs, all ok
+  B= 1: ours   165.2 us [271133]  cuBLAS   262.1 us  x1.59
+  B= 8: ours   165.9 us [271133]  cuBLAS   311.5 us  x1.88
+  B=16: ours   170.0 us [271233]  cuBLAS   312.3 us  x1.84
+  B=32: ours   174.1 us [78442]  cuBLAS   307.2 us  x1.76
+  B=64: ours   187.4 us [230841]  cuBLAS   315.4 us  x1.68
+== 50% L28 o 5376x8192: effd=0.508 exps=12 patched=0 | correctness: 155 runs, all ok
+  B= 1: ours    98.3 us [271142]  cuBLAS   148.4 us  x1.51
+  B= 8: ours    98.7 us [271142]  cuBLAS   173.1 us  x1.75
+  B=16: ours    98.3 us [271233]  cuBLAS   174.7 us  x1.78
+  B=32: ours   100.4 us [78442]  cuBLAS   173.1 us  x1.72
+  B=64: ours   104.1 us [230861]  cuBLAS   182.3 us  x1.75
+== 50% L28 gateup 43008x5376: effd=0.507 exps=10 patched=0 | correctness: 155 runs, all ok
+  B= 1: ours   376.8 us [271133]  cuBLAS   633.9 us  x1.68
+  B= 8: ours   379.6 us [271133]  cuBLAS   677.9 us  x1.79
+  B=16: ours   393.2 us [78242]  cuBLAS   682.0 us  x1.73
+  B=32: ours   407.0 us [78442]  cuBLAS   726.8 us  x1.79
+  B=64: ours   454.7 us [245841]  cuBLAS   704.6 us  x1.55
+== 50% L28 down 5376x21504: effd=0.507 exps=13 patched=0 | correctness: 155 runs, all ok
+  B= 1: ours   204.8 us [271142]  cuBLAS   339.0 us  x1.66
+  B= 8: ours   204.9 us [271133]  cuBLAS   378.9 us  x1.85
+  B=16: ours   209.9 us [78242]  cuBLAS   380.4 us  x1.81
+  B=32: ours   215.0 us [78442]  cuBLAS   387.1 us  x1.80
+  B=64: ours   233.5 us [230841]  cuBLAS   392.2 us  x1.68
+== 50% L29 qk 18432x5376: effd=0.507 exps=13 patched=0 | correctness: 155 runs, all ok
+  B= 1: ours   180.2 us [271133]  cuBLAS   290.2 us  x1.61
+  B= 8: ours   181.7 us [271133]  cuBLAS   330.8 us  x1.82
+  B=16: ours   184.3 us [78242]  cuBLAS   332.8 us  x1.81
+  B=32: ours   189.4 us [78442]  cuBLAS   335.7 us  x1.77
+  B=64: ours   206.8 us [245841]  cuBLAS   344.1 us  x1.66
+== 50% L29 o 5376x16384: effd=0.508 exps=11 patched=0 | correctness: 150 runs, all ok
+  B= 1: ours   169.2 us [271133]  cuBLAS   263.2 us  x1.55
+  B= 8: ours   170.0 us [271133]  cuBLAS   298.9 us  x1.76
+  B=16: ours   171.4 us [78242]  cuBLAS   300.0 us  x1.75
+  B=32: ours   174.6 us [78442]  cuBLAS   307.2 us  x1.76
+  B=64: ours   186.9 us [245841]  cuBLAS   311.3 us  x1.67
+== 60% L28 qkv 16384x5376: effd=0.407 exps=12 patched=0 | correctness: 155 runs, all ok
+  B= 1: ours   135.2 us [271133]  cuBLAS   262.1 us  x1.94
+  B= 8: ours   135.6 us [271133]  cuBLAS   310.8 us  x2.29
+  B=16: ours   146.4 us [78242]  cuBLAS   312.3 us  x2.13
+  B=32: ours   151.6 us [78442]  cuBLAS   308.6 us  x2.04
+  B=64: ours   170.6 us [230841]  cuBLAS   315.4 us  x1.85
+== 60% L28 o 5376x8192: effd=0.409 exps=11 patched=0 | correctness: 155 runs, all ok
+  B= 1: ours    84.0 us [271142]  cuBLAS   148.5 us  x1.77
+  B= 8: ours    84.0 us [271142]  cuBLAS   173.7 us  x2.07
+  B=16: ours    85.0 us [271242]  cuBLAS   175.1 us  x2.06
+  B=32: ours    88.1 us [78442]  cuBLAS   173.1 us  x1.97
+  B=64: ours    94.2 us [230841]  cuBLAS   179.1 us  x1.90
+== 60% L28 gateup 43008x5376: effd=0.407 exps=10 patched=0 | correctness: 155 runs, all ok
+  B= 1: ours   350.9 us [271142]  cuBLAS   633.9 us  x1.81
+  B= 8: ours   351.2 us [271142]  cuBLAS   679.0 us  x1.93
+  B=16: ours   354.3 us [78242]  cuBLAS   681.0 us  x1.92
+  B=32: ours   374.8 us [78442]  cuBLAS   726.0 us  x1.94
+  B=64: ours   423.2 us [230841]  cuBLAS   705.5 us  x1.67
+== 60% L28 down 5376x21504: effd=0.407 exps=13 patched=0 | correctness: 155 runs, all ok
+  B= 1: ours   167.9 us [271133]  cuBLAS   338.9 us  x2.02
+  B= 8: ours   167.8 us [271133]  cuBLAS   379.9 us  x2.26
+  B=16: ours   186.4 us [78242]  cuBLAS   379.9 us  x2.04
+  B=32: ours   192.5 us [78442]  cuBLAS   388.4 us  x2.02
+  B=64: ours   215.8 us [230861]  cuBLAS   391.3 us  x1.81
+== 60% L29 qk 18432x5376: effd=0.407 exps=12 patched=0 | correctness: 155 runs, all ok
+  B= 1: ours   148.5 us [271133]  cuBLAS   290.4 us  x1.96
+  B= 8: ours   148.8 us [271133]  cuBLAS   330.8 us  x2.22
+  B=16: ours   163.7 us [78242]  cuBLAS   332.8 us  x2.03
+  B=32: ours   170.0 us [78442]  cuBLAS   334.8 us  x1.97
+  B=64: ours   190.2 us [230841]  cuBLAS   344.1 us  x1.81
+== 60% L29 o 5376x16384: effd=0.409 exps=11 patched=0 | correctness: 155 runs, all ok
+  B= 1: ours   152.6 us [271142]  cuBLAS   263.2 us  x1.72
+  B= 8: ours   152.6 us [271142]  cuBLAS   299.0 us  x1.96
+  B=16: ours   152.6 us [78242]  cuBLAS   300.0 us  x1.97
+  B=32: ours   157.7 us [78442]  cuBLAS   307.2 us  x1.95
+  B=64: ours   176.1 us [245841]  cuBLAS   311.3 us  x1.77

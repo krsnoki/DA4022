@@ -1,0 +1,55 @@
+== cfg 633841 B=64
+    dram__throughput.avg.pct_of_peak_sustained_elapsed                               %        65.44
+    gpu__time_duration.sum                                                          us       105.31
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                                385,161
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                              4,247,153
+    sm__pipe_tensor_op_hmma_cycles_active.avg.pct_of_peak_sustained_active                  (!) n/a
+    smsp__inst_executed.sum                                                       inst   58,933,601
+    smsp__pcsamp_sample_count                                                                10,256
+    smsp__pcsamp_warps_issue_stalled_barrier                                      warp        2,903
+    smsp__pcsamp_warps_issue_stalled_short_scoreboard                             warp        1,162
+    smsp__pcsamp_warps_issue_stalled_wait                                         warp        2,720
+== cfg 634841 B=64
+    dram__throughput.avg.pct_of_peak_sustained_elapsed                               %        66.05
+    gpu__time_duration.sum                                                          us       104.48
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                                385,443
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                              4,128,337
+    sm__pipe_tensor_op_hmma_cycles_active.avg.pct_of_peak_sustained_active                  (!) n/a
+    smsp__inst_executed.sum                                                       inst   58,995,260
+    smsp__pcsamp_sample_count                                                                10,198
+    smsp__pcsamp_warps_issue_stalled_barrier                                      warp        2,781
+    smsp__pcsamp_warps_issue_stalled_short_scoreboard                             warp        1,159
+    smsp__pcsamp_warps_issue_stalled_wait                                         warp        2,644
+== cfg 230841 B=64
+    dram__throughput.avg.pct_of_peak_sustained_elapsed                               %        63.41
+    gpu__time_duration.sum                                                          us       108.61
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                                385,161
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                              4,370,459
+    sm__pipe_tensor_op_hmma_cycles_active.avg.pct_of_peak_sustained_active                  (!) n/a
+    smsp__inst_executed.sum                                                       inst   64,214,652
+    smsp__pcsamp_sample_count                                                                10,520
+    smsp__pcsamp_warps_issue_stalled_barrier                                      warp        2,322
+    smsp__pcsamp_warps_issue_stalled_short_scoreboard                             warp        1,424
+    smsp__pcsamp_warps_issue_stalled_wait                                         warp        2,919
+== cfg 634442 B=32
+    dram__throughput.avg.pct_of_peak_sustained_elapsed                               %        67.23
+    gpu__time_duration.sum                                                          us        99.36
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                                385,161
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                              4,058,574
+    sm__pipe_tensor_op_hmma_cycles_active.avg.pct_of_peak_sustained_active                  (!) n/a
+    smsp__inst_executed.sum                                                       inst   54,107,991
+    smsp__pcsamp_sample_count                                                                 9,793
+    smsp__pcsamp_warps_issue_stalled_barrier                                      warp        3,242
+    smsp__pcsamp_warps_issue_stalled_short_scoreboard                             warp        1,188
+    smsp__pcsamp_warps_issue_stalled_wait                                         warp        2,219
+== cfg 78442 B=32
+    dram__throughput.avg.pct_of_peak_sustained_elapsed                               %        67.59
+    gpu__time_duration.sum                                                          us        98.88
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                                385,161
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                              4,318,337
+    sm__pipe_tensor_op_hmma_cycles_active.avg.pct_of_peak_sustained_active                  (!) n/a
+    smsp__inst_executed.sum                                                       inst   59,350,203
+    smsp__pcsamp_sample_count                                                                 9,473
+    smsp__pcsamp_warps_issue_stalled_barrier                                      warp        2,060
+    smsp__pcsamp_warps_issue_stalled_short_scoreboard                             warp        1,287
+    smsp__pcsamp_warps_issue_stalled_wait                                         warp        2,581

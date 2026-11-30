@@ -1,0 +1,38 @@
+# Backbone registry (see Backbones/README_backbones.md). Values verified against the Hugging Face API and the local
+# download metadata; nothing here is estimated.
+
+- id: text.qwen3-8b
+  name: Qwen3-8B (base checkpoint)
+  modality: text
+  architecture: Qwen3ForCausalLM (decoder-only, 36 layers, hidden 4096, MLP 12288, vocabulary 151936)
+  pretraining_regime: self_supervised
+  objective: next-token prediction (per the model card; post-training details in the card)
+  weights_source: huggingface
+  weights_uri: https://huggingface.co/Qwen/Qwen3-8B
+  revision: b968826d9c46dd6066d109eabc6255188de91218
+  license: apache-2.0
+  num_parameters: 8190735360
+  input_spec: {dtype: bfloat16, max_position_embeddings: 40960}
+  preprocessing: tokenizer from the same revision
+  parent_backbone: null
+  fine_tuning_dataset: null
+  card: Generative_Pretrained/qwen3_8b/MODEL_CARD.md
+  used_by: [Quantization_and_Pruning/pruning/unstructured/delta4e]
+
+- id: text.gemma-4-31b
+  name: Gemma 4 31B (base checkpoint)
+  modality: multimodal
+  architecture: Gemma4ForConditionalGeneration (text decoder 60 layers, hidden 5376, MLP 21504, vocabulary 262144; vision tower unused here)
+  pretraining_regime: self_supervised
+  objective: next-token prediction (per the model card)
+  weights_source: huggingface
+  weights_uri: https://huggingface.co/google/gemma-4-31B
+  revision: 5bbc2fb1c1b2c611d06e3d9f23c170ba21659d89
+  license: apache-2.0 (Gemma 4 licence page https://ai.google.dev/gemma/docs/gemma_4_license)
+  num_parameters: 31273088876
+  input_spec: {dtype: bfloat16, max_position_embeddings: 262144}
+  preprocessing: tokenizer/processor from the same revision
+  parent_backbone: null
+  fine_tuning_dataset: null
+  card: Generative_Pretrained/gemma_4_31b/MODEL_CARD.md
+  used_by: [Quantization_and_Pruning/pruning/unstructured/delta4e]

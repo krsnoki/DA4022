@@ -1,0 +1,5 @@
+==PROF== Connected to process 3343990 (/usr/bin/python3.12)
+==PROF== Profiling "d4wp_kernel": 0%....50%....100% - 41 passes
+ran ours 60 64 633841
+==PROF== Disconnected from process 3343990
+==PROF== Report: /tmp/cmp/ours_more/ours_down_60_B64.ncu-rep

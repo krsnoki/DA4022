@@ -1,0 +1,99 @@
+extension built/loaded in 0s on NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb
+bandwidth ceiling GB/s (stream read by size MB, cuBLAS GEMV 16k^2): {8: 203, 32: 280, 100: 343, 400: 373, 'cublas_gemv_16k': 376}
+shape 4096x4096
+/home/user/project/delta4/bench_spmv.py:58: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  c = W.to_sparse_csr()
+/home/user/project/delta4/bench_spmv.py:59: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:848.)
+  Wc = torch.sparse_csr_tensor(c.crow_indices().int(), c.col_indices().int(), c.values(), W.shape)
+  random                       4096x4096   sp=0.00 effd=1.250 (exp 1.250) err=1.7e-03 cuBLAS=  122.9us (273GB/s) paper-kernel x0.73 best x0.81 [8w,u1,stream] ideal x0.80 bw-eff 1.01 cuSPARSE x0.41
+      decoupled: format x0.80 | same-pipeline x0.79 | our dense pipeline vs cuBLAS x0.98 | decode +3% gather +1%
+  random                       4096x4096   sp=0.10 effd=1.125 (exp 1.125) err=1.6e-03 cuBLAS=  122.9us (273GB/s) paper-kernel x0.82 best x0.89 [8w,u1,stream] ideal x0.89 bw-eff 1.00 cuSPARSE x0.45
+      decoupled: format x0.89 | same-pipeline x0.87 | our dense pipeline vs cuBLAS x0.97 | decode +1% gather +-1%
+  random                       4096x4096   sp=0.20 effd=1.000 (exp 1.000) err=1.6e-03 cuBLAS=  122.8us (273GB/s) paper-kernel x0.93 best x0.98 [8w,u1,stream] ideal x1.00 bw-eff 0.98 cuSPARSE x0.49
+      decoupled: format x1.00 | same-pipeline x0.96 | our dense pipeline vs cuBLAS x0.97 | decode +1% gather +-1%
+  random                       4096x4096   sp=0.30 effd=0.875 (exp 0.875) err=1.6e-03 cuBLAS=  122.8us (273GB/s) paper-kernel x0.99 best x1.03 [4w,u4,stream] ideal x1.14 bw-eff 0.91 cuSPARSE x0.55
+      decoupled: format x1.14 | same-pipeline x1.05 | our dense pipeline vs cuBLAS x0.97 | decode +1% gather +-1%
+  random                       4096x4096   sp=0.40 effd=0.750 (exp 0.750) err=1.7e-03 cuBLAS=  123.4us (272GB/s) paper-kernel x1.20 best x1.20 [paper (8w,u1)] ideal x1.33 bw-eff 0.90 cuSPARSE x0.63
+      decoupled: format x1.33 | same-pipeline x1.17 | our dense pipeline vs cuBLAS x0.97 | decode +1% gather +-2%
+  random                       4096x4096   sp=0.50 effd=0.626 (exp 0.625) err=1.6e-03 cuBLAS=  123.6us (271GB/s) paper-kernel x1.40 best x1.40 [paper (8w,u1)] ideal x1.60 bw-eff 0.88 cuSPARSE x0.72
+      decoupled: format x1.60 | same-pipeline x1.29 | our dense pipeline vs cuBLAS x0.98 | decode +2% gather +0%
+  random                       4096x4096   sp=0.60 effd=0.501 (exp 0.500) err=1.6e-03 cuBLAS=  122.8us (273GB/s) paper-kernel x1.67 best x1.67 [paper (8w,u1)] ideal x2.00 bw-eff 0.83 cuSPARSE x0.85
+      decoupled: format x2.00 | same-pipeline x1.50 | our dense pipeline vs cuBLAS x0.97 | decode +1% gather +-1%
+  random                       4096x4096   sp=0.70 effd=0.377 (exp 0.376) err=1.6e-03 cuBLAS=  123.7us (271GB/s) paper-kernel x2.08 best x2.08 [paper (8w,u1)] ideal x2.65 bw-eff 0.78 cuSPARSE x1.04
+      decoupled: format x2.65 | same-pipeline x1.75 | our dense pipeline vs cuBLAS x0.97 | decode +2% gather +-1%
+  random                       4096x4096   sp=0.80 effd=0.258 (exp 0.257) err=1.7e-03 cuBLAS=  123.7us (271GB/s) paper-kernel x2.88 best x2.88 [paper (8w,u1)] ideal x3.88 bw-eff 0.74 cuSPARSE x1.34
+      decoupled: format x3.88 | same-pipeline x2.24 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +0%
+  random                       4096x4096   sp=0.90 effd=0.154 (exp 0.153) err=1.6e-03 cuBLAS=  123.8us (271GB/s) paper-kernel x4.14 best x4.14 [paper (8w,u1)] ideal x6.51 bw-eff 0.64 cuSPARSE x2.08
+      decoupled: format x6.51 | same-pipeline x3.16 | our dense pipeline vs cuBLAS x0.98 | decode +2% gather +0%
+  random                       4096x4096   sp=0.95 effd=0.112 (exp 0.112) err=1.6e-03 cuBLAS=  123.7us (271GB/s) paper-kernel x4.97 best x4.97 [paper (8w,u1)] ideal x8.94 bw-eff 0.56 cuSPARSE x3.02
+      decoupled: format x8.94 | same-pipeline x3.82 | our dense pipeline vs cuBLAS x0.94 | decode +5% gather +-1%
+shape 4096x11008
+  random                       4096x11008  sp=0.00 effd=1.250 (exp 1.250) err=1.6e-03 cuBLAS=  279.8us (322GB/s) paper-kernel x0.75 best x0.82 [8w,u1,stream] ideal x0.80 bw-eff 1.03 cuSPARSE x0.38
+      decoupled: format x0.80 | same-pipeline x0.77 | our dense pipeline vs cuBLAS x1.00 | decode +2% gather +-1%
+  random                       4096x11008  sp=0.10 effd=1.125 (exp 1.125) err=1.7e-03 cuBLAS=  279.7us (322GB/s) paper-kernel x0.83 best x0.91 [8w,u1,stream] ideal x0.89 bw-eff 1.02 cuSPARSE x0.42
+      decoupled: format x0.89 | same-pipeline x0.85 | our dense pipeline vs cuBLAS x1.00 | decode +2% gather +-1%
+  random                       4096x11008  sp=0.20 effd=1.000 (exp 1.000) err=1.6e-03 cuBLAS=  280.6us (321GB/s) paper-kernel x0.90 best x1.01 [8w,u1,stream] ideal x1.00 bw-eff 1.01 cuSPARSE x0.47
+      decoupled: format x1.00 | same-pipeline x0.94 | our dense pipeline vs cuBLAS x1.00 | decode +2% gather +0%
+  random                       4096x11008  sp=0.30 effd=0.875 (exp 0.875) err=1.7e-03 cuBLAS=  280.5us (322GB/s) paper-kernel x1.00 best x1.13 [8w,u1,stream] ideal x1.14 bw-eff 0.99 cuSPARSE x0.53
+      decoupled: format x1.14 | same-pipeline x1.05 | our dense pipeline vs cuBLAS x1.00 | decode +3% gather +-1%
+  random                       4096x11008  sp=0.40 effd=0.750 (exp 0.750) err=1.6e-03 cuBLAS=  280.3us (322GB/s) paper-kernel x1.11 best x1.27 [16w,u2,stream] ideal x1.33 bw-eff 0.96 cuSPARSE x0.61
+      decoupled: format x1.33 | same-pipeline x1.19 | our dense pipeline vs cuBLAS x1.00 | decode +2% gather +-1%
+  random                       4096x11008  sp=0.50 effd=0.625 (exp 0.625) err=1.7e-03 cuBLAS=  280.5us (321GB/s) paper-kernel x1.30 best x1.50 [8w,u1,stream] ideal x1.60 bw-eff 0.94 cuSPARSE x0.72
+      decoupled: format x1.60 | same-pipeline x1.40 | our dense pipeline vs cuBLAS x1.00 | decode +2% gather +-1%
+  random                       4096x11008  sp=0.60 effd=0.500 (exp 0.500) err=1.6e-03 cuBLAS=  280.5us (321GB/s) paper-kernel x1.57 best x1.77 [16w,u2,stream] ideal x2.00 bw-eff 0.88 cuSPARSE x0.88
+      decoupled: format x2.00 | same-pipeline x1.69 | our dense pipeline vs cuBLAS x1.00 | decode +2% gather +-1%
+  random                       4096x11008  sp=0.70 effd=0.376 (exp 0.376) err=1.7e-03 cuBLAS=  280.5us (321GB/s) paper-kernel x2.06 best x2.20 [8w,u1,stream] ideal x2.66 bw-eff 0.83 cuSPARSE x1.12
+      decoupled: format x2.66 | same-pipeline x2.06 | our dense pipeline vs cuBLAS x1.00 | decode +2% gather +-1%
+  random                       4096x11008  sp=0.80 effd=0.257 (exp 0.257) err=1.7e-03 cuBLAS=  280.5us (321GB/s) paper-kernel x2.91 best x2.91 [paper (8w,u1)] ideal x3.89 bw-eff 0.75 cuSPARSE x1.56
+      decoupled: format x3.89 | same-pipeline x2.70 | our dense pipeline vs cuBLAS x1.00 | decode +2% gather +-1%
+  random                       4096x11008  sp=0.90 effd=0.154 (exp 0.153) err=1.6e-03 cuBLAS=  280.4us (322GB/s) paper-kernel x4.28 best x4.28 [paper (8w,u1)] ideal x6.51 bw-eff 0.66 cuSPARSE x2.51
+      decoupled: format x6.51 | same-pipeline x3.67 | our dense pipeline vs cuBLAS x1.00 | decode +3% gather +-0%
+  random                       4096x11008  sp=0.95 effd=0.112 (exp 0.112) err=1.7e-03 cuBLAS=  280.6us (321GB/s) paper-kernel x5.96 best x5.96 [paper (8w,u1)] ideal x8.95 bw-eff 0.67 cuSPARSE x3.81
+      decoupled: format x8.95 | same-pipeline x4.50 | our dense pipeline vs cuBLAS x1.00 | decode +1% gather +0%
+shape 11008x4096
+  random                      11008x4096   sp=0.00 effd=1.250 (exp 1.250) err=1.7e-03 cuBLAS=  268.3us (336GB/s) paper-kernel x0.73 best x0.76 [tma 8w,4st,2ch] ideal x0.80 bw-eff 0.95 cuSPARSE x0.36
+      decoupled: format x0.80 | same-pipeline x0.77 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +0%
+  random                      11008x4096   sp=0.10 effd=1.125 (exp 1.125) err=1.7e-03 cuBLAS=  268.3us (336GB/s) paper-kernel x0.80 best x0.85 [8w,u1,stream] ideal x0.89 bw-eff 0.96 cuSPARSE x0.40
+      decoupled: format x0.89 | same-pipeline x0.85 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +0%
+  random                      11008x4096   sp=0.20 effd=1.000 (exp 1.000) err=1.6e-03 cuBLAS=  268.3us (336GB/s) paper-kernel x0.88 best x0.97 [8w,u1,stream] ideal x1.00 bw-eff 0.97 cuSPARSE x0.45
+      decoupled: format x1.00 | same-pipeline x0.96 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +0%
+  random                      11008x4096   sp=0.30 effd=0.876 (exp 0.875) err=1.6e-03 cuBLAS=  268.3us (336GB/s) paper-kernel x0.96 best x1.04 [4w,u4,stream] ideal x1.14 bw-eff 0.91 cuSPARSE x0.50
+      decoupled: format x1.14 | same-pipeline x1.06 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +0%
+  random                      11008x4096   sp=0.40 effd=0.751 (exp 0.750) err=1.7e-03 cuBLAS=  268.3us (336GB/s) paper-kernel x1.09 best x1.23 [16w,u2,stream] ideal x1.33 bw-eff 0.92 cuSPARSE x0.58
+      decoupled: format x1.33 | same-pipeline x1.21 | our dense pipeline vs cuBLAS x0.97 | decode +2% gather +-0%
+  random                      11008x4096   sp=0.50 effd=0.626 (exp 0.625) err=1.7e-03 cuBLAS=  268.3us (336GB/s) paper-kernel x1.25 best x1.39 [8w,u1,stream] ideal x1.60 bw-eff 0.87 cuSPARSE x0.69
+      decoupled: format x1.60 | same-pipeline x1.40 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +0%
+  random                      11008x4096   sp=0.60 effd=0.500 (exp 0.500) err=1.7e-03 cuBLAS=  268.3us (336GB/s) paper-kernel x1.51 best x1.64 [tma 8w,4st,2ch] ideal x2.00 bw-eff 0.82 cuSPARSE x0.83
+      decoupled: format x2.00 | same-pipeline x1.67 | our dense pipeline vs cuBLAS x0.98 | decode +2% gather +-0%
+  random                      11008x4096   sp=0.70 effd=0.377 (exp 0.376) err=1.7e-03 cuBLAS=  268.3us (336GB/s) paper-kernel x1.97 best x2.11 [8w,u1,stream] ideal x2.65 bw-eff 0.79 cuSPARSE x1.07
+      decoupled: format x2.65 | same-pipeline x2.04 | our dense pipeline vs cuBLAS x0.98 | decode +3% gather +1%
+  random                      11008x4096   sp=0.80 effd=0.258 (exp 0.257) err=1.7e-03 cuBLAS=  268.3us (336GB/s) paper-kernel x2.73 best x2.82 [8w,u4,stream] ideal x3.88 bw-eff 0.73 cuSPARSE x1.48
+      decoupled: format x3.88 | same-pipeline x2.64 | our dense pipeline vs cuBLAS x0.98 | decode +2% gather +0%
+  random                      11008x4096   sp=0.90 effd=0.154 (exp 0.153) err=1.6e-03 cuBLAS=  268.3us (336GB/s) paper-kernel x4.22 best x4.22 [paper (8w,u1)] ideal x6.50 bw-eff 0.65 cuSPARSE x2.43
+      decoupled: format x6.50 | same-pipeline x3.65 | our dense pipeline vs cuBLAS x0.96 | decode +3% gather +-1%
+  random                      11008x4096   sp=0.95 effd=0.112 (exp 0.112) err=1.6e-03 cuBLAS=  267.3us (337GB/s) paper-kernel x5.44 best x5.44 [paper (8w,u1)] ideal x8.95 bw-eff 0.61 cuSPARSE x3.63
+      decoupled: format x8.95 | same-pipeline x4.38 | our dense pipeline vs cuBLAS x0.98 | decode +2% gather +-1%
+shape 12288x12288
+  random                      12288x12288  sp=0.00 effd=1.250 (exp 1.250) err=1.6e-03 cuBLAS=  819.2us (369GB/s) paper-kernel x0.76 best x0.77 [8w,u1,stream] ideal x0.80 bw-eff 0.97
+      decoupled: format x0.80 | same-pipeline x0.76 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +-0%
+  random                      12288x12288  sp=0.10 effd=1.125 (exp 1.125) err=1.7e-03 cuBLAS=  819.3us (369GB/s) paper-kernel x0.80 best x0.84 [tma 4w,4st,2ch] ideal x0.89 bw-eff 0.94
+      decoupled: format x0.89 | same-pipeline x0.85 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +-0%
+  random                      12288x12288  sp=0.20 effd=1.000 (exp 1.000) err=1.7e-03 cuBLAS=  819.2us (369GB/s) paper-kernel x0.93 best x0.96 [8w,u1,stream] ideal x1.00 bw-eff 0.96
+      decoupled: format x1.00 | same-pipeline x0.95 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +0%
+  random                      12288x12288  sp=0.30 effd=0.875 (exp 0.875) err=1.7e-03 cuBLAS=  819.6us (368GB/s) paper-kernel x1.06 best x1.10 [8w,u1,stream] ideal x1.14 bw-eff 0.97
+      decoupled: format x1.14 | same-pipeline x1.08 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +-0%
+  random                      12288x12288  sp=0.40 effd=0.750 (exp 0.750) err=1.7e-03 cuBLAS=  819.2us (369GB/s) paper-kernel x1.21 best x1.27 [8w,u1,stream] ideal x1.33 bw-eff 0.95
+      decoupled: format x1.33 | same-pipeline x1.25 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +0%
+  random                      12288x12288  sp=0.50 effd=0.625 (exp 0.625) err=1.7e-03 cuBLAS=  819.2us (369GB/s) paper-kernel x1.43 best x1.50 [8w,u1,stream] ideal x1.60 bw-eff 0.94
+      decoupled: format x1.60 | same-pipeline x1.47 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +0%
+  random                      12288x12288  sp=0.60 effd=0.500 (exp 0.500) err=1.7e-03 cuBLAS=  819.2us (369GB/s) paper-kernel x1.74 best x1.82 [8w,u1,stream] ideal x2.00 bw-eff 0.91
+      decoupled: format x2.00 | same-pipeline x1.82 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +0%
+  random                      12288x12288  sp=0.70 effd=0.376 (exp 0.376) err=1.7e-03 cuBLAS=  819.2us (369GB/s) paper-kernel x2.22 best x2.36 [8w,u1,stream] ideal x2.66 bw-eff 0.89
+      decoupled: format x2.66 | same-pipeline x2.35 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +0%
+  random                      12288x12288  sp=0.80 effd=0.257 (exp 0.257) err=1.7e-03 cuBLAS=  819.2us (369GB/s) paper-kernel x3.00 best x3.31 [8w,u1,stream] ideal x3.88 bw-eff 0.85
+      decoupled: format x3.88 | same-pipeline x3.24 | our dense pipeline vs cuBLAS x0.98 | decode +2% gather +0%
+  random                      12288x12288  sp=0.90 effd=0.154 (exp 0.153) err=1.7e-03 cuBLAS=  819.4us (369GB/s) paper-kernel x4.45 best x5.10 [16w,u2,stream] ideal x6.51 bw-eff 0.78
+      decoupled: format x6.51 | same-pipeline x4.94 | our dense pipeline vs cuBLAS x0.98 | decode +2% gather +0%
+  random                      12288x12288  sp=0.95 effd=0.112 (exp 0.112) err=1.7e-03 cuBLAS=  819.3us (369GB/s) paper-kernel x5.93 best x6.16 [8w,u1,stream] ideal x8.95 bw-eff 0.69
+      decoupled: format x8.95 | same-pipeline x6.21 | our dense pipeline vs cuBLAS x0.98 | decode +3% gather +0%
+saved /data/delta4/results/spmv_random_rep1.json (298s)

@@ -1,0 +1,2 @@
+/usr/local/cuda-13.3/bin/nvcc -ccbin g++ -I/usr/local/cuda/include/  -I/data/baselines/SpInfer/build -m64 --threads 0 --std=c++14 -maxrregcount=255  --use_fast_math --ptxas-options=-v,-warn-lmem-usage,--warn-on-spills -gencode arch=compute_120,code=sm_120 -o spmm_test_flush.o -c spmm_test_flush.cu
+/usr/local/cuda-13.3/bin/nvcc -ccbin g++ -m64 -gencode arch=compute_120,code=sm_120 -o spmm_test_flush spmm_test_flush.o -lcublas  -lcusparse  -L/data/baselines/SpInfer/build -lSpMM_API

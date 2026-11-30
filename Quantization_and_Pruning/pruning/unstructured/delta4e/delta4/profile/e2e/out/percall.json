@@ -1,0 +1,245 @@
+{
+ "50|down|1": {
+  "cublas": 101.6,
+  "ours": 58.304
+ },
+ "50|down|16": {
+  "cublas": 102.176,
+  "ours": 59.632000000000005,
+  "flashllm": 104.864,
+  "spinfer": 68.896,
+  "spinferE": 67.584
+ },
+ "50|down|32": {
+  "cublas": 105.296,
+  "ours": 61.984,
+  "flashllm": 106.0955,
+  "spinfer": 69.888,
+  "spinferE": 68.384
+ },
+ "50|down|64": {
+  "cublas": 115.376,
+  "ours": 64.56,
+  "spinfer": 72.512,
+  "spinferE": 72.992
+ },
+ "50|down|8": {
+  "cublas": 101.616,
+  "ours": 59.72800000000001,
+  "flashllm": 104.784,
+  "spinfer": 68.608,
+  "spinferE": 67.904
+ },
+ "50|gateup|1": {
+  "cublas": 169.36,
+  "ours": 105.456
+ },
+ "50|gateup|16": {
+  "cublas": 195.888,
+  "ours": 109.664,
+  "flashllm": 198.144,
+  "spinfer": 124.704,
+  "spinferE": 103.5355
+ },
+ "50|gateup|32": {
+  "cublas": 192.896,
+  "ours": 111.37549999999999,
+  "flashllm": 200.416,
+  "spinferE": 107.712,
+  "spinfer": 126.271
+ },
+ "50|gateup|64": {
+  "cublas": 194.4,
+  "ours": 118.192,
+  "flashllm": 202.496,
+  "spinfer": 136.896,
+  "spinferE": 126.912
+ },
+ "50|gateup|8": {
+  "cublas": 193.504,
+  "ours": 105.776,
+  "flashllm": 197.7915,
+  "spinfer": 123.008,
+  "spinferE": 102.784
+ },
+ "50|o|1": {
+  "cublas": 45.5355,
+  "ours": 28.576
+ },
+ "50|o|16": {
+  "cublas": 39.76,
+  "ours": 28.128,
+  "flashllm": 45.984
+ },
+ "50|o|32": {
+  "cublas": 42.783500000000004,
+  "ours": 29.376,
+  "flashllm": 47.264
+ },
+ "50|o|64": {
+  "cublas": 42.5435,
+  "ours": 31.056,
+  "flashllm": 42.272
+ },
+ "50|o|8": {
+  "cublas": 39.184000000000005,
+  "ours": 27.248,
+  "flashllm": 46.48
+ },
+ "50|qkv|1": {
+  "cublas": 66.032,
+  "ours": 35.8875
+ },
+ "50|qkv|16": {
+  "cublas": 67.6,
+  "ours": 37.056000000000004,
+  "flashllm": 56.9275,
+  "spinfer": 39.2,
+  "spinferE": 37.312
+ },
+ "50|qkv|32": {
+  "cublas": 58.783500000000004,
+  "ours": 38.752,
+  "flashllm": 58.336,
+  "spinferE": 38.528,
+  "spinfer": 40.192
+ },
+ "50|qkv|64": {
+  "cublas": 66.144,
+  "ours": 43.5835,
+  "flashllm": 56.2395,
+  "spinfer": 44.383,
+  "spinferE": 43.28
+ },
+ "50|qkv|8": {
+  "cublas": 66.064,
+  "ours": 35.568,
+  "flashllm": 56.768,
+  "spinfer": 38.944,
+  "spinferE": 37.312
+ },
+ "60|down|1": {
+  "cublas": 101.744,
+  "ours": 49.36000000000001
+ },
+ "60|down|16": {
+  "cublas": 102.336,
+  "ours": 52.784,
+  "spinfer": 64.608,
+  "spinferE": 63.456
+ },
+ "60|down|32": {
+  "cublas": 105.456,
+  "ours": 54.751999999999995,
+  "spinfer": 65.76,
+  "spinferE": 64.896
+ },
+ "60|down|64": {
+  "cublas": 115.93600000000002,
+  "ours": 57.984,
+  "spinfer": 68.416,
+  "spinferE": 70.08
+ },
+ "60|down|8": {
+  "cublas": 101.584,
+  "ours": 50.384,
+  "spinfer": 64.224,
+  "spinferE": 64.192
+ },
+ "60|gateup|1": {
+  "cublas": 168.64,
+  "ours": 90.976
+ },
+ "60|gateup|16": {
+  "cublas": 196.512,
+  "ours": 94.272,
+  "flashllm": 166.32,
+  "spinferE": 92.768,
+  "spinfer": 103.712
+ },
+ "60|gateup|32": {
+  "cublas": 192.864,
+  "ours": 97.264,
+  "flashllm": 168.992,
+  "spinfer": 107.264,
+  "spinferE": 97.712
+ },
+ "60|gateup|64": {
+  "cublas": 194.7675,
+  "ours": 104.096,
+  "flashllm": 169.264,
+  "spinfer": 120.864,
+  "spinferE": 118.24
+ },
+ "60|gateup|8": {
+  "cublas": 193.328,
+  "ours": 90.8,
+  "flashllm": 164.016,
+  "spinferE": 90.8155,
+  "spinfer": 102.08
+ },
+ "60|o|1": {
+  "cublas": 45.776,
+  "ours": 25.296
+ },
+ "60|o|16": {
+  "cublas": 39.29600000000001,
+  "ours": 25.695999999999998,
+  "flashllm": 39.488,
+  "spinferE": 29.328,
+  "spinfer": 32.576
+ },
+ "60|o|32": {
+  "cublas": 42.59200000000001,
+  "ours": 26.255499999999998,
+  "flashllm": 40.576,
+  "spinferE": 30.592,
+  "spinfer": 32.672
+ },
+ "60|o|64": {
+  "cublas": 42.432,
+  "ours": 27.791999999999998,
+  "flashllm": 37.248,
+  "spinfer": 34.367,
+  "spinferE": 33.056
+ },
+ "60|o|8": {
+  "cublas": 39.36,
+  "ours": 26.56,
+  "flashllm": 39.728,
+  "spinferE": 29.184,
+  "spinfer": 31.968
+ },
+ "60|qkv|1": {
+  "cublas": 66.192,
+  "ours": 29.759999999999998
+ },
+ "60|qkv|16": {
+  "cublas": 67.472,
+  "ours": 32.448,
+  "flashllm": 49.1035,
+  "spinfer": 36.703,
+  "spinferE": 35.648
+ },
+ "60|qkv|32": {
+  "cublas": 58.944,
+  "ours": 34.160000000000004,
+  "flashllm": 50.272,
+  "spinferE": 36.608,
+  "spinfer": 37.056
+ },
+ "60|qkv|64": {
+  "cublas": 65.92,
+  "ours": 36.496,
+  "flashllm": 48.3835,
+  "spinfer": 42.432,
+  "spinferE": 40.992
+ },
+ "60|qkv|8": {
+  "cublas": 66.272,
+  "ours": 30.864,
+  "flashllm": 48.5115,
+  "spinfer": 35.424,
+  "spinferE": 34.496
+ }
+}

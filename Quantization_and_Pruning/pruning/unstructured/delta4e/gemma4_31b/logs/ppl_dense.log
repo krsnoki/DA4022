@@ -1,0 +1,16 @@
+[14:40:10] config dense: NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb, 60 layers, layer types ['full_attention', 'sliding_attention']
+[14:40:11] WikiText-2 test: 142 windows x 2048 tokens (BOS + 2047)
+[14:40:15] layer 1/60 (sliding_attention) done, sparsity 0.0000, 8s
+[14:40:33] layer 7/60 (sliding_attention) done, sparsity 0.0000, 27s
+[14:40:51] layer 13/60 (sliding_attention) done, sparsity 0.0000, 45s
+[14:41:09] layer 19/60 (sliding_attention) done, sparsity 0.0000, 63s
+[14:41:27] layer 25/60 (sliding_attention) done, sparsity 0.0000, 81s
+[14:41:46] layer 31/60 (sliding_attention) done, sparsity 0.0000, 99s
+[14:42:04] layer 37/60 (sliding_attention) done, sparsity 0.0000, 118s
+[14:42:22] layer 43/60 (sliding_attention) done, sparsity 0.0000, 136s
+[14:42:41] layer 49/60 (sliding_attention) done, sparsity 0.0000, 154s
+[14:42:59] layer 55/60 (sliding_attention) done, sparsity 0.0000, 173s
+[14:43:15] layer 60/60 (full_attention) done, sparsity 0.0000, 188s
+[14:43:24] WikiText-2 test perplexity: 5.336 (142 x 2048 tokens)
+[14:43:24] sparsity of decoder linear weights: 0.0000
+[14:43:24] done in 197s

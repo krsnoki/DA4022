@@ -1,0 +1,35 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10697.16it/s]
+Qwen3-8B-wanda-50, NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb, format d4e, 64 decode steps, 67 distinct prompts
+  dense  B=  1:   23.46 ms/step      42.6 tok/s
+  dense  B=  4:   25.19 ms/step     158.8 tok/s
+  dense  B= 16:   28.03 ms/step     570.9 tok/s
+  dense  B= 32:   31.43 ms/step    1018.1 tok/s
+  dense  B= 64:   37.47 ms/step    1708.1 tok/s
+   tuned d4e 6144x4096 B=1: cfg 30142 ksplit 1 (65.5 us)
+   tuned d4e 6144x4096 B=4: cfg 30142 ksplit 1 (67.6 us)
+   tuned d4e 6144x4096 B=16: cfg 30242 ksplit 1 (68.6 us)
+   tuned d4e 6144x4096 B=32: cfg 30432 ksplit 1 (72.7 us)
+   tuned d4e 6144x4096 B=64: cfg 30822 ksplit 1 (95.3 us)
+   tuned d4e 24576x4096 B=1: cfg 30142 ksplit 1 (223.2 us)
+   tuned d4e 24576x4096 B=4: cfg 30142 ksplit 1 (224.3 us)
+   tuned d4e 24576x4096 B=16: cfg 30233 ksplit 1 (230.5 us)
+   tuned d4e 24576x4096 B=32: cfg 30432 ksplit 1 (240.3 us)
+   tuned d4e 24576x4096 B=64: cfg 30822 ksplit 1 (306.0 us)
+   tuned d4e 4096x4096 B=1: cfg 30142 ksplit 1 (52.7 us)
+   tuned d4e 4096x4096 B=4: cfg 30142 ksplit 1 (51.2 us)
+   tuned d4e 4096x4096 B=16: cfg 30233 ksplit 1 (53.2 us)
+   tuned d4e 4096x4096 B=32: cfg 30432 ksplit 1 (54.6 us)
+   tuned d4e 4096x4096 B=64: cfg 30822 ksplit 1 (71.6 us)
+   tuned d4e 4096x12288 B=1: cfg 30142 ksplit 1 (119.9 us)
+   tuned d4e 4096x12288 B=4: cfg 30142 ksplit 1 (120.6 us)
+   tuned d4e 4096x12288 B=16: cfg 30242 ksplit 1 (124.1 us)
+   tuned d4e 4096x12288 B=32: cfg 30432 ksplit 1 (129.1 us)
+   tuned d4e 4096x12288 B=64: cfg 30822 ksplit 1 (162.0 us)
+converted in 10s: weights 15.26 -> 8.88 GiB (x1.72 less)
+  d4e   B=  1:   19.88 ms/step      50.3 tok/s  x1.18 vs dense  | tokens identical 10.9%, sequences identical 0%
+  d4e   B=  4:   20.85 ms/step     191.9 tok/s  x1.21 vs dense  | tokens identical 75.4%, sequences identical 75%
+  d4e   B= 16:   23.34 ms/step     685.6 tok/s  x1.20 vs dense  | tokens identical 70.2%, sequences identical 56%
+  d4e   B= 32:   26.71 ms/step    1198.0 tok/s  x1.18 vs dense  | tokens identical 68.2%, sequences identical 56%
+  d4e   B= 64:   36.44 ms/step    1756.2 tok/s  x1.03 vs dense  | tokens identical 58.5%, sequences identical 42%
+text (row 0):  area of the square is 169. What is the length of the side of the square? - Brainly.com The area of the square is 169. What is the length of the side of the square? Home Math Middle School The area of
+saved

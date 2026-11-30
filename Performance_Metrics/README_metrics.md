@@ -51,6 +51,43 @@ experiment_id,paper_id,method,commit,backbone_id,backbone_revision,dataset_id,sp
 
 Unknown/not-measured quantities should be empty/null plus a `status` or notes entry—never `0` unless zero was actually measured.
 
+### Result files
+
+| Paper / method | File | Rows |
+|---|---|---|
+| DELTA4-E (lossless compressed unstructured-sparse weights), `Quantization_and_Pruning/` | [`results/delta4e.csv`](results/delta4e.csv) | Decode latency and throughput at batch 1–64 for Qwen3-8B and Gemma 4 31B (Wanda 50 / 60 %), each with its dense bf16 baseline on the same pruned checkpoint; DELTA4 batch-1 reproduction rows; unpruned perplexity reference rows. Details: [`Quantization_and_Pruning/pruning/unstructured/delta4e/README.md`](../Quantization_and_Pruning/pruning/unstructured/delta4e/README.md). |
+
+#### DELTA4-E rows (excerpt: batch 1 and 64; every field of all 48 rows is in `results/delta4e.csv`)
+
+Backbones `text.qwen3-8b` @ `b968826`, `text.gemma-4-31b` @ `5bbc2fb`; bf16; NVIDIA RTX PRO 6000 Blackwell Server Edition (full card for DELTA4-E, MIG 1g.24gb slice for the DELTA4 batch-1 rows); quality = WikiText-2 test perplexity (lower is better; DELTA4-E is bit-exact, so it equals the pruned checkpoint's). Latency = median ms per decode step (one CUDA graph replay), 64 decode steps (DELTA4: 100). Peak memory: not measured per variant. Energy: `not_measured`. Regenerate with `python3 Quantization_and_Pruning/experiments/delta4e/make_metrics_csv.py`.
+
+| experiment_id | variant | batch | quality_value | latency_median_ms | throughput | status |
+|---|---|---:|---:|---:|---:|---|
+| `delta4e-text.qwen3-8b-wanda50-b1-dense` | dense bf16 (baseline) | 1 | 11.365 | 14.161 | 70.6 tok/s | partial |
+| `delta4e-text.qwen3-8b-wanda50-b1-delta4e` | DELTA4-E | 1 | 11.365 | 10.387 | 96.3 tok/s | partial |
+| `delta4e-text.qwen3-8b-wanda50-b64-dense` | dense bf16 (baseline) | 64 | 11.365 | 22.284 | 2872.0 tok/s | partial |
+| `delta4e-text.qwen3-8b-wanda50-b64-delta4e` | DELTA4-E | 64 | 11.365 | 17.65 | 3626.1 tok/s | partial |
+| `delta4e-text.qwen3-8b-wanda60-b1-dense` | dense bf16 (baseline) | 1 | 16.049 | 14.173 | 70.6 tok/s | partial |
+| `delta4e-text.qwen3-8b-wanda60-b1-delta4e` | DELTA4-E | 1 | 16.049 | 9.538 | 104.8 tok/s | partial |
+| `delta4e-text.qwen3-8b-wanda60-b64-dense` | dense bf16 (baseline) | 64 | 16.049 | 21.689 | 2950.8 tok/s | partial |
+| `delta4e-text.qwen3-8b-wanda60-b64-delta4e` | DELTA4-E | 64 | 16.049 | 16.994 | 3766.0 tok/s | partial |
+| `delta4e-text.gemma-4-31b-wanda50-b1-dense` | dense bf16 (baseline) | 1 | 6.681 | 50.78 | 19.7 tok/s | partial |
+| `delta4e-text.gemma-4-31b-wanda50-b1-delta4e` | DELTA4-E | 1 | 6.681 | 34.486 | 29.0 tok/s | partial |
+| `delta4e-text.gemma-4-31b-wanda50-b64-dense` | dense bf16 (baseline) | 64 | 6.681 | 77.369 | 827.2 tok/s | partial |
+| `delta4e-text.gemma-4-31b-wanda50-b64-delta4e` | DELTA4-E | 64 | 6.681 | 62.352 | 1026.4 tok/s | partial |
+| `delta4e-text.gemma-4-31b-wanda60-b1-dense` | dense bf16 (baseline) | 1 | 10.197 | 50.776 | 19.7 tok/s | partial |
+| `delta4e-text.gemma-4-31b-wanda60-b1-delta4e` | DELTA4-E | 1 | 10.197 | 30.626 | 32.7 tok/s | partial |
+| `delta4e-text.gemma-4-31b-wanda60-b64-dense` | dense bf16 (baseline) | 64 | 10.197 | 77.348 | 827.4 tok/s | partial |
+| `delta4e-text.gemma-4-31b-wanda60-b64-delta4e` | DELTA4-E | 64 | 10.197 | 60.206 | 1063.0 tok/s | partial |
+| `delta4-text.qwen3-8b-wanda50-b1-dense` | dense bf16 (baseline) | 1 | 11.365 | 43.284 | 23.1 tok/s | reproduced |
+| `delta4-text.qwen3-8b-wanda50-b1-delta4` | DELTA4 (original batch-1 format) | 1 | 11.365 | 31.492 | 31.8 tok/s | reproduced |
+| `delta4-text.qwen3-8b-wanda60-b1-dense` | dense bf16 (baseline) | 1 | 16.049 | 43.286 | 23.1 tok/s | reproduced |
+| `delta4-text.qwen3-8b-wanda60-b1-delta4` | DELTA4 (original batch-1 format) | 1 | 16.049 | 26.269 | 38.1 tok/s | reproduced |
+| `delta4-text.qwen3-8b-wanda70-b1-dense` | dense bf16 (baseline) | 1 | 64.751 | 43.286 | 23.1 tok/s | reproduced |
+| `delta4-text.qwen3-8b-wanda70-b1-delta4` | DELTA4 (original batch-1 format) | 1 | 64.751 | 20.993 | 47.6 tok/s | reproduced |
+
+`partial` marks DELTA4-E rows: they are our own measurements of our method, not a reproduction of a published result. The DELTA4 rows (phase 1, the original batch-1 format DELTA4-E builds on) match its published claims and are marked `reproduced`.
+
 ## Recommended plots
 
 - quality vs. latency;

@@ -1,0 +1,9 @@
+# Tested versions (Python 3.12, CUDA 13.3, NVIDIA RTX PRO 6000 Blackwell, sm_120)
+torch==2.14.0          # CUDA 13.0 build (cu130)
+transformers==5.17.0   # Gemma 4 needs >= 5.x
+safetensors
+ninja                  # torch.utils.cpp_extension.load_inline
+numpy
+pandas                 # phase-1 report scripts only
+matplotlib             # results/make_figures.py
+scipy                  # results/make_figures.py (smooth curves)

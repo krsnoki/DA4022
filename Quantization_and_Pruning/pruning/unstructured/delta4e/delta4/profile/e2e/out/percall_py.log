@@ -1,0 +1,52 @@
+done 50 qkv B=1 cfg=271133
+done 50 qkv B=8 cfg=271142
+done 50 qkv B=16 cfg=271242
+done 50 qkv B=32 cfg=78442
+done 50 qkv B=64 cfg=245841
+done 50 o B=1 cfg=271133
+done 50 o B=8 cfg=271142
+done 50 o B=16 cfg=271242
+done 50 o B=32 cfg=634442
+done 50 o B=64 cfg=230841
+done 50 gateup B=1 cfg=271133
+done 50 gateup B=8 cfg=271133
+done 50 gateup B=16 cfg=271242
+done 50 gateup B=32 cfg=78442
+done 50 gateup B=64 cfg=633841
+done 50 down B=1 cfg=271142
+done 50 down B=8 cfg=271142
+done 50 down B=16 cfg=271242
+done 50 down B=32 cfg=78442
+done 50 down B=64 cfg=634861
+done 60 qkv B=1 cfg=271133
+done 60 qkv B=8 cfg=271133
+done 60 qkv B=16 cfg=78242
+done 60 qkv B=32 cfg=78442
+done 60 qkv B=64 cfg=230841
+done 60 o B=1 cfg=271142
+done 60 o B=8 cfg=271133
+done 60 o B=16 cfg=78242
+done 60 o B=32 cfg=78442
+done 60 o B=64 cfg=230841
+done 60 gateup B=1 cfg=271142
+done 60 gateup B=8 cfg=271142
+done 60 gateup B=16 cfg=271242
+done 60 gateup B=32 cfg=78442
+done 60 gateup B=64 cfg=633841
+done 60 down B=1 cfg=271133
+done 60 down B=8 cfg=271133
+done 60 down B=16 cfg=271242
+done 60 down B=32 cfg=78442
+done 60 down B=64 cfg=633841
+Collecting data...
+Generating '/tmp/nsys-report-dfe1.qdstrm'
+[1/1] [0%                          ] percall_py.nsys-rep[1/1] [0%                          ] percall_py.nsys-rep[1/1] [=16%                        ] percall_py.nsys-rep[1/1] [14%                         ] percall_py.nsys-rep[1/1] [==21%                       ] percall_py.nsys-rep[1/1] [===24%                      ] percall_py.nsys-rep[1/1] [====26%                     ] percall_py.nsys-rep[1/1] [====28%                     ] percall_py.nsys-rep[1/1] [=====29%                    ] percall_py.nsys-rep[1/1] [=====30%                    ] percall_py.nsys-rep[1/1] [=====31%                    ] percall_py.nsys-rep[1/1] [=======38%                  ] percall_py.nsys-rep[1/1] [=========46%                ] percall_py.nsys-rep[1/1] [===========53%              ] percall_py.nsys-rep[1/1] [============54%             ] percall_py.nsys-rep[1/1] [============55%             ] percall_py.nsys-rep[1/1] [============56%             ] percall_py.nsys-rep[1/1] [=============58%            ] percall_py.nsys-rep[1/1] [=============60%            ] percall_py.nsys-rep[1/1] [==============61%           ] percall_py.nsys-rep[1/1] [==============63%           ] percall_py.nsys-rep[1/1] [===============66%          ] percall_py.nsys-rep[1/1] [===============67%          ] percall_py.nsys-rep[1/1] [========================100%] percall_py.nsys-rep[1/1] [========================100%] percall_py.nsys-rep
+Generated:
+	/home/user/project/delta4/profile/e2e/out/percall_py.nsys-rep
+WARNING: GPU initialization took too long. Please run the NVIDIA persistence daemon.
+For more information, visit the following page:
+https://docs.nvidia.com/deploy/driver-persistence/index.html#persistence-daemon
+
+Generating SQLite file /home/user/project/delta4/profile/e2e/out/percall_py.sqlite from /home/user/project/delta4/profile/e2e/out/percall_py.nsys-rep
+Processing [/home/user/project/delta4/profile/e2e/out/percall_py.sqlite] with [/usr/local/cuda-13.3/nsight-systems-2026.1.3/target-linux-x64/reports/nvtx_kern_sum.py](base) to [/home/user/project/delta4/profile/e2e/out/percall_py_nvtx_kern_sum_base.csv]... PROCESSED
+

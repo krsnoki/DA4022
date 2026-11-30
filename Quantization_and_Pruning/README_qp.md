@@ -51,6 +51,14 @@ Quantization_and_Pruning/
 
 See [`PAPER_INDEX.md`](../PAPER_INDEX.md) for other cross-module papers and the [official AdaptFM list](https://adaptfm.gitlab.io/accepted-papers).
 
+## Implemented methods
+
+| Method | Code | Results |
+|---|---|---|
+| DELTA4-E: lossless 16-bit-per-nonzero storage of unstructured-sparse (pruned) LLM weights and Blackwell tensor-core kernels that run on the compressed format | [`pruning/unstructured/delta4e/`](pruning/unstructured/delta4e/README.md) | [`experiments/delta4e/`](experiments/delta4e/README.md), [`../Performance_Metrics/results/delta4e.csv`](../Performance_Metrics/results/delta4e.csv) |
+
+Configs: `configs/delta4e/`. CPU tests: `python3 -m pytest Quantization_and_Pruning/tests/test_delta4e.py -q`.
+
 ## Shared implementation requirements
 
 For quantization, specify weight/activation/KV precision, group size, symmetric/asymmetric settings, calibration algorithm and sample count, rounding/scale rules, supported operators, and whether the implementation actually executes low-bit kernels or stores quantized weights but dequantizes for compute.

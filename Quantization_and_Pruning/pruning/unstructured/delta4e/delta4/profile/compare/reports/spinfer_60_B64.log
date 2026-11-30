@@ -1,0 +1,8 @@
+==PROF== Connected to process 3313191 (/home/user/project/spinfer_e/bench_spinfer_e)
+==PROF== Profiling "SpMM_Kernel_bitmap_v3": 0%....50%....100% - 41 passes
+M=24576 K=4096 exp_span=[4,14] nnz_padded=40366360 exps=11 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.4659 SpInfer-E 0.3679
+RESULT M=24576 K=4096 N=64 cublas_us=197.6 spinfer_us=126.9(sk4) spinferE_us=123.9(sk4) spinfer_x=1.557 spinferE_x=1.595 E_vs_spinfer=1.025 exact=1 spinfer_relerr=3.3e-04
+==PROF== Disconnected from process 3313191
+==WARNING== No source files were imported. Check that the target application was compiled with -lineinfo.
+==PROF== Report: /tmp/cmp/spinfer/spinfer_60_B64.ncu-rep
+spinfer sk=4 spinferE sk=5

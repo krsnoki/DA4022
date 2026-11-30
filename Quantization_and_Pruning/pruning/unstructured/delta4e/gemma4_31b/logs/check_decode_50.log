@@ -1,0 +1,4 @@
+# console output of: run -t 1800 tools/check_decode_g4.py 50  (tuning lines omitted)
+wanda-50 compressed, decode path, WikiText-2 first 512 tokens: NLL 1.842, ppl 6.31
+'The capital of France is' -> ' Paris.\n\nThe capital of France is Paris.\n\nThe capital of France is Paris.\n\nThe capital of France is Paris.\n\nThe capital of France is Paris.\n\nThe capital of France is'
+'def fibonacci(n):' -> '\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n-1)'

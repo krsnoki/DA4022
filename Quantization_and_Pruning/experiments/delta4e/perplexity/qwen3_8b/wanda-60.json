@@ -1,0 +1,9 @@
+{
+  "config": "wanda-60",
+  "sparsity": 0.5998747452445652,
+  "nsamples": 128,
+  "seed": 0,
+  "wikitext2_ppl": 16.048959732055664,
+  "sample": "The sky appears blue because sunlight reflects off the surface of the Earth and the atmosphere, scattering light into different colors. The blue color is due to the scattering of light by particles in the atmosphere, which causes the sky to appear blue.",
+  "path": "/data/models/Qwen3-8B-wanda-60"
+}

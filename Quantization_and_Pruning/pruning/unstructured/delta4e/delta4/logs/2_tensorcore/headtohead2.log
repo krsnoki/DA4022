@@ -1,0 +1,41 @@
+== 50% fused qkv 6144x4096
+  N= 8: ours   63.5us [81142] (x1.61 vs cuBLAS-bf16 102.4) | SpInfer   72.7 (x1.39 vs cuBLAS-fp16 101.4) | SpInfer-E   67.6 | ours vs SpInfer x1.15, vs SpInfer-E x1.06
+  N=16: ours   65.5us [81242] (x1.58 vs cuBLAS-bf16 103.4) | SpInfer   73.7 (x1.39 vs cuBLAS-fp16 102.4) | SpInfer-E   67.6 | ours vs SpInfer x1.12, vs SpInfer-E x1.03
+  N=32: ours   67.6us [77442] (x1.58 vs cuBLAS-bf16 106.5) | SpInfer   73.7 (x1.39 vs cuBLAS-fp16 102.4) | SpInfer-E   69.6 | ours vs SpInfer x1.09, vs SpInfer-E x1.03
+  N=64: ours   71.7us [77841] (x1.51 vs cuBLAS-bf16 108.5) | SpInfer   80.9 (x1.44 vs cuBLAS-fp16 116.7) | SpInfer-E   78.8 | ours vs SpInfer x1.13, vs SpInfer-E x1.10
+  SpInfer: SKIP: a tile has 2768 values > SpInfer's 2304 limit
+== 50% o_proj 4096x4096
+  N= 8: ours   49.2us [81142] (x1.50 vs cuBLAS 73.7) | SpInfer n/a
+  N=16: ours   49.2us [81242] (x1.52 vs cuBLAS 74.8) | SpInfer n/a
+  N=32: ours   50.2us [77442] (x1.51 vs cuBLAS 75.8) | SpInfer n/a
+  N=64: ours   53.2us [77841] (x1.42 vs cuBLAS 75.8) | SpInfer n/a
+== 50% fused gate+up 24576x4096
+  N= 8: ours  190.5us [81142] (x1.76 vs cuBLAS-bf16 334.8) | SpInfer  225.3 (x1.47 vs cuBLAS-fp16 331.8) | SpInfer-E  194.6 | ours vs SpInfer x1.18, vs SpInfer-E x1.02
+  N=16: ours  196.6us [81242] (x1.72 vs cuBLAS-bf16 337.9) | SpInfer  229.3 (x1.46 vs cuBLAS-fp16 333.8) | SpInfer-E  196.6 | ours vs SpInfer x1.17, vs SpInfer-E x1.00
+  N=32: ours  206.8us [77442] (x1.61 vs cuBLAS-bf16 333.8) | SpInfer  235.5 (x1.45 vs cuBLAS-fp16 341.0) | SpInfer-E  202.7 | ours vs SpInfer x1.14, vs SpInfer-E x0.98
+  N=64: ours  236.5us [77841] (x1.44 vs cuBLAS-bf16 341.0) | SpInfer  243.7 (x1.42 vs cuBLAS-fp16 347.1) | SpInfer-E  233.4 | ours vs SpInfer x1.03, vs SpInfer-E x0.99
+== 50% down_proj 4096x12288
+  N= 8: ours  110.6us [81133] (x1.85 vs cuBLAS-bf16 204.8) | SpInfer  127.0 (x1.60 vs cuBLAS-fp16 202.8) | SpInfer-E  108.5 | ours vs SpInfer x1.15, vs SpInfer-E x0.98
+  N=16: ours  110.6us [81233] (x1.85 vs cuBLAS-bf16 204.8) | SpInfer  127.0 (x1.60 vs cuBLAS-fp16 203.8) | SpInfer-E  108.5 | ours vs SpInfer x1.15, vs SpInfer-E x0.98
+  N=32: ours  114.7us [77442] (x1.73 vs cuBLAS-bf16 198.7) | SpInfer  129.0 (x1.56 vs cuBLAS-fp16 200.7) | SpInfer-E  110.6 | ours vs SpInfer x1.12, vs SpInfer-E x0.96
+  N=64: ours  124.9us [77841] (x1.67 vs cuBLAS-bf16 208.9) | SpInfer  135.2 (x1.50 vs cuBLAS-fp16 202.8) | SpInfer-E  124.9 | ours vs SpInfer x1.08, vs SpInfer-E x1.00
+== 60% fused qkv 6144x4096
+  N= 8: ours   55.3us [81142] (x1.85 vs cuBLAS-bf16 102.4) | SpInfer   65.5 (x1.55 vs cuBLAS-fp16 101.4) | SpInfer-E   62.5 | ours vs SpInfer x1.18, vs SpInfer-E x1.13
+  N=16: ours   57.3us [81242] (x1.79 vs cuBLAS-bf16 102.4) | SpInfer   66.6 (x1.54 vs cuBLAS-fp16 102.4) | SpInfer-E   63.5 | ours vs SpInfer x1.16, vs SpInfer-E x1.11
+  N=32: ours   59.4us [77442] (x1.79 vs cuBLAS-bf16 106.5) | SpInfer   67.6 (x1.51 vs cuBLAS-fp16 102.4) | SpInfer-E   64.5 | ours vs SpInfer x1.14, vs SpInfer-E x1.09
+  N=64: ours   68.6us [77841] (x1.58 vs cuBLAS-bf16 108.5) | SpInfer   75.8 (x1.55 vs cuBLAS-fp16 117.8) | SpInfer-E   74.8 | ours vs SpInfer x1.10, vs SpInfer-E x1.09
+== 60% o_proj 4096x4096
+  N= 8: ours   44.0us [81142] (x1.67 vs cuBLAS-bf16 73.7) | SpInfer   48.1 (x1.56 vs cuBLAS-fp16 74.8) | SpInfer-E   49.2 | ours vs SpInfer x1.09, vs SpInfer-E x1.12
+  N=16: ours   45.1us [81242] (x1.68 vs cuBLAS-bf16 75.8) | SpInfer   49.2 (x1.52 vs cuBLAS-fp16 74.8) | SpInfer-E   49.2 | ours vs SpInfer x1.09, vs SpInfer-E x1.09
+  N=32: ours   46.1us [77442] (x1.67 vs cuBLAS-bf16 76.8) | SpInfer   50.2 (x1.49 vs cuBLAS-fp16 74.8) | SpInfer-E   50.2 | ours vs SpInfer x1.09, vs SpInfer-E x1.09
+  N=64: ours   51.2us [77841] (x1.48 vs cuBLAS-bf16 75.8) | SpInfer   56.3 (x1.36 vs cuBLAS-fp16 76.8) | SpInfer-E   55.3 | ours vs SpInfer x1.10, vs SpInfer-E x1.08
+== 60% fused gate+up 24576x4096
+  N= 8: ours  152.6us [81133] (x2.19 vs cuBLAS-bf16 334.8) | SpInfer  200.7 (x1.65 vs cuBLAS-fp16 331.8) | SpInfer-E  176.1 | ours vs SpInfer x1.32, vs SpInfer-E x1.15
+  N=16: ours  172.0us [81242] (x1.96 vs cuBLAS-bf16 336.9) | SpInfer  202.8 (x1.65 vs cuBLAS-fp16 333.8) | SpInfer-E  177.2 | ours vs SpInfer x1.18, vs SpInfer-E x1.03
+  N=32: ours  182.3us [77442] (x1.84 vs cuBLAS-bf16 334.8) | SpInfer  208.9 (x1.63 vs cuBLAS-fp16 341.0) | SpInfer-E  182.2 | ours vs SpInfer x1.15, vs SpInfer-E x1.00
+  N=64: ours  220.2us [77841] (x1.55 vs cuBLAS-bf16 341.0) | SpInfer  221.2 (x1.57 vs cuBLAS-fp16 347.1) | SpInfer-E  214.0 | ours vs SpInfer x1.00, vs SpInfer-E x0.97
+== 60% down_proj 4096x12288
+  N= 8: ours   92.2us [81133] (x2.21 vs cuBLAS-bf16 203.8) | SpInfer  106.5 (x1.90 vs cuBLAS-fp16 202.8) | SpInfer-E   96.3 | ours vs SpInfer x1.16, vs SpInfer-E x1.04
+  N=16: ours   94.2us [81242] (x2.17 vs cuBLAS-bf16 204.8) | SpInfer  108.5 (x1.88 vs cuBLAS-fp16 203.8) | SpInfer-E   96.3 | ours vs SpInfer x1.15, vs SpInfer-E x1.02
+  N=32: ours   97.3us [77442] (x2.03 vs cuBLAS-bf16 197.6) | SpInfer  109.6 (x1.83 vs cuBLAS-fp16 200.7) | SpInfer-E   98.3 | ours vs SpInfer x1.13, vs SpInfer-E x1.01
+  N=64: ours  116.7us [77841] (x1.79 vs cuBLAS-bf16 208.9) | SpInfer  117.8 (x1.72 vs cuBLAS-fp16 202.8) | SpInfer-E  112.6 | ours vs SpInfer x1.01, vs SpInfer-E x0.96

@@ -1,0 +1,44 @@
+== w50_down_4096x12288.fp16
+M=4096 K=12288 exp_span=[5,15] nnz_padded=25208912 exps=11 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.5658 SpInfer-E 0.4428
+RESULT M=4096 K=12288 N=8 cublas_us=204.8 spinfer_us=127.0(sk5) spinferE_us=108.5(sk5) spinfer_x=1.613 spinferE_x=1.886 E_vs_spinfer=1.170 exact=1 spinfer_relerr=3.3e-04
+RESULT M=4096 K=12288 N=16 cublas_us=205.8 spinfer_us=128.0(sk5) spinferE_us=108.5(sk5) spinfer_x=1.608 spinferE_x=1.896 E_vs_spinfer=1.179 exact=1 spinfer_relerr=3.3e-04
+RESULT M=4096 K=12288 N=32 cublas_us=201.7 spinfer_us=130.0(sk5) spinferE_us=110.6(sk5) spinfer_x=1.551 spinferE_x=1.824 E_vs_spinfer=1.176 exact=1 spinfer_relerr=3.3e-04
+RESULT M=4096 K=12288 N=64 cublas_us=203.8 spinfer_us=135.2(sk4) spinferE_us=123.9(sk4) spinfer_x=1.508 spinferE_x=1.645 E_vs_spinfer=1.091 exact=1 spinfer_relerr=3.3e-04
+== w50_gateup_24576x4096.fp16
+M=24576 K=4096 exp_span=[4,14] nnz_padded=50417360 exps=11 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.5658 SpInfer-E 0.4428
+RESULT M=24576 K=4096 N=8 cublas_us=331.8 spinfer_us=224.3(sk7) spinferE_us=193.5(sk7) spinfer_x=1.479 spinferE_x=1.714 E_vs_spinfer=1.159 exact=1 spinfer_relerr=3.2e-04
+RESULT M=24576 K=4096 N=16 cublas_us=332.8 spinfer_us=228.3(sk7) spinferE_us=195.6(sk7) spinfer_x=1.458 spinferE_x=1.702 E_vs_spinfer=1.168 exact=1 spinfer_relerr=3.3e-04
+RESULT M=24576 K=4096 N=32 cublas_us=341.0 spinfer_us=234.5(sk7) spinferE_us=201.7(sk7) spinfer_x=1.454 spinferE_x=1.691 E_vs_spinfer=1.162 exact=1 spinfer_relerr=3.3e-04
+RESULT M=24576 K=4096 N=64 cublas_us=345.1 spinfer_us=242.7(sk2) spinferE_us=232.4(sk5) spinfer_x=1.422 spinferE_x=1.485 E_vs_spinfer=1.044 exact=1 spinfer_relerr=3.6e-04
+== w50_o_4096x4096.fp16
+SKIP: a tile has 2768 values > SpInfer's 2304 limit
+== w50_qkv_6144x4096.fp16
+M=6144 K=4096 exp_span=[3,13] nnz_padded=12604672 exps=11 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.5658 SpInfer-E 0.4428
+RESULT M=6144 K=4096 N=8 cublas_us=101.4 spinfer_us=72.7(sk3) spinferE_us=66.6(sk3) spinfer_x=1.395 spinferE_x=1.523 E_vs_spinfer=1.092 exact=1 spinfer_relerr=3.4e-04
+RESULT M=6144 K=4096 N=16 cublas_us=101.4 spinfer_us=72.7(sk3) spinferE_us=66.6(sk7) spinfer_x=1.394 spinferE_x=1.523 E_vs_spinfer=1.092 exact=1 spinfer_relerr=3.4e-04
+RESULT M=6144 K=4096 N=32 cublas_us=101.4 spinfer_us=72.7(sk3) spinferE_us=68.6(sk3) spinfer_x=1.394 spinferE_x=1.478 E_vs_spinfer=1.060 exact=1 spinfer_relerr=3.4e-04
+RESULT M=6144 K=4096 N=64 cublas_us=115.7 spinfer_us=80.9(sk5) spinferE_us=78.8(sk5) spinfer_x=1.431 spinferE_x=1.468 E_vs_spinfer=1.026 exact=1 spinfer_relerr=3.3e-04
+== w60_down_4096x12288.fp16
+M=4096 K=12288 exp_span=[5,15] nnz_padded=20178936 exps=11 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.4659 SpInfer-E 0.3678
+RESULT M=4096 K=12288 N=8 cublas_us=203.8 spinfer_us=107.5(sk5) spinferE_us=96.3(sk5) spinfer_x=1.895 spinferE_x=2.117 E_vs_spinfer=1.117 exact=1 spinfer_relerr=3.3e-04
+RESULT M=4096 K=12288 N=16 cublas_us=203.8 spinfer_us=108.5(sk5) spinferE_us=96.3(sk5) spinfer_x=1.877 spinferE_x=2.117 E_vs_spinfer=1.128 exact=1 spinfer_relerr=3.3e-04
+RESULT M=4096 K=12288 N=32 cublas_us=201.7 spinfer_us=110.6(sk5) spinferE_us=98.3(sk5) spinfer_x=1.824 spinferE_x=2.052 E_vs_spinfer=1.125 exact=1 spinfer_relerr=3.3e-04
+RESULT M=4096 K=12288 N=64 cublas_us=202.8 spinfer_us=118.8(sk4) spinferE_us=114.7(sk4) spinfer_x=1.707 spinferE_x=1.768 E_vs_spinfer=1.036 exact=1 spinfer_relerr=3.3e-04
+== w60_gateup_24576x4096.fp16
+M=24576 K=4096 exp_span=[4,14] nnz_padded=40366360 exps=11 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.4659 SpInfer-E 0.3679
+RESULT M=24576 K=4096 N=8 cublas_us=330.8 spinfer_us=197.6(sk7) spinferE_us=175.1(sk7) spinfer_x=1.674 spinferE_x=1.889 E_vs_spinfer=1.129 exact=1 spinfer_relerr=3.3e-04
+RESULT M=24576 K=4096 N=16 cublas_us=332.8 spinfer_us=199.6(sk7) spinferE_us=177.1(sk7) spinfer_x=1.667 spinferE_x=1.879 E_vs_spinfer=1.127 exact=1 spinfer_relerr=3.3e-04
+RESULT M=24576 K=4096 N=32 cublas_us=340.0 spinfer_us=205.8(sk7) spinferE_us=183.3(sk7) spinfer_x=1.652 spinferE_x=1.855 E_vs_spinfer=1.123 exact=1 spinfer_relerr=3.3e-04
+RESULT M=24576 K=4096 N=64 cublas_us=345.1 spinfer_us=221.2(sk2) spinferE_us=216.0(sk5) spinfer_x=1.560 spinferE_x=1.597 E_vs_spinfer=1.024 exact=1 spinfer_relerr=3.6e-04
+== w60_o_4096x4096.fp16
+M=4096 K=4096 exp_span=[5,14] nnz_padded=6727840 exps=10 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.4660 SpInfer-E 0.3679
+RESULT M=4096 K=4096 N=8 cublas_us=74.8 spinfer_us=49.2(sk5) spinferE_us=50.2(sk5) spinfer_x=1.521 spinferE_x=1.490 E_vs_spinfer=0.980 exact=1 spinfer_relerr=3.3e-04
+RESULT M=4096 K=4096 N=16 cublas_us=74.8 spinfer_us=49.2(sk5) spinferE_us=50.2(sk5) spinfer_x=1.521 spinferE_x=1.490 E_vs_spinfer=0.980 exact=1 spinfer_relerr=3.3e-04
+RESULT M=4096 K=4096 N=32 cublas_us=74.8 spinfer_us=50.2(sk5) spinferE_us=50.2(sk5) spinfer_x=1.490 spinferE_x=1.490 E_vs_spinfer=1.000 exact=1 spinfer_relerr=3.3e-04
+RESULT M=4096 K=4096 N=64 cublas_us=77.8 spinfer_us=56.3(sk4) spinferE_us=55.3(sk4) spinfer_x=1.382 spinferE_x=1.407 E_vs_spinfer=1.019 exact=1 spinfer_relerr=3.3e-04
+== w60_qkv_6144x4096.fp16
+M=6144 K=4096 exp_span=[3,13] nnz_padded=10091432 exps=11 low3bits_nonzero=0 E_supported=1 | bytes/dense: SpInfer 0.4659 SpInfer-E 0.3679
+RESULT M=6144 K=4096 N=8 cublas_us=101.4 spinfer_us=66.6(sk3) spinferE_us=62.5(sk7) spinfer_x=1.523 spinferE_x=1.623 E_vs_spinfer=1.066 exact=1 spinfer_relerr=3.4e-04
+RESULT M=6144 K=4096 N=16 cublas_us=101.4 spinfer_us=66.6(sk3) spinferE_us=63.5(sk3) spinfer_x=1.523 spinferE_x=1.597 E_vs_spinfer=1.048 exact=1 spinfer_relerr=3.4e-04
+RESULT M=6144 K=4096 N=32 cublas_us=101.4 spinfer_us=67.6(sk3) spinferE_us=64.5(sk3) spinfer_x=1.500 spinferE_x=1.571 E_vs_spinfer=1.048 exact=1 spinfer_relerr=3.4e-04
+RESULT M=6144 K=4096 N=64 cublas_us=115.7 spinfer_us=74.8(sk5) spinferE_us=74.8(sk5) spinfer_x=1.547 spinferE_x=1.548 E_vs_spinfer=1.000 exact=1 spinfer_relerr=3.3e-04

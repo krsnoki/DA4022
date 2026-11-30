@@ -1,0 +1,48 @@
+extension built/loaded in 0s on NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb
+bandwidth ceiling GB/s (stream read by size MB, cuBLAS GEMV 16k^2): {8: 205, 32: 280, 100: 342, 400: 374, 'cublas_gemv_16k': 376}
+Qwen3-8B wanda-50, layer 17
+  wanda50.self_attn.q_proj     4096x4096   sp=0.50 effd=0.625 (exp 0.625) err=1.6e-03 cuBLAS=  122.9us (273GB/s) paper-kernel x1.38 best x1.38 [paper (8w,u1)] ideal x1.60 bw-eff 0.86
+      decoupled: format x1.60 | same-pipeline x1.31 | our dense pipeline vs cuBLAS x0.97 | decode +2% gather +-2%
+  wanda50.self_attn.k_proj     1024x4096   sp=0.50 effd=0.625 (exp 0.625) err=1.7e-03 cuBLAS=   47.1us (178GB/s) paper-kernel x1.64 best x1.64 [paper (8w,u1)] ideal x1.60 bw-eff 1.02
+      decoupled: format x1.60 | same-pipeline x1.22 | our dense pipeline vs cuBLAS x0.99 | decode +2% gather +-1%
+  wanda50.self_attn.v_proj     1024x4096   sp=0.50 effd=0.625 (exp 0.625) err=1.7e-03 cuBLAS=   46.1us (182GB/s) paper-kernel x1.61 best x1.61 [paper (8w,u1)] ideal x1.60 bw-eff 1.01
+      decoupled: format x1.60 | same-pipeline x1.20 | our dense pipeline vs cuBLAS x0.98 | decode +3% gather +-1%
+  wanda50.self_attn.o_proj     4096x4096   sp=0.50 effd=0.626 (exp 0.625) err=1.6e-03 cuBLAS=  122.9us (273GB/s) paper-kernel x1.40 best x1.40 [paper (8w,u1)] ideal x1.60 bw-eff 0.87
+      decoupled: format x1.60 | same-pipeline x1.31 | our dense pipeline vs cuBLAS x0.97 | decode +1% gather +-2%
+  wanda50.mlp.gate_proj       12288x4096   sp=0.50 effd=0.625 (exp 0.625) err=1.6e-03 cuBLAS=  298.2us (338GB/s) paper-kernel x1.28 best x1.38 [8w,u1,stream] ideal x1.60 bw-eff 0.86
+      decoupled: format x1.60 | same-pipeline x1.47 | our dense pipeline vs cuBLAS x0.93 | decode +1% gather +-1%
+  wanda50.mlp.up_proj         12288x4096   sp=0.50 effd=0.625 (exp 0.625) err=1.6e-03 cuBLAS=  298.0us (338GB/s) paper-kernel x1.28 best x1.37 [tma 16w,2st,2ch] ideal x1.60 bw-eff 0.86
+      decoupled: format x1.60 | same-pipeline x1.47 | our dense pipeline vs cuBLAS x0.93 | decode +1% gather +-1%
+  wanda50.mlp.down_proj        4096x12288  sp=0.50 effd=0.625 (exp 0.625) err=1.7e-03 cuBLAS=  296.6us (339GB/s) paper-kernel x1.25 best x1.43 [8w,u1,stream] ideal x1.60 bw-eff 0.89
+      decoupled: format x1.60 | same-pipeline x1.41 | our dense pipeline vs cuBLAS x0.94 | decode +2% gather +0%
+Qwen3-8B wanda-60, layer 17
+  wanda60.self_attn.q_proj     4096x4096   sp=0.60 effd=0.501 (exp 0.500) err=1.7e-03 cuBLAS=  122.9us (273GB/s) paper-kernel x1.67 best x1.67 [paper (8w,u1)] ideal x2.00 bw-eff 0.83
+      decoupled: format x2.00 | same-pipeline x1.48 | our dense pipeline vs cuBLAS x0.98 | decode +1% gather +-1%
+  wanda60.self_attn.k_proj     1024x4096   sp=0.60 effd=0.501 (exp 0.500) err=1.6e-03 cuBLAS=   46.1us (182GB/s) paper-kernel x1.80 best x1.80 [paper (8w,u1)] ideal x2.00 bw-eff 0.90
+      decoupled: format x2.00 | same-pipeline x1.34 | our dense pipeline vs cuBLAS x0.98 | decode +0% gather +-2%
+  wanda60.self_attn.v_proj     1024x4096   sp=0.60 effd=0.501 (exp 0.500) err=1.7e-03 cuBLAS=   47.1us (178GB/s) paper-kernel x1.77 best x1.77 [paper (8w,u1)] ideal x2.00 bw-eff 0.89
+      decoupled: format x2.00 | same-pipeline x1.33 | our dense pipeline vs cuBLAS x0.99 | decode +3% gather +-0%
+  wanda60.self_attn.o_proj     4096x4096   sp=0.60 effd=0.502 (exp 0.500) err=1.6e-03 cuBLAS=  122.9us (273GB/s) paper-kernel x1.67 best x1.67 [paper (8w,u1)] ideal x1.99 bw-eff 0.84
+      decoupled: format x1.99 | same-pipeline x1.49 | our dense pipeline vs cuBLAS x0.97 | decode +2% gather +-1%
+  wanda60.mlp.gate_proj       12288x4096   sp=0.60 effd=0.501 (exp 0.500) err=1.7e-03 cuBLAS=  298.7us (337GB/s) paper-kernel x1.53 best x1.68 [8w,u1,stream] ideal x2.00 bw-eff 0.84
+      decoupled: format x2.00 | same-pipeline x1.75 | our dense pipeline vs cuBLAS x0.94 | decode +2% gather +0%
+  wanda60.mlp.up_proj         12288x4096   sp=0.60 effd=0.501 (exp 0.500) err=1.6e-03 cuBLAS=  298.0us (338GB/s) paper-kernel x1.52 best x1.67 [8w,u1,stream] ideal x2.00 bw-eff 0.84
+      decoupled: format x2.00 | same-pipeline x1.76 | our dense pipeline vs cuBLAS x0.94 | decode +2% gather +0%
+  wanda60.mlp.down_proj        4096x12288  sp=0.60 effd=0.500 (exp 0.500) err=1.7e-03 cuBLAS=  296.0us (340GB/s) paper-kernel x1.48 best x1.70 [8w,u1,stream] ideal x2.00 bw-eff 0.85
+      decoupled: format x2.00 | same-pipeline x1.73 | our dense pipeline vs cuBLAS x0.94 | decode +3% gather +-1%
+Qwen3-8B wanda-70, layer 17
+  wanda70.self_attn.q_proj     4096x4096   sp=0.70 effd=0.377 (exp 0.376) err=1.6e-03 cuBLAS=  122.9us (273GB/s) paper-kernel x2.11 best x2.11 [paper (8w,u1)] ideal x2.65 bw-eff 0.79
+      decoupled: format x2.65 | same-pipeline x1.72 | our dense pipeline vs cuBLAS x0.98 | decode +2% gather +-1%
+  wanda70.self_attn.k_proj     1024x4096   sp=0.70 effd=0.377 (exp 0.376) err=1.7e-03 cuBLAS=   46.6us (180GB/s) paper-kernel x2.17 best x2.17 [paper (8w,u1)] ideal x2.65 bw-eff 0.82
+      decoupled: format x2.65 | same-pipeline x1.59 | our dense pipeline vs cuBLAS x0.99 | decode +0% gather +0%
+  wanda70.self_attn.v_proj     1024x4096   sp=0.70 effd=0.377 (exp 0.376) err=1.7e-03 cuBLAS=   46.0us (182GB/s) paper-kernel x2.14 best x2.14 [paper (8w,u1)] ideal x2.65 bw-eff 0.81
+      decoupled: format x2.65 | same-pipeline x1.59 | our dense pipeline vs cuBLAS x0.98 | decode +0% gather +0%
+  wanda70.self_attn.o_proj     4096x4096   sp=0.70 effd=0.378 (exp 0.376) err=1.6e-03 cuBLAS=  122.9us (273GB/s) paper-kernel x2.11 best x2.11 [paper (8w,u1)] ideal x2.64 bw-eff 0.80
+      decoupled: format x2.64 | same-pipeline x1.75 | our dense pipeline vs cuBLAS x0.97 | decode +1% gather +-2%
+  wanda70.mlp.gate_proj       12288x4096   sp=0.70 effd=0.377 (exp 0.376) err=1.7e-03 cuBLAS=  298.1us (338GB/s) paper-kernel x1.97 best x2.19 [8w,u1,stream] ideal x2.65 bw-eff 0.82
+      decoupled: format x2.65 | same-pipeline x2.19 | our dense pipeline vs cuBLAS x0.94 | decode +3% gather +0%
+  wanda70.mlp.up_proj         12288x4096   sp=0.70 effd=0.377 (exp 0.376) err=1.7e-03 cuBLAS=  298.0us (338GB/s) paper-kernel x1.97 best x2.18 [8w,u1,stream] ideal x2.65 bw-eff 0.82
+      decoupled: format x2.65 | same-pipeline x2.19 | our dense pipeline vs cuBLAS x0.94 | decode +2% gather +0%
+  wanda70.mlp.down_proj        4096x12288  sp=0.70 effd=0.376 (exp 0.376) err=1.6e-03 cuBLAS=  296.6us (339GB/s) paper-kernel x1.94 best x2.14 [8w,u1,stream] ideal x2.66 bw-eff 0.81
+      decoupled: format x2.66 | same-pipeline x2.15 | our dense pipeline vs cuBLAS x0.94 | decode +3% gather +0%
+saved /data/delta4/results/spmv_qwen_rep1.json (127s)

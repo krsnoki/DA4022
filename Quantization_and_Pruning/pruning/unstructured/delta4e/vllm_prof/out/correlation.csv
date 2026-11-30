@@ -1,0 +1,6 @@
+bs,samples,r_tensor_fma,r_tensor_fmaH,r_tensor_issue,r_tensor_regs,tensor_busy_pct,fma_when_tensor_busy,fmaH_when_tensor_busy,fma_lt5_when_tensor_busy_pct,regs_when_tensor_busy
+bs=1,140207,-0.57,-0.59,-0.43,-0.36,0.64,1.01,1.14,100.0,69.78
+bs=4,142445,0.08,-0.17,0.79,0.54,1.47,1.2,2.64,98.71,77.8
+bs=16,154874,-0.03,-0.03,0.8,0.36,4.92,1.05,2.68,99.62,84.54
+bs=32,175147,-0.22,-0.09,0.74,0.73,40.64,1.0,1.88,99.98,42.08
+bs=64,205176,-0.2,-0.1,0.75,0.86,15.03,1.0,2.75,100.0,88.16

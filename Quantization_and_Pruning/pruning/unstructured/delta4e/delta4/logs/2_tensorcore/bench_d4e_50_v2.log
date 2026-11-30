@@ -1,0 +1,50 @@
+NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb wanda-50
+q_proj 4096x4096: effd DELTA4 0.634 (ideal x1.58) | DELTA4-E 0.505 (ideal x1.98), 11 exponents
+  B=  1: cuBLAS    76.8us | DELTA4    54.3us x1.42 [20133] | DELTA4-E    49.1us x1.56 [30142] err 1.9e-05
+  B=  2: cuBLAS    76.8us | DELTA4    55.3us x1.39 [20233] | DELTA4-E    49.2us x1.56 [30242] err 1.1e-04
+  B=  4: cuBLAS    76.8us | DELTA4    61.4us x1.25 [430/k2] | DELTA4-E    51.2us x1.50 [30432] err 1.1e-04
+  B=  8: cuBLAS    76.8us | DELTA4    55.3us x1.39 [20142] | DELTA4-E    49.2us x1.56 [30142] err 6.4e-05
+  B= 16: cuBLAS    76.8us | DELTA4    56.3us x1.36 [20233] | DELTA4-E    50.2us x1.53 [30242] err 9.6e-05
+  B= 32: cuBLAS    75.8us | DELTA4    63.5us x1.19 [20442] | DELTA4-E    53.2us x1.42 [30432] err 3.8e-03
+  B= 64: cuBLAS    74.8us | DELTA4    67.8us x1.10 [20841] | DELTA4-E    82.9us x0.90 [30832] err 8.7e-05
+k_proj 1024x4096: effd DELTA4 0.634 (ideal x1.58) | DELTA4-E 0.505 (ideal x1.98), 11 exponents
+  B=  1: cuBLAS    38.8us | DELTA4    24.6us x1.58 [20142] | DELTA4-E    22.7us x1.71 [30142] err 3.7e-05
+  B=  2: cuBLAS    29.7us | DELTA4    24.6us x1.21 [20242] | DELTA4-E    23.6us x1.26 [30233] err 2.7e-03
+  B=  4: cuBLAS    30.0us | DELTA4    25.6us x1.17 [20442] | DELTA4-E    27.3us x1.10 [30442] err 2.6e-03
+  B=  8: cuBLAS    30.7us | DELTA4    25.0us x1.23 [20142] | DELTA4-E    23.6us x1.30 [30142] err 2.6e-03
+  B= 16: cuBLAS    30.6us | DELTA4    25.8us x1.19 [20233] | DELTA4-E    22.5us x1.36 [30233] err 2.6e-03
+  B= 32: cuBLAS    28.7us | DELTA4    26.6us x1.08 [20442] | DELTA4-E    28.7us x1.00 [30442] err 2.6e-03
+  B= 64: cuBLAS    30.7us | DELTA4    27.6us x1.11 [20841] | DELTA4-E    30.7us x1.00 [30832] err 2.6e-03
+fused qkv 6144x4096: effd DELTA4 0.634 (ideal x1.58) | DELTA4-E 0.505 (ideal x1.98), 11 exponents
+  B=  1: cuBLAS    99.3us | DELTA4    76.8us x1.29 [20133] | DELTA4-E    63.5us x1.56 [30142] err 6.3e-05
+  B=  2: cuBLAS   101.4us | DELTA4    75.8us x1.34 [20233] | DELTA4-E    65.5us x1.55 [30233] err 9.8e-05
+  B=  4: cuBLAS   101.4us | DELTA4    80.9us x1.25 [431/k8] | DELTA4-E   104.4us x0.97 [30442] err 7.3e-05
+  B=  8: cuBLAS   102.4us | DELTA4    75.8us x1.35 [20133] | DELTA4-E    63.5us x1.61 [30142] err 7.9e-05
+  B= 16: cuBLAS   103.4us | DELTA4    75.8us x1.36 [20233] | DELTA4-E    66.6us x1.55 [30233] err 6.4e-05
+  B= 32: cuBLAS   106.5us | DELTA4    87.0us x1.22 [20442] | DELTA4-E   104.4us x1.02 [30442] err 3.3e-03
+  B= 64: cuBLAS   108.5us | DELTA4    96.2us x1.13 [821/k8] | DELTA4-E   118.8us x0.91 [30841] err 3.3e-03
+o_proj 4096x4096: effd DELTA4 0.634 (ideal x1.58) | DELTA4-E 0.505 (ideal x1.98), 11 exponents
+  B=  1: cuBLAS    75.8us | DELTA4    55.3us x1.37 [20133] | DELTA4-E    51.1us x1.48 [30133] err 2.0e-05
+  B=  2: cuBLAS    76.8us | DELTA4    59.4us x1.29 [20242] | DELTA4-E    51.2us x1.50 [30233] err 3.4e-05
+  B=  4: cuBLAS    76.8us | DELTA4    61.4us x1.25 [20442] | DELTA4-E    73.9us x1.04 [30442] err 9.1e-05
+  B=  8: cuBLAS    76.8us | DELTA4    54.3us x1.42 [20133] | DELTA4-E    50.2us x1.53 [30133] err 1.2e-04
+  B= 16: cuBLAS    77.7us | DELTA4    59.4us x1.31 [20242] | DELTA4-E    51.1us x1.52 [30233] err 6.9e-05
+  B= 32: cuBLAS    75.8us | DELTA4    62.5us x1.21 [20442] | DELTA4-E    73.7us x1.03 [30442] err 3.8e-03
+  B= 64: cuBLAS    76.8us | DELTA4    67.6us x1.14 [20841] | DELTA4-E    84.0us x0.91 [30832] err 7.5e-05
+fused gate+up 24576x4096: effd DELTA4 0.634 (ideal x1.58) | DELTA4-E 0.505 (ideal x1.98), 11 exponents
+  B=  1: cuBLAS   294.9us | DELTA4   205.8us x1.43 [20142] | DELTA4-E   199.7us x1.48 [30142] err 1.3e-04
+  B=  2: cuBLAS   332.8us | DELTA4   206.8us x1.61 [20233] | DELTA4-E   204.8us x1.63 [30242] err 5.5e-05
+  B=  4: cuBLAS   333.8us | DELTA4   243.7us x1.37 [431/k6] | DELTA4-E   219.1us x1.52 [30432] err 2.9e-05
+  B=  8: cuBLAS   334.8us | DELTA4   206.8us x1.62 [20133] | DELTA4-E   200.7us x1.67 [30142] err 4.6e-05
+  B= 16: cuBLAS   336.9us | DELTA4   208.9us x1.61 [20233] | DELTA4-E   207.9us x1.62 [30242] err 3.5e-05
+  B= 32: cuBLAS   333.8us | DELTA4   256.0us x1.30 [821/k6] | DELTA4-E   225.3us x1.48 [30432] err 3.2e-03
+  B= 64: cuBLAS   341.0us | DELTA4   265.2us x1.29 [821/k6] | DELTA4-E   420.0us x0.81 [30841] err 4.1e-05
+down_proj 4096x12288: effd DELTA4 0.634 (ideal x1.58) | DELTA4-E 0.505 (ideal x1.98), 11 exponents
+  B=  1: cuBLAS   166.7us | DELTA4   122.9us x1.36 [20133] | DELTA4-E   114.0us x1.46 [30142] err 1.3e-04
+  B=  2: cuBLAS   206.1us | DELTA4   123.9us x1.66 [20233] | DELTA4-E   116.9us x1.76 [30233] err 1.3e-04
+  B=  4: cuBLAS   206.0us | DELTA4   142.0us x1.45 [431/k8] | DELTA4-E   188.4us x1.09 [30442] err 1.8e-04
+  B=  8: cuBLAS   206.2us | DELTA4   122.8us x1.68 [20133] | DELTA4-E   113.7us x1.81 [30133] err 1.9e-04
+  B= 16: cuBLAS   207.9us | DELTA4   123.9us x1.68 [20233] | DELTA4-E   114.7us x1.81 [30233] err 1.6e-04
+  B= 32: cuBLAS   201.7us | DELTA4   153.6us x1.31 [20442] | DELTA4-E   189.0us x1.07 [30442] err 1.6e-04
+  B= 64: cuBLAS   210.9us | DELTA4   174.1us x1.21 [821/k8] | DELTA4-E   216.4us x0.97 [30841] err 2.9e-03
+saved

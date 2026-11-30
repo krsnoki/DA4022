@@ -1,0 +1,35 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10644.76it/s]
+Qwen3-8B-wanda-50, NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb, format d4, 64 decode steps, 67 distinct prompts
+  dense  B=  1:   23.28 ms/step      43.0 tok/s
+  dense  B=  4:   25.04 ms/step     159.7 tok/s
+  dense  B= 16:   28.02 ms/step     571.1 tok/s
+  dense  B= 32:   31.53 ms/step    1014.8 tok/s
+  dense  B= 64:   37.47 ms/step    1708.1 tok/s
+   tuned d4 6144x4096 B=1: cfg 141 ksplit 8 (77.8 us)
+   tuned d4 6144x4096 B=4: cfg 20142 ksplit 1 (77.8 us)
+   tuned d4 6144x4096 B=16: cfg 20242 ksplit 1 (78.8 us)
+   tuned d4 6144x4096 B=32: cfg 20432 ksplit 1 (79.9 us)
+   tuned d4 6144x4096 B=64: cfg 20822 ksplit 1 (93.2 us)
+   tuned d4 24576x4096 B=1: cfg 20142 ksplit 1 (221.5 us)
+   tuned d4 24576x4096 B=4: cfg 20142 ksplit 1 (221.0 us)
+   tuned d4 24576x4096 B=16: cfg 20242 ksplit 1 (226.5 us)
+   tuned d4 24576x4096 B=32: cfg 20432 ksplit 1 (236.1 us)
+   tuned d4 24576x4096 B=64: cfg 821 ksplit 6 (266.1 us)
+   tuned d4 4096x4096 B=1: cfg 20133 ksplit 1 (56.9 us)
+   tuned d4 4096x4096 B=4: cfg 20133 ksplit 1 (56.7 us)
+   tuned d4 4096x4096 B=16: cfg 20233 ksplit 1 (57.9 us)
+   tuned d4 4096x4096 B=32: cfg 20422 ksplit 1 (68.1 us)
+   tuned d4 4096x4096 B=64: cfg 20831 ksplit 1 (79.9 us)
+   tuned d4 4096x12288 B=1: cfg 20142 ksplit 1 (126.0 us)
+   tuned d4 4096x12288 B=4: cfg 20133 ksplit 1 (126.0 us)
+   tuned d4 4096x12288 B=16: cfg 20242 ksplit 1 (128.0 us)
+   tuned d4 4096x12288 B=32: cfg 20432 ksplit 1 (131.1 us)
+   tuned d4 4096x12288 B=64: cfg 20822 ksplit 1 (157.7 us)
+converted in 14s: weights 15.26 -> 10.52 GiB (x1.45 less)
+  d4    B=  1:   18.57 ms/step      53.8 tok/s  x1.25 vs dense  | tokens identical 9.4%, sequences identical 0%
+  d4    B=  4:   19.51 ms/step     205.0 tok/s  x1.28 vs dense  | tokens identical 77.0%, sequences identical 75%
+  d4    B= 16:   22.32 ms/step     716.8 tok/s  x1.26 vs dense  | tokens identical 64.0%, sequences identical 62%
+  d4    B= 32:   26.15 ms/step    1223.6 tok/s  x1.21 vs dense  | tokens identical 61.8%, sequences identical 47%
+  d4    B= 64:   34.48 ms/step    1856.2 tok/s  x1.09 vs dense  | tokens identical 67.9%, sequences identical 52%
+text (row 0):  area of the square is 169 square inches. What is the length of the side of the square? - Brainly.com The area of the square is 169 square inches. What is the length of the side of the square? Home > 
+saved
